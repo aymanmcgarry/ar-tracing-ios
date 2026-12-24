@@ -17,6 +17,14 @@ ok "only Apple's own frameworks: $kits"
 if grep -rniE 'example\.com|lorem|TODO|FIXME' OntoPaper --include='*.swift'; then no "a placeholder is left"; else ok "no placeholders"; fi
 if grep -rnE '\$[0-9]+|4\.99' OntoPaper --include='*.swift' | grep -vE '\$0'; then no "a price is typed into the app"; else ok "no price typed into the app"; fi
 
+# App Store Connect takes 30 letters for the plan's name and 45 for its description.
+if python3 - <<'PY'
+import json, sys
+plans = [plan for group in json.load(open("OntoPaper.storekit"))["subscriptionGroups"] for plan in group["subscriptions"]]
+sys.exit(any(len(text["displayName"]) > 30 or len(text["description"]) > 45 for plan in plans for text in plan["localizations"]))
+PY
+then ok "plan name and description fit"; else no "plan name or description is too long"; fi
+
 python3 tools/words.py || bad=1
 python3 tools/next-pictures.py || bad=1
 

@@ -18,7 +18,7 @@
           "internalID" : "6710000002",
           "introductoryOffer" : null,
           "localizations" : [
-            { "description" : "Every picture, 10 new each month, all your photos", "displayName" : "Full Shelf", "locale" : "en_US" }
+            { "description" : "All pictures, 10 new a month, all your photos", "displayName" : "Full Shelf", "locale" : "en_US" }
           ],
           "productID" : "ontopaper.fullshelf.monthly",
           "recurringSubscriptionPeriod" : "P1M",
