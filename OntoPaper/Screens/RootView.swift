@@ -16,6 +16,8 @@ struct RootView: View {
             case .finished: FinishedScreen().transition(.opacity)
             }
         }
+        // Only decides whether the clock at the top is black or white. All colors are fixed.
+        .preferredColorScheme(model.payReason != nil || [.pictures, .look].contains(model.screen) ? .light : .dark)
         .overlay(alignment: .bottom) {
             if let note = model.note {
                 Text(note).font(.strong(16)).multilineTextAlignment(.center).foregroundStyle(Color.ink)

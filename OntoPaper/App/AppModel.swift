@@ -130,7 +130,9 @@ final class AppModel {
         let reason = payReason
         payReason = nil
         guard let reason, reason != .settings else { return }
-        if purchases.isPaid, work != nil { go(.look) }
+        guard purchases.isPaid, work != nil else { return }
+        go(.look)
+        say("Everything is open. Thank you.")
     }
 
     // MARK: Camera

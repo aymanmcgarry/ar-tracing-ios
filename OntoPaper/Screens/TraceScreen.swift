@@ -188,6 +188,7 @@ struct TraceScreen: View {
                     .frame(maxWidth: .infinity, minHeight: 54).background(isPeeking ? .white : .white.opacity(0.12), in: .capsule)
                     .contentShape(.capsule)
                     .gesture(DragGesture(minimumDistance: 0).onChanged { _ in isPeeking = true }.onEnded { _ in isPeeking = false })
+                    .accessibilityElement(children: .ignore)
                     .accessibilityAddTraits(.isButton).accessibilityLabel(isPeeking ? "Show the guide" : "Hide the guide")
                     .accessibilityAction { isPeeking.toggle() }
                     .accessibilityIdentifier("peek")

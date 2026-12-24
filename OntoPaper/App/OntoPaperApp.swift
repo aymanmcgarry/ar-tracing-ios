@@ -9,7 +9,6 @@ struct OntoPaperApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
-                .preferredColorScheme(.light)
                 .task { await model.purchases.load() }
                 .onChange(of: phase) { _, now in
                     switch now {

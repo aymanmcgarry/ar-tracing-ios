@@ -21,9 +21,13 @@ enum Subject {
     /// Finds the sheet of paper and shows it straight on. Gives back the photo as it is when it can't.
     static func page(in photo: CGImage) async -> CGImage {
         await Task.detached(priority: .userInitiated) {
-            let request = VNDetectDocumentSegmentationRequest()
-            guard (try? VNImageRequestHandler(cgImage: photo).perform([request])) != nil,
-                  let page = request.results?.first, page.confidence > 0.85 else { return photo }
+            let document = VNDetectDocumentSegmentationRequest(), shape = VNDetectRectanglesRequest()
+            shape.minimumSize = 0.4
+            shape.minimumAspectRatio = 0.5
+            let handler = VNImageRequestHandler(cgImage: photo)
+            try? handler.perform([document])
+            try? handler.perform([shape])
+            guard let page = [document.results?.first { $0.confidence > 0.85 }, shape.results?.first].lazy.compactMap({ $0 }).first else { return photo }
             let size = CGSize(width: photo.width, height: photo.height)
             func point(_ p: CGPoint) -> CIVector { CIVector(x: p.x * size.width, y: p.y * size.height) }
             let box = page.boundingBox

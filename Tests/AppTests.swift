@@ -83,9 +83,26 @@ final class AppTests: XCTestCase {
         let made = await Aligner.change(from: old, to: new)
         let found = try XCTUnwrap(made)
         for spot in [CGPoint(x: 100, y: 200), CGPoint(x: 300, y: 700)] {
-            XCTAssertEqual(found.apply(spot).x, real.apply(spot).x, accuracy: 4)
-            XCTAssertEqual(found.apply(spot).y, real.apply(spot).y, accuracy: 4)
+            XCTAssertEqual(found.apply(spot).x, real.apply(spot).x, accuracy: 2)
+            XCTAssertEqual(found.apply(spot).y, real.apply(spot).y, accuracy: 2)
         }
+    }
+
+    func testLineUpSaysSoWhenItCannotMatch() async throws {
+        let paper = try XCTUnwrap(PictureLoader.image(from: sample("paper", "jpg"), edge: 960))
+        let blank = try XCTUnwrap(UIGraphicsImageRenderer(size: CGSize(width: paper.width, height: paper.height)).image { canvas in
+            UIColor(white: 0.93, alpha: 1).setFill()
+            canvas.fill(CGRect(x: 0, y: 0, width: paper.width, height: paper.height))
+        }.cgImage)
+        let found = await Aligner.change(from: paper, to: blank)
+        XCTAssertNil(found)
+    }
+
+    func testPageIsCutOutOfThePhoto() async throws {
+        let photo = try XCTUnwrap(PictureLoader.image(from: sample("paper", "jpg")))
+        let page = await Subject.page(in: photo)
+        XCTAssertEqual(Double(page.width) / Double(photo.width), 0.83, accuracy: 0.06)
+        XCTAssertEqual(Double(page.height) / Double(photo.height), 0.51, accuracy: 0.06)
     }
 
     func testTimeLapseKeepsOneFrameEveryTwoSecondsAndJoins() async throws {

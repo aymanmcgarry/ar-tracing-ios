@@ -21,9 +21,10 @@ final class WalkthroughTests: XCTestCase {
     }
 
     private func tap(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
-        let button = app.buttons[name].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 12), "no button called \(name)", file: file, line: line)
-        button.tap()
+        XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: 12), "no button called \(name)", file: file, line: line)
+        // A page on top of another can have the same button, such as Close.
+        let button = app.buttons.matching(identifier: name).allElementsBoundByIndex.last { $0.isHittable }
+        (button ?? app.buttons[name].firstMatch).tap()
     }
 
     private func see(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
@@ -75,7 +76,7 @@ final class WalkthroughTests: XCTestCase {
         keep("09-locked")
         sleep(1)
         keep("10-tracing")
-        app.buttons["peek"].press(forDuration: 1)
+        app.descendants(matching: .any)["peek"].firstMatch.press(forDuration: 1)
         tap("Back")
         see("Keep going")
         keep("11-keep-going")
@@ -170,7 +171,7 @@ final class WalkthroughTests: XCTestCase {
         tap("Help")
         keep("22-help")
         tap("Close")
-        tap("Unlock everything")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Unlock everything'")).firstMatch.tap()
         see("Trace anything you like")
         keep("23-paid-from-settings")
         tap("Not now")

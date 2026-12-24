@@ -12,7 +12,7 @@ struct PicturesScreen: View {
                 HStack {
                     Text("Pictures").font(.title(38)).accessibilityAddTraits(.isHeader)
                     Spacer()
-                    RoundButton("slider.horizontal.2.square", "Settings", fill: .mist, tint: .leaf) { model.showsSettings = true }
+                    RoundButton("slider.horizontal.3", "Settings", fill: .mist, tint: .leaf) { model.showsSettings = true }
                 }
                 if !model.drafts.cards.isEmpty { keepGoing }
                 myPhoto
@@ -62,11 +62,11 @@ struct PicturesScreen: View {
     }
 
     #if targetEnvironment(simulator)
-    @State private var demoCount: UInt8 = 0
+    private static var demoCount: UInt8 = 0
     /// Each tap stands for a different photo, so the free limit can be tested.
     private func demoData(_ path: String) -> Data? {
-        demoCount += 1
-        return (try? Data(contentsOf: URL(filePath: path))).map { $0 + [demoCount] }
+        Self.demoCount += 1
+        return (try? Data(contentsOf: URL(filePath: path))).map { $0 + [Self.demoCount] }
     }
     #endif
 
