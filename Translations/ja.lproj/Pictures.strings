@@ -10,8 +10,8 @@
 "Peony" = "シャクヤク";
 "Carnations" = "カーネーション";
 "Daffodils" = "スイセン";
-"Pale iris" = "シボリアヤメ";
-"Spanish iris" = "スペインアヤメ";
+"Pale iris" = "淡い色のアイリス";
+"Spanish iris" = "スパニッシュアイリス";
 "Magnolia" = "モクレン";
 "Camellia" = "ツバキ";
 "Hydrangea" = "アジサイ";
@@ -100,7 +100,7 @@
 "Murex shell" = "アクキガイ";
 "Leatherback turtle" = "オサガメ";
 "Compass jellyfish" = "コンパスジェリー";
-"Sea star" = "海の星";
+"Sea star" = "星形のヒトデ";
 "Longhorn cowfish" = "コンゴウフグ";
 "Fantail boxfish" = "尾の広いハコフグ";
 "Squid" = "イカ";
@@ -132,7 +132,7 @@
 "Sander’s slipper orchid" = "パフィオペディルム・サンデリアヌム";
 "Dow’s cattleya" = "カトレア・ドウィアナ";
 "Lawrence’s cattleya" = "カトレア・ローレンセアナ";
-"Madagascar nun orchid" = "マダガスカルの鶴頂蘭";
+"Madagascar nun orchid" = "マダガスカルのカクチョウラン";
 "Tulip cattleya" = "チューリップ咲きのカトレア";
 "Pencil orchid" = "棒葉バンダ";
 "White nun orchid" = "リカステ";

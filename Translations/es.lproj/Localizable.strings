@@ -73,9 +73,9 @@
 "Remove background" = "Quitar el fondo";
 "Put it on my paper" = "Ponerla en mi papel";
 "New this month" = "Nuevo este mes";
-"Coming %@" = "Llega el %@";
+"Coming %@" = "A partir del %@";
 "New this month: %@" = "Nuevo este mes: %@";
-"Coming %@: %@" = "Llega el %@: %@";
+"Coming %@: %@" = "A partir del %@: %@";
 "New every month" = "Nuevas cada mes";
 "10 pictures join the shelf on the first of every month. They are part of %@." = "El día primero de cada mes se suman 10 imágenes. Son parte de %@.";
 "Coming" = "Próximamente";

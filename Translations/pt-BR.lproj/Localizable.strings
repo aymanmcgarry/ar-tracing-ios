@@ -72,10 +72,10 @@
 "Detail" = "Detalhe";
 "Remove background" = "Remover o fundo";
 "Put it on my paper" = "Colocar no meu papel";
-"New this month" = "Novidade do mês";
-"Coming %@" = "Chega em %@";
-"New this month: %@" = "Novidade do mês: %@";
-"Coming %@: %@" = "Chega em %@: %@";
+"New this month" = "Novidades do mês";
+"Coming %@" = "A partir de %@";
+"New this month: %@" = "Novidades do mês: %@";
+"Coming %@: %@" = "A partir de %@: %@";
 "New every month" = "Novas todo mês";
 "10 pictures join the shelf on the first of every month. They are part of %@." = "No dia 1º de cada mês entram 10 imagens. Elas fazem parte de %@.";
 "Coming" = "Em breve";
