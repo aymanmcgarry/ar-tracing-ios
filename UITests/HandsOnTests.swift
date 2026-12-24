@@ -50,7 +50,7 @@ class HandsOnTests: XCTestCase {
     func putOnPaper(_ picture: String) {
         tap(picture)
         tap("Put it on my paper")
-        if app.buttons["Open the camera"].waitForExistence(timeout: 3) { tap("Open the camera") }
+        if app.buttons["Continue"].waitForExistence(timeout: 3) { tap("Continue") }
         XCTAssertTrue(app.buttons["Lock it here"].waitForExistence(timeout: 8))
     }
 

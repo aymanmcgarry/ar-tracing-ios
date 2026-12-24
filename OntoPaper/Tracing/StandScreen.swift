@@ -4,7 +4,7 @@ import SwiftUI
 struct StandScreen: View {
     let action: () -> Void
     var back: (() -> Void)?
-    var button = "Open the camera"
+    var button = "Continue"
 
     var body: some View {
         FullPage { VStack(spacing: 0) {

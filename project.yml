@@ -41,8 +41,8 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiredDeviceCapabilities: [arm64]
         UIAppFonts: [Gloock-Regular.ttf, Figtree-Medium.ttf, Figtree-SemiBold.ttf, Figtree-Bold.ttf]
-        NSCameraUsageDescription: The camera shows your paper so you can trace on it. Nothing is recorded unless you turn on time-lapse.
-        NSPhotoLibraryAddUsageDescription: Saves the picture of your drawing, and the time-lapse if you made one.
+        NSCameraUsageDescription: The camera shows the sheet of paper under your phone, so you can trace a picture onto it, for example a tulip. Nothing is recorded unless you turn on time-lapse.
+        NSPhotoLibraryAddUsageDescription: Adds what you made to your photos when you tap Save, for example the picture of your finished tulip and its time-lapse.
   OntoPaperTests:
     type: bundle.unit-test
     platform: iOS

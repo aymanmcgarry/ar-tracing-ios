@@ -41,7 +41,7 @@ final class EveryScreenTests: HandsOnTests {
         tap("Put it on my paper")
         see("Rest your phone above the paper")
         try look("stand")
-        tap("Open the camera")
+        tap("Continue")
         XCTAssertTrue(app.buttons["Lock it here"].waitForExistence(timeout: 8))
         try look("place")
         tap("Lock it here")
@@ -71,7 +71,7 @@ final class EveryScreenTests: HandsOnTests {
         reach("Amaryllis")
         tap("Amaryllis")
         tap("Put it on my paper")
-        tap("Open the camera")
+        tap("Continue")
         see("The camera is off")
         try look("camera-off")
     }

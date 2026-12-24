@@ -1,8 +1,10 @@
 import AVKit
+import StoreKit
 import SwiftUI
 
 struct FinishedScreen: View {
     @Environment(Desk.self) private var desk
+    @Environment(\.requestReview) private var askForStars
     @State private var isSaving = false
     @State private var isSaved = false
     @State private var film: AVPlayer?
@@ -13,7 +15,7 @@ struct FinishedScreen: View {
             HStack {
                 RoundButton("chevron.left", "Keep drawing", fill: .black.opacity(0.14), tint: .white, action: desk.keepDrawing)
                 Spacer()
-                Button("Done", action: desk.done).font(.bold()).frame(minWidth: 60, minHeight: 44).contentShape(.rect)
+                Button("Done", action: leave).font(.bold()).frame(minWidth: 60, minHeight: 44).contentShape(.rect)
             }
             Text("You drew that").font(.title(46)).minimumScaleFactor(0.7).lineLimit(1).accessibilityAddTraits(.isHeader)
             if let drawing = desk.drawing {
@@ -65,6 +67,14 @@ struct FinishedScreen: View {
         .padding(12).background(.black.opacity(0.13), in: .rect(cornerRadius: 24))
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
+    }
+
+    /// Someone who just kept a drawing is a good person to ask. Apple shows its own question, three times a year at most.
+    private func leave() {
+        desk.done()
+        #if !targetEnvironment(simulator)
+        if isSaved { askForStars() }
+        #endif
     }
 
     private func save() async {
