@@ -47,7 +47,7 @@
 "Privacy" = "プライバシー";
 "Nothing leaves your phone" = "データはiPhoneの外に出ません";
 "%@ has no account, no ads and no tracking. It does not send your photos, your drawings or anything about you to anyone." = "%@にはアカウントも広告も追跡もありません。写真や絵、あなたに関する情報を誰かに送ることはありません。";
-"The camera is only used to show your paper. Nothing is recorded unless you turn on time-lapse, and that video stays on your phone." = "カメラは紙を映すためだけに使います。タイムラプスをオンにしない限り何も録画されず、その動画もiPhoneの中に残ります。";
+"The camera is only used to show your paper and to take the picture of your finished drawing. Nothing is filmed unless you turn on time-lapse. Both stay on your phone." = "カメラは、紙を映すことと、完成した絵の写真を撮ることだけに使います。タイムラプスをオンにしない限り、録画はしません。どちらもiPhoneの中だけに保存されます。";
 "When you pick a photo, the app sees only that one photo. When you save a drawing, the app can add it to Photos but cannot look at what is there." = "写真を選ぶと、アプリが見るのはその1枚だけです。絵を保存するとき、アプリは「写真」に追加できますが、中身を見ることはできません。";
 "Unfinished drawings are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them." = "描きかけの絵は、仕上げるか削除するまで、iPhoneと（作成している場合は）そのバックアップに保存されます。アプリを削除すると、描きかけの絵も削除されます。";
 "Apple handles payments. The app only learns whether your plan is running." = "お支払いはAppleが処理します。アプリにわかるのは、プランが有効かどうかだけです。";

@@ -47,7 +47,7 @@
 "Privacy" = "Privacidad";
 "Nothing leaves your phone" = "Nada sale de tu iPhone";
 "%@ has no account, no ads and no tracking. It does not send your photos, your drawings or anything about you to anyone." = "%@ no tiene cuentas, anuncios ni rastreo. No envía tus fotos, tus dibujos ni nada sobre ti a nadie.";
-"The camera is only used to show your paper. Nothing is recorded unless you turn on time-lapse, and that video stays on your phone." = "La cámara solo se usa para mostrar tu papel. No se graba nada a menos que actives la cámara rápida, y ese video se queda en tu iPhone.";
+"The camera is only used to show your paper and to take the picture of your finished drawing. Nothing is filmed unless you turn on time-lapse. Both stay on your phone." = "La cámara solo se usa para mostrar tu hoja y tomar la foto de tu dibujo terminado. No se graba ningún video a menos que actives la cámara rápida. Todo se queda en tu iPhone.";
 "When you pick a photo, the app sees only that one photo. When you save a drawing, the app can add it to Photos but cannot look at what is there." = "Cuando eliges una foto, la app solo ve esa foto. Cuando guardas un dibujo, la app puede agregarlo a Fotos, pero no puede ver lo que hay ahí.";
 "Unfinished drawings are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them." = "Los dibujos sin terminar se guardan en tu iPhone, y en su copia de seguridad si haces una, hasta que los termines o los elimines. Si borras la app, también se borran.";
 "Apple handles payments. The app only learns whether your plan is running." = "Apple se encarga de los pagos. La app solo sabe si tu plan está activo.";
