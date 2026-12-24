@@ -1,0 +1,160 @@
+import XCTest
+@testable import OntoPaper
+
+/// What happens after each tap, without the screens. The scheme hands the pretend camera a photo of paper.
+@MainActor
+final class DeskTests: XCTestCase {
+    private var place: URL!
+    private var store: UserDefaults!
+    private var desk: Desk!
+
+    override func setUp() async throws {
+        place = .temporaryDirectory.appending(path: "desk-\(UUID().uuidString)")
+        store = try XCTUnwrap(UserDefaults(suiteName: "desk"))
+        store.removePersistentDomain(forName: "desk")
+        desk = freshDesk()
+    }
+
+    override func tearDown() async throws {
+        desk.camera.turnOff()
+        UIApplication.shared.isIdleTimerDisabled = false
+        try? FileManager.default.removeItem(at: place)
+    }
+
+    /// The same phone after the app was closed and opened again.
+    private func freshDesk() -> Desk { Desk(store: store, drafts: Drafts(folder: place)) }
+
+    private func wait(_ what: String, until isTrue: () -> Bool) async throws {
+        let end = Date.now + 10
+        while !isTrue(), Date.now < end { try await Task.sleep(for: .milliseconds(50)) }
+        XCTAssertTrue(isTrue(), what)
+    }
+
+    private func openCamera() async throws {
+        desk.openCamera()
+        try await wait("the camera starts") { desk.camera.status == .live }
+    }
+
+    private func plainPhoto(_ shade: CGFloat) throws -> Data {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        return try XCTUnwrap(UIGraphicsImageRenderer(size: CGSize(width: 400, height: 300), format: format).image { canvas in
+            UIColor(white: shade, alpha: 1).setFill()
+            canvas.fill(CGRect(x: 0, y: 0, width: 400, height: 300))
+        }.jpegData(compressionQuality: 0.9))
+    }
+
+    func testAPhotoWithoutASubjectIsUsedWhole() async throws {
+        await desk.choose(photo: try plainPhoto(0.6))
+        XCTAssertEqual(desk.screen, .look)
+        let work = try XCTUnwrap(desk.work)
+        XCTAssertNil(work.cutOut)
+        XCTAssertFalse(work.look.removesBackground)
+        XCTAssertTrue(work.base === work.original)
+    }
+
+    func testAPhotoThatCannotBeReadSaysSo() async {
+        await desk.choose(photo: Data("not a photo".utf8))
+        XCTAssertNil(desk.work)
+        XCTAssertEqual(desk.note, "That photo couldn’t be opened. Try another one.")
+        await desk.choose(photo: nil)
+        XCTAssertNil(desk.work)
+        XCTAssertFalse(desk.isLoadingPhoto)
+    }
+
+    /// Photos count when they are locked over paper, not when they are looked at.
+    func testTheFourthPhotoAsksAndKeepsThePhoto() async throws {
+        for shade in [0.2, 0.4, 0.6] {
+            let photo = try plainPhoto(shade)
+            await desk.choose(photo: photo)
+            let left = desk.allowance.left
+            desk.backToPictures()
+            XCTAssertEqual(desk.allowance.left, left, "looking is free")
+            await desk.choose(photo: photo)
+            try await openCamera()
+            desk.lock()
+            desk.lock()
+            XCTAssertEqual(desk.allowance.left, left - 1)
+            desk.leaveTrace()
+            try await wait("the camera rests") { desk.camera.status == .off }
+        }
+        await desk.choose(photo: try plainPhoto(0.8))
+        XCTAssertEqual(desk.lockedBy, .photo)
+        XCTAssertNotNil(desk.work, "the photo waits while they decide")
+        desk.unlockClosed()
+        XCTAssertNil(desk.lockedBy)
+        XCTAssertEqual(desk.screen, .pictures)
+        await desk.choose(photo: try plainPhoto(0.4))
+        XCTAssertNil(desk.lockedBy, "a photo that was used before stays free")
+    }
+
+    func testTheScreenStaysAwakeOnlyWhileLocked() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
+        desk.lock()
+        XCTAssertTrue(UIApplication.shared.isIdleTimerDisabled)
+        desk.liftLock()
+        XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
+        desk.lock()
+        desk.leaveTrace()
+        XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
+    }
+
+    /// Back, and straight into the drawing again, before the camera had time to rest.
+    func testGoingStraightBackKeepsTheCameraOn() async throws {
+        desk.choices.makesTimeLapse = true
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        try await Task.sleep(for: .seconds(1))
+        desk.leaveTrace()
+        desk.resume(try XCTUnwrap(desk.drafts.cards.first).id)
+        try await Task.sleep(for: .seconds(2))
+        XCTAssertEqual(desk.camera.status, .live)
+    }
+
+    /// A call comes in, or the app is swiped away: everything about the drawing is still there.
+    func testNothingIsLostWhenTheAppIsClosed() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        let work = try XCTUnwrap(desk.work)
+        work.look = Look(style: .shading, detail: 0.8, isFlipped: true)
+        try await openCamera()
+        work.placement = Placement(x: 0.4, y: 0.3, scale: 1.3, angle: 0.2)
+        desk.lock()
+        work.strength = 0.4
+        desk.wentAway()
+        let later = freshDesk()
+        let card = try XCTUnwrap(later.drafts.cards.first)
+        XCTAssertEqual(card.title, "Amaryllis")
+        later.resume(card.id)
+        let again = try XCTUnwrap(later.work)
+        XCTAssertEqual(again.look, work.look)
+        XCTAssertEqual(again.placement, work.placement)
+        XCTAssertEqual(again.strength, 0.4)
+        later.camera.turnOff()
+    }
+
+    func testChoicesAreRemembered() {
+        desk.choices.guideColor = .blue
+        desk.choices.makesTimeLapse = true
+        desk.leaveWelcome()
+        let later = freshDesk()
+        XCTAssertEqual(later.choices.guideColor, .blue)
+        XCTAssertTrue(later.choices.makesTimeLapse)
+        XCTAssertEqual(later.screen, .pictures, "the welcome comes up once")
+    }
+
+    func testTimeLapseIsOffUntilAskedFor() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        XCTAssertFalse(desk.isRecording)
+        desk.liftLock()
+        desk.choices.makesTimeLapse = true
+        desk.lock()
+        XCTAssertTrue(desk.isRecording)
+        desk.leaveTrace()
+        XCTAssertFalse(desk.isRecording)
+    }
+}

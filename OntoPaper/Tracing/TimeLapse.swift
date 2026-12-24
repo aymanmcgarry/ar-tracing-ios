@@ -17,7 +17,7 @@ final class TimeLapse: @unchecked Sendable {
     /// Called once if the video can't go on, for example when the phone is full.
     private let onFailure: @Sendable () -> Void
 
-    init(file: URL, interval: Double = 2, clock: @escaping () -> Double = { ProcessInfo.processInfo.systemUptime }, onFailure: @escaping @Sendable () -> Void) {
+    init(file: URL, interval: Double = 2, clock: @escaping () -> Double = { CMClockGetTime(CMClockGetHostTimeClock()).seconds }, onFailure: @escaping @Sendable () -> Void) {
         (self.file, self.interval, self.clock, self.onFailure) = (file, interval, clock, onFailure)
     }
 

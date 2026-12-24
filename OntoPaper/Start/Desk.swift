@@ -30,6 +30,8 @@ final class Desk {
     private(set) var tracing = Tracing.placing
     private(set) var isLoadingPhoto = false
     private(set) var isFinishing = false
+    /// A time-lapse is being filmed. The screen has to say so.
+    private(set) var isRecording = false
     private(set) var drawing: Drawing?
     /// A short message at the bottom of the screen.
     private(set) var note: String?
@@ -41,21 +43,34 @@ final class Desk {
     @ObservationIgnored private var screenSize = CGSize(width: 393, height: 852)
     /// True once this drawing has been locked, so going back must not lose it.
     @ObservationIgnored private var hasBegun = false
-    @ObservationIgnored private var isRecording = false
+    /// Counts how often the camera was asked for, so that a late goodbye doesn't switch off a new visit.
+    @ObservationIgnored private var visits = 0
 
-    init() {
+    init(store: UserDefaults = .standard, drafts: Drafts? = nil) {
         if Facts.isTest("-freshStart") {
             if let name = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: name) }
             try? FileManager.default.removeItem(at: URL.applicationSupportDirectory.appending(path: "Drafts"))
         }
-        let choices = Choices()
+        let choices = Choices(store: store)
         self.choices = choices
-        allowance = PhotoAllowance()
-        drafts = Drafts()
+        allowance = PhotoAllowance(store: store)
+        self.drafts = drafts ?? Drafts()
         screen = choices.sawWelcome ? .pictures : .welcome
     }
 
-    private func go(_ next: Screen) { withAnimation(.smooth(duration: 0.35)) { screen = next } }
+    /// While one screen fades into the next, a second tap would land on whatever comes up under the finger.
+    private(set) var isTurning = false
+    @ObservationIgnored private var turn: Task<Void, Never>?
+
+    private func go(_ next: Screen) {
+        isTurning = true
+        withAnimation(.smooth(duration: 0.35)) { screen = next }
+        turn?.cancel()
+        turn = Task {
+            try? await Task.sleep(for: .seconds(0.4))
+            if !Task.isCancelled { isTurning = false }
+        }
+    }
 
     func say(_ text: String) {
         noteTimer?.cancel()
@@ -142,6 +157,7 @@ final class Desk {
 
     func openCamera() {
         choices.sawStand = true
+        visits += 1
         tracing = .placing
         go(.trace)
         Task {
@@ -153,7 +169,7 @@ final class Desk {
     func onScreen(_ size: CGSize) { if size.width > 0, size.height > 0 { screenSize = size } }
 
     func lock() {
-        guard let work, camera.status == .live else { return }
+        guard let work, tracing == .placing, camera.status == .live else { return }
         if let mark = work.fingerprint { allowance.count(mark) }
         hasBegun = true
         withAnimation(.snappy) { tracing = .locked }
@@ -258,17 +274,20 @@ final class Desk {
         isRecording = true
         let file = drafts.folder(for: work.id).appending(path: "clip-\(UUID().uuidString).mov")
         camera.film(with: TimeLapse(file: file) { [weak self] in
-            Task { @MainActor in self?.say("The time-lapse stopped because your iPhone is full. You can keep drawing.") }
+            Task { @MainActor in
+                self?.isRecording = false
+                self?.say("The time-lapse stopped because your iPhone is full. You can keep drawing.")
+            }
         })
     }
 
     private func pauseRecording(thenStopCamera: Bool = false) {
         guard let work else { return }
         isRecording = false
-        let hold = UIApplication.shared.beginBackgroundTask()
+        let hold = UIApplication.shared.beginBackgroundTask(), visit = visits
         Task {
             await keepClip(for: work)
-            if thenStopCamera { camera.turnOff() }
+            if thenStopCamera, visit == visits { camera.turnOff() }
             UIApplication.shared.endBackgroundTask(hold)
         }
     }
@@ -329,6 +348,7 @@ final class Desk {
             Task { if await PaperCamera.mayLook() { openCamera() } }
         }
         guard screen == .trace, camera.status == .off else { return }
+        visits += 1
         Task {
             await camera.turnOn()
             guard tracing == .locked else { camera.freeze(false); return }

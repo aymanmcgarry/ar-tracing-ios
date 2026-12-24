@@ -16,6 +16,7 @@ struct Stage: View {
             case .finished: FinishedScreen().transition(.opacity)
             }
         }
+        .allowsHitTesting(!desk.isTurning)
         // Only decides whether the clock at the top is black or white. All colors are fixed.
         .preferredColorScheme(desk.lockedBy != nil || [.pictures, .look].contains(desk.screen) ? .light : .dark)
         .overlay(alignment: .bottom) {

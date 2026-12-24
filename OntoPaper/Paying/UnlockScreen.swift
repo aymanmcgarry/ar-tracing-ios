@@ -16,15 +16,19 @@ struct UnlockScreen: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(headline).font(.title(38)).lineSpacing(-3).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                 Text(explanation).font(.plain()).foregroundStyle(Color.pale).fixedSize(horizontal: false, vertical: true)
-                Button { Task { await buy() } } label: { if isPaying { ProgressView().tint(.white) } else { Text(buttonText) } }
+                Button { Task { await buy() } } label: { if let buttonText, !isPaying { Text(buttonText) } else { ProgressView().tint(.white) } }
                     .buttonStyle(.pill).disabled(isPaying).padding(.top, 6).accessibilityIdentifier("buy")
-                Text("One payment. Never a subscription.").font(.strong(15)).frame(maxWidth: .infinity)
+                VStack(spacing: 3) {
+                    Text(desk.unlock.isOutOfReach ? "The App Store can’t be reached. Check your connection." : "One payment. Never a subscription.").font(.strong(15))
+                    Text("You buy a license to use the pictures. See Terms.").font(.plain(13)).foregroundStyle(Color.pale)
+                }
+                .multilineTextAlignment(.center).frame(maxWidth: .infinity)
                 HStack {
                     Button("Not now", action: close)
                     Spacer()
                     Button("Restore") { Task { await restore() } }.disabled(isPaying)
                     Spacer()
-                    Button("Terms") { open(Facts.appleTerms) }
+                    Button("Terms") { open(Facts.terms) }
                     Spacer()
                     Button("Privacy") { readsPrivacy = true }
                 }
@@ -39,6 +43,8 @@ struct UnlockScreen: View {
         .alert(answer ?? "", isPresented: Binding(get: { answer != nil }, set: { if !$0 { answer = nil } })) { Button("OK") {} }
         .sheet(isPresented: $readsPrivacy) { PrivacyPage() }
         .task { await desk.unlock.askPrice() }
+        // Also when a parent approves it, or it was bought on another phone.
+        .onChange(of: desk.unlock.isOpen) { if desk.unlock.isOpen { close() } }
     }
 
     private var headline: String {
@@ -52,7 +58,11 @@ struct UnlockScreen: View {
         }
     }
 
-    private var buttonText: String { desk.unlock.offer.map { "Unlock for \($0.displayPrice)" } ?? "Unlock everything" }
+    /// Nil while the price is on its way. Nobody is asked to pay before they have seen it.
+    private var buttonText: String? {
+        if let offer = desk.unlock.offer { return "Unlock for \(offer.displayPrice)" }
+        return desk.unlock.isOutOfReach ? "Try again" : nil
+    }
 
     private var hero: some View {
         GeometryReader { space in
@@ -79,9 +89,9 @@ struct UnlockScreen: View {
     private func buy() async {
         isPaying = true
         defer { isPaying = false }
+        guard desk.unlock.offer != nil else { return await desk.unlock.askPrice() }
         switch await desk.unlock.pay() {
-        case .opened: close()
-        case .changedMind: break
+        case .opened, .changedMind: break
         case .needsApproval: answer = "This purchase is waiting for approval. Everything opens by itself once it is approved."
         case .problem(let reason): answer = reason
         }
@@ -90,6 +100,6 @@ struct UnlockScreen: View {
     private func restore() async {
         isPaying = true
         defer { isPaying = false }
-        if await desk.unlock.restore() { close() } else { answer = "No earlier purchase was found for this Apple Account." }
+        if await !desk.unlock.restore() { answer = "No earlier purchase was found for this Apple Account." }
     }
 }

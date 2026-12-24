@@ -30,6 +30,7 @@ struct TraceScreen: View {
             }
             VStack(spacing: 0) {
                 topRow.padding(.horizontal, 20).padding(.top, 6)
+                if desk.isRecording { filming.padding(.top, 10).transition(.opacity) }
                 Spacer()
                 if isPlacing, desk.camera.seesWider, desk.camera.status == .live {
                     Button(desk.camera.isWide ? "0.5×" : "1×") { withAnimation { desk.camera.switchView() } }
@@ -133,6 +134,15 @@ struct TraceScreen: View {
                             fill: desk.camera.isLampOn ? Color(hex: 0xFFD23F) : Color(hex: 0x0A2F22).opacity(0.8), tint: desk.camera.isLampOn ? .ink : .white) { desk.camera.switchLamp() }
             } else { Color.clear.frame(width: 44, height: 44) }
         }
+    }
+
+    private var filming: some View {
+        HStack(spacing: 7) {
+            Circle().fill(Color.hot).frame(width: 9, height: 9)
+            Text("Filming time-lapse").font(.bold(14))
+        }
+        .foregroundStyle(.white).padding(.horizontal, 14).frame(height: 32).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder private var status: some View {

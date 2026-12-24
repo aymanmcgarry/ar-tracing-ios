@@ -12,6 +12,20 @@ final class Drafts {
         let title: String
         let started: Date
         let preview: UIImage?
+
+        func age(now: Date = .now, calendar: Calendar = .current) -> String {
+            let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: started), to: calendar.startOfDay(for: now)).day ?? 0
+            switch days {
+            // Below zero happens after flying west.
+            case ...0: return "Started today"
+            case 1: return "Started yesterday"
+            default:
+                var style = Date.FormatStyle.dateTime.month(.wide).day()
+                style.calendar = calendar
+                style.timeZone = calendar.timeZone
+                return "Started \(started.formatted(style))"
+            }
+        }
     }
 
     private struct Record: Codable {

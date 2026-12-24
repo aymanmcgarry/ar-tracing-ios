@@ -12,6 +12,8 @@ final class Unlock {
     private(set) var isOpen = false
     /// What Apple says it costs here. Nil until the App Store has answered.
     private(set) var offer: Product?
+    /// The App Store was asked for the price and didn’t answer.
+    private(set) var isOutOfReach = false
 
     /// Runs as long as the app does. Hears about approvals, refunds and payments on another phone.
     func keepWatch() async {
@@ -24,7 +26,9 @@ final class Unlock {
     }
 
     func askPrice() async {
-        if offer == nil { offer = try? await Product.products(for: [Self.id]).first }
+        guard offer == nil else { return }
+        offer = try? await Product.products(for: [Self.id]).first
+        isOutOfReach = offer == nil
     }
 
     /// Apple signs every receipt. One that can't be checked, or was refunded, doesn't count.
@@ -36,7 +40,10 @@ final class Unlock {
     func pay() async -> Answer {
         await askPrice()
         guard let offer else { return .problem("The App Store can’t be reached. Check your connection and try again.") }
-        guard let reply = try? await offer.purchase() else { return .problem("The payment didn’t go through. Please try again.") }
+        let reply: Product.PurchaseResult
+        do { reply = try await offer.purchase() } catch StoreKitError.userCancelled { return .changedMind } catch {
+            return .problem("The payment didn’t go through, and nothing was charged. Please try again.")
+        }
         if case .pending = reply { return .needsApproval }
         guard case .success(let signed) = reply else { return .changedMind }
         guard let receipt = try? signed.payloadValue else { return .problem("Apple couldn’t confirm the payment yet. Try Restore in a minute.") }

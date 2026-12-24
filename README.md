@@ -1,7 +1,7 @@
 # Onto Paper
 
 An iPhone app for tracing. Pick a picture, rest the phone above a sheet of paper, and follow the lines you see on the screen.
-Working name. Private until launch.
+Working name. Not in the App Store yet.
 
 ## What it does
 - 120 built-in pictures from old natural history books, or your own photo with the background removed.
@@ -26,11 +26,17 @@ Free: 24 pictures, 3 of your own photos, every tool. $19.99 once opens everythin
 | `OntoPaper/Design` | Colors, fonts and shared controls |
 | `design` | Approved design. `docs/PICTURES.md` lists where every picture comes from |
 
-Needs iOS 17. Only Apple's own frameworks. The Xcode project is made from `project.yml` with `xcodegen generate`.
+Needs iOS 18, the oldest version we can test. Only Apple's own frameworks. The Xcode project is made from `project.yml` with `xcodegen generate`.
 
 ## Trying it on a Mac
-Actions, then "Try on a Mac". It is only started by hand, because the free Mac minutes are shared with other projects.
-Logs and pictures of every step land on the `check-results` branch. The simulator has no camera, so it shows `Tests/paper.jpg`.
+Actions, then "Try on a Mac". It is only started by hand and one at a time, because the Macs are shared with other projects.
+The plan names the devices and, after a colon, single tests:
+`iPhone SE (3rd generation) @ 26.2 : OntoPaperUITests/EveryScreenTests; iPad (A16) @ 26.2 : OntoPaperUITests/TracingStoryTests`
+
+- Payments are tested on iOS 26.2, because Apple's test store is broken on 26.3 to 26.5.
+- `RandomTapsTests` taps around for 15 minutes and only runs when it is named.
+- `tools/look-inside.sh` looks for leftovers and works on Linux too. On the Mac it also opens the finished app.
+- Logs and pictures of every step land on the `results-…` branches. The simulator has no camera, so it shows `Tests/paper.jpg`.
 
 An iPhone app that also runs on iPad, in an iPhone-sized window. It has no widgets.
 
@@ -38,7 +44,5 @@ An iPhone app that also runs on iPad, in an iPhone-sized window. It has no widge
 Close focus and which lens is used, the light, how often Line up finds the page, the bump sensor, and how good cut-outs of real photos are.
 
 ## Before launch
-- Replace the two placeholders in `OntoPaper/Start/Facts.swift`: the contact address and the web page with the privacy text.
-  The rows that use them stay hidden until then.
 - Test on a real iPhone and a real iPad.
 - Apple developer account and a trademark check on the name.

@@ -1,31 +1,35 @@
 #!/bin/bash
-# Builds the app once, then tests it on each kind of device named. Runs on GitHub's Mac.
-#   tools/on-mac.sh "iPhone 17" "iPad (A16)"
-# TESTS can hold names of single tests. On an iPad only the walk through the screens is repeated.
+# Builds the app once, then tests it on each device in PLAN. Runs on GitHub's Mac.
+#   PLAN="iPhone 17 @ 26.2; iPad (A16) @ 26.2 : OntoPaperUITests/TracingStoryTests"
+# Without names after the colon, everything runs except the 15 minutes of random tapping.
 set -uo pipefail
-# Apple only takes apps made with this Xcode or newer.
-export DEVELOPER_DIR=/Applications/Xcode_26.2.app
+export DEVELOPER_DIR=$(ls -d /Applications/Xcode_"${XCODE}".app)
 out=$RUNNER_TEMP/report; mkdir -p "$out"
-# Paying in the test store is broken on iOS 26.3 to 26.5.
-ios=com.apple.CoreSimulator.SimRuntime.iOS-26-2
 common=(-project OntoPaper.xcodeproj -scheme OntoPaper -derivedDataPath "$RUNNER_TEMP/made")
+xcrun simctl list runtimes > "$out/simulators.txt"
 xcodegen generate
 if ! xcodebuild build-for-testing "${common[@]}" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO > "$out/build.log" 2>&1; then
   grep -E 'error:' "$out/build.log" | sort -u; exit 1
 fi
-# The simulator leaves out the real camera code, so build that once too.
-if ! xcodebuild build "${common[@]}" -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO > "$out/device.log" 2>&1; then
-  grep -E 'error:' "$out/device.log" | sort -u; exit 1
-fi
 grep -E 'OntoPaper.*warning:' "$out/build.log" | sort -u
 bad=0
-for kind in "$@"; do
-  name=${kind//[^A-Za-z0-9]/}
-  phone=$(xcrun simctl create "$name" "$kind" $ios) || { bad=1; continue; }
-  picks=(); for t in ${TESTS:-}; do picks+=("-only-testing:$t"); done
-  [[ $kind == iPad* && -z ${TESTS:-} ]] && picks=(-only-testing:OntoPaperUITests)
-  xcodebuild test-without-building "${common[@]}" -destination "id=$phone" ${picks[@]+"${picks[@]}"} -resultBundlePath "$RUNNER_TEMP/$name.xcresult" > "$out/$name.log" 2>&1 || bad=1
-  grep -E ' error: |^Test Case .*(passed|failed)' "$out/$name.log"
+# The simulator leaves out the real camera code. This is the app as customers get it, only unsigned.
+if xcodebuild build "${common[@]}" -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO > "$out/device.log" 2>&1; then
+  tools/look-inside.sh "$RUNNER_TEMP/made/Build/Products/Release-iphoneos/OntoPaper.app" | tee "$out/inside.log" || bad=1
+else grep -E 'error:' "$out/device.log" | sort -u; bad=1; fi
+
+while IFS= read -r line; do
+  [[ -z ${line// } ]] && continue
+  device=${line%%:*}; tests=; [[ $line == *:* ]] && tests=${line#*:}
+  kind=$(xargs <<< "${device%@*}"); ios=$(xargs <<< "${device#*@}")
+  name=${kind//[^A-Za-z0-9]/}-$ios
+  phone=$(xcrun simctl create "$name" "$kind" "com.apple.CoreSimulator.SimRuntime.iOS-${ios//./-}") || { echo "no $kind with iOS $ios"; bad=1; continue; }
+  picks=(); for t in $tests; do picks+=("-only-testing:$t"); done
+  [[ -z ${tests// } ]] && picks=(-skip-testing:OntoPaperUITests/RandomTapsTests)
+  echo "== $kind, iOS $ios"
+  xcodebuild test-without-building "${common[@]}" -destination "id=$phone" "${picks[@]}" -resultBundlePath "$RUNNER_TEMP/$name.xcresult" > "$out/$name.log" 2>&1 || bad=1
+  grep -E ' error: |^Test Case .*(passed|failed|skipped)' "$out/$name.log"
   xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$name.xcresult" --output-path "$out/$name"
-done
+  xcrun simctl delete "$phone"
+done <<< "${PLAN//;/$'\n'}"
 exit $bad

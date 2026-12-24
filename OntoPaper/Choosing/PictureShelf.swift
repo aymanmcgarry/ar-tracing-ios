@@ -71,7 +71,8 @@ struct PictureShelf: View {
     #endif
 
     private var photoPicker: some View {
-        PhotosPicker(selection: $picked, matching: .images, preferredItemEncoding: .compatible) { photoCard }
+        // Always the photo as it is, so that picking it again gives the same bytes and doesn't count twice.
+        PhotosPicker(selection: $picked, matching: .images, preferredItemEncoding: .current) { photoCard }
             .buttonStyle(.plain).accessibilityIdentifier("myPhoto")
     }
 
@@ -171,18 +172,12 @@ private struct DraftCard: View {
     let card: Drafts.Card
     @State private var asksToRemove = false
 
-    private var started: String {
-        if Calendar.current.isDateInToday(card.started) { return "Started today" }
-        if Calendar.current.isDateInYesterday(card.started) { return "Started yesterday" }
-        return "Started \(card.started.formatted(.dateTime.month(.wide).day()))"
-    }
-
     var body: some View {
         Button { desk.resume(card.id) } label: {
             HStack(alignment: .top, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(card.title).font(.title(27)).lineLimit(2).minimumScaleFactor(0.7)
-                    Text(started).font(.plain(16)).foregroundStyle(Color.pale)
+                    Text(card.age()).font(.plain(16)).foregroundStyle(Color.pale)
                     Spacer(minLength: 8)
                     Text("Continue").font(.bold(16)).padding(.horizontal, 20).frame(height: 46).background(Color.hot, in: .capsule)
                 }

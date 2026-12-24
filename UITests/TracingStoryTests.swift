@@ -1,51 +1,9 @@
+import StoreKit
 import StoreKitTest
 import XCTest
 
 /// Uses the app from start to end, the way someone at a kitchen table would, and photographs each step.
-final class TracingStoryTests: XCTestCase {
-    private lazy var app = XCUIApplication()
-    private var switches = ["-freshStart"]
-
-    override func setUpWithError() throws { continueAfterFailure = false }
-
-    private func launch() {
-        app.launchArguments = switches
-        let given = ProcessInfo.processInfo.environment
-        app.launchEnvironment = given.filter { $0.key.hasPrefix("DEMO_") }
-        app.launch()
-    }
-
-    private func shoot(_ step: String) {
-        sleep(1)
-        let picture = XCTAttachment(screenshot: app.windows.firstMatch.screenshot(), quality: .original)
-        picture.name = "step-" + step
-        picture.lifetime = .keepAlways
-        add(picture)
-    }
-
-    private func tap(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: 12), "no button called \(name)", file: file, line: line)
-        // A page on top of another can have the same button, such as Close.
-        let button = app.buttons.matching(identifier: name).allElementsBoundByIndex.last { $0.isHittable }
-        (button ?? app.buttons[name].firstMatch).tap()
-    }
-
-    private func see(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(app.staticTexts[text].firstMatch.waitForExistence(timeout: 12), "can't see \(text)", file: file, line: line)
-    }
-
-    /// iOS asks by itself, outside the app.
-    private func allowSaving() {
-        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
-        if allow.waitForExistence(timeout: 5) { allow.tap() }
-    }
-
-    private func open() {
-        launch()
-        tap("Choose a picture")
-        see("Pictures")
-    }
-
+final class TracingStoryTests: HandsOnTests {
     /// A built-in picture from the first open to a saved drawing, stopping halfway to come back later.
     func testFirstDrawing() {
         launch()
@@ -77,6 +35,10 @@ final class TracingStoryTests: XCTestCase {
         shoot("09-locked")
         sleep(1)
         shoot("10-tracing")
+        let spot = guide.frame
+        app.swipeLeft(velocity: .slow)
+        app.pinch(withScale: 1.4, velocity: 1)
+        XCTAssertEqual(guide.frame, spot, "a locked picture doesn't move")
         app.descendants(matching: .any)["peek"].firstMatch.press(forDuration: 1)
         tap("Back")
         see("Keep going")
@@ -87,7 +49,7 @@ final class TracingStoryTests: XCTestCase {
         see("You drew that")
         shoot("12-finished")
         tap("Save")
-        allowSaving()
+        answerApple("Allow")
         XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 12))
         tap("Done")
         see("Pictures")
@@ -152,10 +114,12 @@ final class TracingStoryTests: XCTestCase {
         tap("Put it on my paper")
         tap("Open the camera")
         tap("Lock it here")
-        sleep(7)
+        XCTAssertTrue(app.staticTexts["Filming time-lapse"].waitForExistence(timeout: 5), "filming must be visible")
+        shoot("26-filming")
+        sleep(6)
         tap("Finish")
         see("You drew that")
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Time-lapse, '")).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(buttons(starting: "Time-lapse, ").waitForExistence(timeout: 5))
         shoot("19-finished-time-lapse")
     }
 
@@ -165,7 +129,7 @@ final class TracingStoryTests: XCTestCase {
             tap(name)
             shoot("20-pictures-\(name.lowercased().replacingOccurrences(of: " ", with: "-"))")
         }
-        app.buttons.matching(NSPredicate(format: "label ENDSWITH ', locked'")).firstMatch.tap()
+        lockedPicture.tap()
         see("This one is ready to trace")
         shoot("25-paid-for-a-picture")
         tap("Not now")
@@ -175,7 +139,7 @@ final class TracingStoryTests: XCTestCase {
         tap("Help")
         shoot("22-help")
         tap("Close")
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Unlock everything'")).firstMatch.tap()
+        buttons(starting: "Unlock everything").tap()
         see("Trace anything you like")
         shoot("23-paid-from-settings")
         tap("Not now")
@@ -191,5 +155,141 @@ final class TracingStoryTests: XCTestCase {
         shoot("24-camera-off")
         tap("Back to pictures")
         see("Pictures")
+    }
+
+    /// Swiped away in the middle of a drawing.
+    func testClosedHalfway() {
+        open()
+        putOnPaper("Amaryllis")
+        app.swipeUp(velocity: .slow)
+        let spot = guide.frame
+        tap("Lock it here")
+        XCTAssertTrue(app.buttons["Finish"].waitForExistence(timeout: 5))
+        app.terminate()
+        launch(again: true)
+        see("Keep going")
+        tap("Continue Amaryllis")
+        XCTAssertTrue(app.buttons["Lock it here"].waitForExistence(timeout: 8))
+        sleep(1)
+        XCTAssertEqual(guide.frame.midY, spot.midY, accuracy: 2)
+        XCTAssertEqual(guide.frame.width, spot.width, accuracy: 2)
+    }
+
+    /// Quick double taps must do one thing, and never press what comes up next.
+    func testDoubleTaps() {
+        launch()
+        app.buttons["Choose a picture"].doubleTap()
+        see("Pictures")
+        sleep(1)
+        XCTAssertFalse(app.buttons["Put it on my paper"].exists || app.buttons["buy"].exists)
+        app.buttons["Amaryllis"].doubleTap()
+        XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 8))
+        sleep(1)
+        app.buttons["Put it on my paper"].doubleTap()
+        see("Rest your phone above the paper")
+        sleep(1)
+        XCTAssertTrue(app.buttons["Open the camera"].exists)
+        app.buttons["Open the camera"].doubleTap()
+        sleep(2)
+        XCTAssertTrue(app.buttons["Lock it here"].exists)
+        app.buttons["Lock it here"].doubleTap()
+        sleep(1)
+        app.buttons["Finish"].doubleTap()
+        see("You drew that")
+        sleep(1)
+        app.buttons["Save"].doubleTap()
+        answerApple("Allow")
+        XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 12))
+    }
+
+    /// Everything the other stories walk past.
+    func testTheOtherButtons() {
+        open()
+        tap("Amaryllis")
+        tap("Mirror")
+        let detail = app.descendants(matching: .any)["Detail"].firstMatch
+        let before = detail.value as? String
+        detail.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertNotEqual(detail.value as? String, before)
+        tap("Put it on my paper")
+        tap("Back")
+        tap("Put it on my paper")
+        tap("Open the camera")
+        tap("Turn the light on")
+        tap("Turn the light off")
+        tap("Lock it here")
+        tap("Locked in place")
+        tap("Lock it here")
+        tap("Finish")
+        tap("Keep drawing")
+        tap("Lock it here")
+        tap("Finish")
+        tap("Share")
+        XCTAssertTrue(app.otherElements["ActivityListView"].firstMatch.waitForExistence(timeout: 12), "Apple's share sheet")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
+        tap("Keep drawing")
+        tap("Lock it here")
+        tap("Back")
+        tap("Remove Amaryllis")
+        tap("Remove")
+        XCTAssertTrue(app.staticTexts["Keep going"].waitForNonExistence(timeout: 5))
+        tap("Settings")
+        tap("Blue")
+        XCTAssertTrue(app.buttons["Blue"].isSelected)
+        tap("How to rest your phone")
+        tap("Got it")
+        tap("Privacy: nothing leaves your phone")
+        see("Nothing leaves your phone")
+        XCTAssertTrue(app.links["Read this on the web"].exists || app.buttons["Read this on the web"].exists)
+        tap("Close")
+        tap("Restore purchase")
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 20))
+        XCTAssertTrue(app.alerts.firstMatch.label.contains("No earlier purchase"))
+        app.alerts.buttons["OK"].tap()
+        tap("Close")
+        see("Pictures")
+    }
+
+    func testSavingRefused() {
+        app.resetAuthorizationStatus(for: .photos)
+        open()
+        putOnPaper("Amaryllis")
+        tap("Lock it here")
+        tap("Finish")
+        tap("Save")
+        answerApple("Don’t Allow")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Saving is turned off'")).firstMatch.waitForExistence(timeout: 8))
+        shoot("27-saving-refused")
+        XCTAssertTrue(app.buttons["Share"].isHittable, "there is another way")
+        app.resetAuthorizationStatus(for: .photos)
+    }
+
+    /// No connection first, then a parent has to approve. The picture they picked is still there at the end.
+    @MainActor
+    func testPayingTheHardWay() async throws {
+        let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.resetToDefaultState()
+        bank.clearTransactions()
+        bank.disableDialogs = true
+        bank.askToBuyEnabled = true
+        try await bank.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        open()
+        lockedPicture.tap()
+        see("The App Store can’t be reached. Check your connection.")
+        XCTAssertEqual(app.buttons["buy"].label, "Try again")
+        shoot("28-paid-screen-offline")
+        try await bank.setSimulatedError(nil, forAPI: .loadProducts)
+        app.buttons["buy"].tap()
+        XCTAssertTrue(buttons(starting: "Unlock for").waitForExistence(timeout: 12))
+        XCTAssertTrue(app.buttons["buy"].label.contains("19.99"))
+        app.buttons["buy"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 12))
+        XCTAssertTrue(app.alerts.firstMatch.label.contains("waiting for approval"))
+        shoot("29-waiting-for-approval")
+        app.alerts.buttons["OK"].tap()
+        try bank.approveAskToBuyTransaction(identifier: XCTUnwrap(bank.allTransactions().first).identifier)
+        XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 20), "it carries on with the picture they picked")
+        bank.resetToDefaultState()
+        bank.clearTransactions()
     }
 }

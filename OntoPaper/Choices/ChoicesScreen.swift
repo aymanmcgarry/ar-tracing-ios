@@ -102,7 +102,8 @@ struct HelpPage: View {
                     Text(answer).font(.plain())
                 }
             }
-            if let link = Facts.contactLink { Link("Write to us", destination: link).font(.bold()).tint(.hot) }
+            Link("Write to us", destination: Facts.mail).font(.bold()).tint(.leaf).frame(minHeight: 44)
+            Link("Help on the web", destination: Facts.helpPage).font(.bold()).tint(.leaf).frame(minHeight: 44)
         }
     }
 }
@@ -114,9 +115,9 @@ struct PrivacyPage: View {
             Text("\(Facts.name) has no account, no ads and no tracking. It does not send your photos, your drawings or anything about you to anyone.")
             Text("The camera is only used to show your paper. Nothing is recorded unless you turn on time-lapse, and that video stays on your phone.")
             Text("When you pick a photo, the app sees only that one photo. When you save a drawing, the app can add it to Photos but cannot look at what is there.")
-            Text("Unfinished drawings are kept on your phone until you finish or remove them. Deleting the app deletes them.")
+            Text("Unfinished drawings are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them.")
             Text("Apple handles payments. The app only learns whether everything is unlocked.")
-            if let link = Facts.privacyLink { Link("Read this on the web", destination: link).font(.bold()).tint(.hot) }
+            Link("Read this on the web", destination: Facts.privacyPage).font(.bold()).tint(.leaf).frame(minHeight: 44)
         }
     }
 }

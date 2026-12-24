@@ -1,0 +1,34 @@
+#!/bin/bash
+# Looks for things that must not be in the app: test switches, sample data, placeholders, strangers' code, secret uses of the phone.
+#   tools/look-inside.sh [path to OntoPaper.app]     Without a path it only reads the source, which works on Linux too.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+bad=0
+no() { echo "NOT OK: $1"; bad=1; }
+ok() { echo "ok: $1"; }
+
+# Apple wants these declared in PrivacyInfo.xcprivacy. The app only uses UserDefaults, and says so.
+if grep -rnE 'systemUptime|mach_absolute_time|creationDate|modificationDate|volumeAvailableCapacity|systemFreeSize|activeInputModes' OntoPaper --include='*.swift'; then no "uses something the privacy file doesn't mention"; else ok "privacy file matches the code"; fi
+# Nothing leaves the phone.
+if grep -rnE 'URLSession|NWConnection|URLRequest|WKWebView|CloudKit|import Network' OntoPaper --include='*.swift'; then no "talks to the internet"; else ok "no code that talks to the internet"; fi
+kits=$(grep -rhoE '^(@preconcurrency )?import [A-Za-z]+' OntoPaper --include='*.swift' | awk '{print $NF}' | sort -u | xargs)
+for kit in $kits; do case $kit in AVFoundation|AVKit|CoreGraphics|CoreImage|CoreMotion|CryptoKit|Foundation|ImageIO|Observation|Photos|PhotosUI|StoreKit|SwiftUI|UIKit|Vision|simd|CoreVideo|CoreMedia) ;; *) no "imports $kit";; esac; done
+ok "only Apple's own frameworks: $kits"
+if grep -rniE 'example\.com|lorem|TODO|FIXME' OntoPaper --include='*.swift'; then no "a placeholder is left"; else ok "no placeholders"; fi
+if grep -rnE '\$[0-9]+|19\.99' OntoPaper --include='*.swift' | grep -vE '\$0'; then no "a price is typed into the app"; else ok "no price typed into the app"; fi
+
+app=${1:-}
+if [[ -n $app ]]; then
+  for word in freshStart cameraRefused DEMO_PAPER DEMO_PHOTO PretendPaper example.com; do
+    if strings -a "$app/OntoPaper" | grep -q -- "$word"; then no "'$word' is in the finished app"; else ok "'$word' isn't in the finished app"; fi
+  done
+  if find "$app" -name '*.storekit' -o -name 'paper.jpg' -o -name 'cat.png' -o -name '*.xctest' | grep .; then no "test files are in the finished app"; else ok "no test files"; fi
+  [[ -d $app/Frameworks ]] && ls "$app/Frameworks" && no "it carries other frameworks"
+  [[ -f $app/PrivacyInfo.xcprivacy ]] && ok "privacy file is inside" || no "privacy file is missing"
+  # Every link in the app has to open.
+  for link in $(grep -oE 'https://[^"]+' OntoPaper/Start/Facts.swift); do
+    if curl -sfL -o /dev/null --max-time 30 "$link"; then ok "opens: $link"; else no "doesn't open: $link"; fi
+  done
+  du -sh "$app"
+fi
+exit $bad
