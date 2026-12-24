@@ -1,0 +1,18 @@
+@font-face{font-family:Gloock;src:url(f/node_modules/@fontsource/gloock/files/gloock-latin-400-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(f/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2)}
+@font-face{font-family:RHD;font-weight:300 900;src:url(f/node_modules/@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2)}
+@font-face{font-family:Sora;font-weight:100 800;src:url(f/node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2)}
+@font-face{font-family:Lexend;font-weight:100 900;src:url(f/node_modules/@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2)}
+@font-face{font-family:Syne;font-weight:400 800;src:url(f/node_modules/@fontsource-variable/syne/files/syne-latin-wght-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{font:16px/1.4 Figtree;-webkit-font-smoothing:antialiased}
+.ph{width:417px;height:876px;border-radius:66px;background:#0b0b0d;padding:12px;box-shadow:0 0 0 1.500px #55555c inset,0 34px 60px -22px #0007;flex:none}
+.sc{width:393px;height:852px;border-radius:54px;overflow:hidden;position:relative}
+.st{position:absolute;left:0;right:0;top:18px;display:flex;justify-content:space-between;padding:0 31px 0 45px;z-index:9;font:600 16px Figtree}.st span{transform:translateY(2px)}
+.isl{position:absolute;left:134px;top:11px;width:125px;height:36px;border-radius:20px;background:#000;z-index:9}
+.hm{position:absolute;left:127px;bottom:8px;width:139px;height:5px;border-radius:5px;z-index:9}
+.a{position:absolute}.r{display:flex;align-items:center}.c{display:flex;align-items:center;justify-content:center}
+.L1 h1,.L1 h2{font-family:Gloock;font-weight:400;letter-spacing:-.01em;line-height:1.02}
+.L2{font-family:RHD}.L2 h1,.L2 h2{font-weight:800;letter-spacing:-.035em;line-height:.98}
+.L3{font-family:Sora}.L3 h1,.L3 h2{font-weight:600;letter-spacing:-.04em;line-height:1.06}
+.L4{font-family:Lexend}.L4 h1,.L4 h2{font-weight:700;letter-spacing:-.045em;line-height:1}
+.L5{font-family:Figtree}.L5 h1,.L5 h2{font-family:Syne;font-weight:800;letter-spacing:-.045em;line-height:.95}
