@@ -8,7 +8,7 @@ Nothing here has been sent to Apple. Every line has to match a promise that a te
 - **Keywords (96 of 100):** drawing,sketch,camera,picture,stencil,art,outline,pencil,lines,copy,flowers,birds,beginner,craft
   Left out: lucida (a rival's name) and learn (there are no lessons). Check the searches again when gate 3 has passed.
   Searches to aim for: tracing paper (6 of the first 10 apps are small), trace photo (5 of 9). Not ar drawing, tracing app or camera lucida, which are full of big apps.
-- **Screenshots and captions:** what sets it apart is in the first one, then how it works, then the rest. Bold text, with the key word larger.
+- **Screenshots and captions:** the result, how it works, then the rest. The first one changes when the feature that sets us apart is settled. Bold text, with the key word larger.
   1. An own photo with one part lit up over a half-drawn page: Trace any photo, **part by part**
   2. A flower half drawn: Rest your phone, **follow the lines**
   3. The fifth part, with the rest drawn: Keep your hand **off your lines**
@@ -58,7 +58,7 @@ One unfinished drawing waits at the top of the Pictures screen, exactly where it
 ## Notes for the reviewer
 - The app lays a picture over the live camera, so it needs a real iPhone, resting about 8 inches above a sheet of paper. A recording from a real iPhone goes with the submission.
 - To try it for free: Choose a picture, Amaryllis, Put it on my paper, Continue, Lock it here, Finish.
-- **What is different here:** Part by part. After Lock it here, tap Part by part above the panel, choose Right hand or Left hand, then Next part. One part of the picture is lit and the rest is faint. The six parts hold about the same amount of lines and come in an order that keeps the drawing hand off finished lines. It works with every picture and every photo, and it is free. None of the 10 tracing apps we compared on December 24, 2026 states this.
+- **Part by part:** after Lock it here, tap Part by part above the panel, choose Right hand or Left hand, then Next part. It works with every picture and every photo, and it is free.
 - To see the plan: tap any picture with a lock, or Settings, Full Shelf. The camera, the tracing and every tool are free. The plan is for pictures and for more of your own photos.
 - **The page with the price comes up by itself once.** That is after someone's first finished drawing, when they tap Done. It can be closed at once, and closing leads back to the drawing. It never comes up by itself again, and not at all for someone who has the plan, has seen the page before, or while the price can't be loaded. It also opens when someone taps a locked picture or Full Shelf in Settings.
 - **What subscribers get every month:** an app update with 10 new pictures on one theme. The page New every month, right on the Pictures screen, shows every set that is in this version, and version 1.0 has the first, Hummingbirds. Nothing is hidden, locked by date or switched on from outside, and there is no server.
