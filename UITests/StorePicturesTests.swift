@@ -6,6 +6,7 @@ final class StorePicturesTests: HandsOnTests {
         open()
         app.buttons["myPhoto"].tap()
         XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 15))
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.39)).press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.39)))
         shoot("store-4-lines")
         tap("Put it on my paper")
         tap("Continue")
