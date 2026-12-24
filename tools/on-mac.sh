@@ -10,7 +10,7 @@ common=(-project OntoPaper.xcodeproj -scheme OntoPaper -derivedDataPath "$RUNNER
 leaveout=(-skip-testing:OntoPaperUITests/RandomTapsTests -skip-testing:OntoPaperUITests/LanguageTests -skip-testing:OntoPaperUITests/StorePicturesTests)
 xcrun simctl list runtimes > "$out/simulators.txt"
 xcodegen generate
-if ! xcodebuild build-for-testing "${common[@]}" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO > "$out/build.log" 2>&1; then
+if ! xcodebuild build-for-testing "${common[@]}" -destination 'generic/platform=iOS Simulator' ARCHS=arm64 CODE_SIGNING_ALLOWED=NO > "$out/build.log" 2>&1; then
   grep -E 'error:' "$out/build.log" | sort -u; exit 1
 fi
 grep -E 'OntoPaper.*warning:' "$out/build.log" | sort -u
@@ -35,7 +35,7 @@ while IFS= read -r line; do
   if [[ $tests == *LanguageTests* && ! -d $RUNNER_TEMP/languages ]]; then
     xcodegen generate --spec project-languages.yml
     common=(-project OntoPaper.xcodeproj -scheme OntoPaper -derivedDataPath "$RUNNER_TEMP/languages")
-    xcodebuild build-for-testing "${common[@]}" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO > "$out/languages.log" 2>&1 \
+    xcodebuild build-for-testing "${common[@]}" -destination 'generic/platform=iOS Simulator' ARCHS=arm64 CODE_SIGNING_ALLOWED=NO > "$out/languages.log" 2>&1 \
       || { grep -E 'error:' "$out/languages.log" | sort -u; exit 1; }
   fi
   xcodebuild test-without-building "${common[@]}" -destination "id=$phone" "${picks[@]}" -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 -resultBundlePath "$RUNNER_TEMP/$name.xcresult" > "$out/$name.log" 2>&1 || bad=1

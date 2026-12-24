@@ -147,10 +147,11 @@ final class UnlockTests: XCTestCase {
 
     // MARK: Month after month
 
-    private func subscribe() async throws -> Int {
+    private func subscribe() async throws -> UInt {
         let answer = await unlock.pay()
         XCTAssertEqual(answer, .opened)
-        return try XCTUnwrap(newest).identifier
+        let payment = try XCTUnwrap(newest)
+        return payment.identifier
     }
 
     func testTheNextMonthKeepsItOpen() async throws {
