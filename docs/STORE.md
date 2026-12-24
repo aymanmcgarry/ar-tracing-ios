@@ -9,12 +9,13 @@ Nothing here has been sent to Apple. Every line has to match a promise that a te
   Left out: lucida (a rival's name) and learn (there are no lessons). Check the searches again when gate 3 has passed.
   Searches to aim for: tracing paper (6 of the first 10 apps are small), trace photo (5 of 9). Not ar drawing, tracing app or camera lucida, which are full of big apps.
 - **Screenshots and captions:** what sets it apart is in the first one, then how it works, then the rest. Bold text, with the key word larger.
-  1. The camera screen with one part of an own photo lit up over a half-drawn page: Trace any photo, **part by part**
-  2. The camera screen with a half-drawn tulip: Rest your phone, **follow** the lines
-  3. The last parts, with a finished drawing beside the hand: Keep your **hand off** finished lines
-  4. An own photo as lines: **Your photos**, turned into lines
-  5. The Line up panel: Bumped? **Line it up** again
-  6. The page New every month: **10 new** pictures every month
+  1. An own photo with one part lit up over a half-drawn page: Trace any photo, **part by part**
+  2. A flower half drawn: Rest your phone, **follow the lines**
+  3. The fifth part, with the rest drawn: Keep your hand **off your lines**
+  4. An own photo as lines: Your photos, **turned into lines**
+  5. The Line up panel: Bumped the phone? **Line it up**
+  6. The page New every month: Every month **10 new pictures**
+  `StorePicturesTests` makes the screens in the right size on an iPhone 17 and an iPhone 18 Pro Max.
 - **Languages:** separate US, UK, Australian and Canadian pages at launch, below. Nine more languages are drafted in `STORE-LANGUAGES.md` and wait for the first two updates after launch.
 - **Description:**
 

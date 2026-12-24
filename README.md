@@ -35,6 +35,7 @@ The plan names the devices and, after a colon, single tests:
 `iPhone SE (3rd generation) @ 26.2 : OntoPaperUITests/EveryScreenTests; iPad (A16) @ 26.2 : OntoPaperUITests/TracingStoryTests`
 
 - Payments are tested on iOS 26.2, because Apple's test store is broken on 26.3 to 26.5.
+- `StorePicturesTests` makes the screens for the App Store page and only runs when it is named.
 - `RandomTapsTests` taps around for 15 minutes and only runs when it is named.
 - `tools/look-inside.sh` looks for leftovers and works on Linux too. On the Mac it also opens the finished app.
 - Logs and pictures of every step land on the `results-…` branches. The simulator has no camera, so it shows `Tests/paper.jpg`.

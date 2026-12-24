@@ -7,7 +7,7 @@ set -uo pipefail
 export DEVELOPER_DIR=$(ls -d /Applications/Xcode_"${XCODE}".app)
 out=$RUNNER_TEMP/report; mkdir -p "$out"
 common=(-project OntoPaper.xcodeproj -scheme OntoPaper -derivedDataPath "$RUNNER_TEMP/made")
-leaveout=(-skip-testing:OntoPaperUITests/RandomTapsTests -skip-testing:OntoPaperUITests/LanguageTests)
+leaveout=(-skip-testing:OntoPaperUITests/RandomTapsTests -skip-testing:OntoPaperUITests/LanguageTests -skip-testing:OntoPaperUITests/StorePicturesTests)
 xcrun simctl list runtimes > "$out/simulators.txt"
 xcodegen generate
 if ! xcodebuild build-for-testing "${common[@]}" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO > "$out/build.log" 2>&1; then
@@ -26,6 +26,9 @@ while IFS= read -r line; do
   kind=$(xargs <<< "${device%@*}"); ios=$(xargs <<< "${device#*@}")
   name=${kind//[^A-Za-z0-9]/}-$ios
   phone=$(xcrun simctl create "$name" "$kind" "com.apple.CoreSimulator.SimRuntime.iOS-${ios//./-}") || { echo "no $kind with iOS $ios"; bad=1; continue; }
+  # A full battery and a tidy clock, as Apple wants on store pictures.
+  xcrun simctl bootstatus "$phone" -b > /dev/null
+  xcrun simctl status_bar "$phone" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
   picks=(); for t in $tests; do picks+=("-only-testing:$t"); done
   [[ -z ${tests// } ]] && picks=("${leaveout[@]}")
   echo "== $kind, iOS $ios"

@@ -1,0 +1,43 @@
+import XCTest
+
+/// The screens for the App Store page. Only runs when it is named.
+final class StorePicturesTests: HandsOnTests {
+    func testScreensForTheStore() {
+        open()
+        app.buttons["myPhoto"].tap()
+        XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 15))
+        shoot("store-4-lines")
+        tap("Put it on my paper")
+        tap("Continue")
+        tap("Lock it here")
+        tap("Part by part")
+        XCTAssertTrue(app.buttons["Right hand"].waitForExistence(timeout: 5))
+        tap("Right hand")
+        tap("Next part")
+        shoot("store-1-parts")
+        for _ in 0..<3 { tap("Next part") }
+        shoot("store-3-hand")
+        tap("Back")
+        see("Pictures")
+        buttons(starting: "New pictures: Hummingbirds").tap()
+        shoot("store-6-new")
+    }
+
+    func testTracingForTheStore() {
+        open()
+        putOnPaper("Amaryllis")
+        tap("Lock it here")
+        XCTAssertTrue(app.buttons["Finish"].waitForExistence(timeout: 5))
+        sleep(1)
+        shoot("store-2-tracing")
+    }
+
+    func testBumpForTheStore() {
+        switches.append("-bump")
+        open()
+        putOnPaper("Amaryllis")
+        tap("Lock it here")
+        see("Your phone moved a little")
+        shoot("store-5-bump")
+    }
+}
