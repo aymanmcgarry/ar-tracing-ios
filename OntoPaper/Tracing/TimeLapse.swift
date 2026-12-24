@@ -76,10 +76,8 @@ final class TimeLapse: @unchecked Sendable {
         }
         try? FileManager.default.removeItem(at: file)
         guard let export = AVAssetExportSession(asset: film, presetName: AVAssetExportPresetHighestQuality) else { return clips.last }
-        export.outputURL = file
-        export.outputFileType = .mov
-        await export.export()
-        return export.status == .completed ? file : clips.last
+        do { try await export.export(to: file, as: .mov) } catch { return clips.last }
+        return file
     }
 
     static func seconds(of film: URL) async -> Double {
