@@ -172,3 +172,12 @@
 "Every month an app update brings 10 new pictures. They are part of %@." = "Todo mês, uma atualização do app traz 10 imagens novas. Elas fazem parte de %@.";
 "Every picture, 10 new ones every month in an app update, and as many of your own photos as you like. Tracing itself is free, with every tool." = "Todas as imagens, 10 novas todo mês em uma atualização do app e quantas fotos suas você quiser. Decalcar é grátis, com todas as ferramentas.";
 "Subscribe for %@ a month" = "Assinar por %@ por mês";
+"Part by part" = "Parte por parte";
+"Part %lld of %lld" = "Parte %lld de %lld";
+"Next part" = "Próxima parte";
+"Previous part" = "Parte anterior";
+"Whole picture" = "Imagem inteira";
+"Which hand do you draw with?" = "Com qual mão você desenha?";
+"The parts come in an order that keeps your hand off finished lines." = "A ordem das partes evita que sua mão encoste nas linhas já desenhadas.";
+"Right hand" = "Mão direita";
+"Left hand" = "Mão esquerda";

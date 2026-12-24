@@ -9,8 +9,8 @@ class HandsOnTests: XCTestCase {
     var language: String?
     private lazy var words: [String: String] = ["Pictures", "Localizable"].reduce(into: [:]) { all, table in
         guard let language, let folder = Bundle(for: HandsOnTests.self).url(forResource: "Translations", withExtension: nil),
-              let file = try? String(contentsOf: folder.appending(path: "\(language).lproj/\(table).strings"), encoding: .utf8),
-              let read = file.propertyListFromStringsFileFormat() else { return }
+              let file = try? Data(contentsOf: folder.appending(path: "\(language).lproj/\(table).strings")),
+              let read = try? PropertyListSerialization.propertyList(from: file, format: nil) as? [String: String] else { return }
         all.merge(read) { $1 }
     }
 
@@ -127,6 +127,12 @@ extension HandsOnTests {
         tap("Lock it here")
         sleep(2)
         try look("locked")
+        tap("Part by part")
+        XCTAssertTrue(app.buttons[said("Right hand")].waitForExistence(timeout: 5))
+        tap("Right hand")
+        tap("Next part")
+        try look("part")
+        tap("Whole picture")
         tap("Back")
         see("Keep going")
         try look("keep-going")

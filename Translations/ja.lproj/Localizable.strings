@@ -172,3 +172,12 @@
 "Every month an app update brings 10 new pictures. They are part of %@." = "毎月のアプリのアップデートで、新しい絵が10枚加わります。「%@」に含まれています。";
 "Every picture, 10 new ones every month in an app update, and as many of your own photos as you like. Tracing itself is free, with every tool." = "すべての絵、毎月のアップデートで加わる新しい絵10枚、そして自分の写真を何枚でも使えます。なぞって描くこと自体は、すべての機能が無料です。";
 "Subscribe for %@ a month" = "月額%@で登録する";
+"Part by part" = "部分ごとに描く";
+"Part %lld of %lld" = "%lld / %lld";
+"Next part" = "次の部分";
+"Previous part" = "前の部分";
+"Whole picture" = "絵全体";
+"Which hand do you draw with?" = "どちらの手で描きますか？";
+"The parts come in an order that keeps your hand off finished lines." = "描き終えた線に手が触れにくい順番で進みます。";
+"Right hand" = "右手";
+"Left hand" = "左手";

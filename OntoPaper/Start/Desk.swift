@@ -29,6 +29,8 @@ final class Desk {
     var lockedBy: LockedBy?
     private(set) var work: Work?
     private(set) var tracing = Tracing.placing
+    /// Set while they draw the picture part by part.
+    var parts: Parts?
     private(set) var isLoadingPhoto = false
     private(set) var isFinishing = false
     /// A time-lapse is being filmed. The screen has to say so.
@@ -174,6 +176,7 @@ final class Desk {
         choices.sawStand = true
         visits += 1
         tracing = .placing
+        parts = nil
         go(.trace)
         Task {
             await camera.turnOn()
@@ -204,8 +207,15 @@ final class Desk {
         #endif
     }
 
+    /// Only while locked, because the parts depend on how the picture is turned.
+    func drawInParts(with hand: Parts.Hand) {
+        guard tracing == .locked, let work, let guide = work.guide else { return }
+        withAnimation(.snappy) { parts = Parts(guide: guide, isFlipped: work.look.isFlipped, placement: work.placement, hand: hand) }
+    }
+
     func liftLock() {
         stopWatching()
+        parts = nil
         withAnimation(.snappy) { tracing = .placing }
         pauseRecording()
     }

@@ -158,6 +158,35 @@ final class TracingStoryTests: HandsOnTests {
         tap("Not now")
     }
 
+    /// Drawing part by part, with either hand, from the first part to the last.
+    func testPartByPart() {
+        open()
+        putOnPaper("Amaryllis")
+        XCTAssertFalse(app.buttons["Part by part"].exists, "only once the picture is locked")
+        tap("Lock it here")
+        for (hand, name) in [("Right hand", "right"), ("Left hand", "left")] {
+            tap("Part by part")
+            XCTAssertTrue(app.buttons[hand].waitForExistence(timeout: 5))
+            if name == "right" { shoot("38-which-hand") }
+            tap(hand)
+            see("Part 1 of 6")
+            XCTAssertFalse(app.buttons["Previous part"].isEnabled)
+            shoot("39-part-1-\(name)")
+            tap("Next part")
+            see("Part 2 of 6")
+            shoot("40-part-2-\(name)")
+            for _ in 0..<4 { tap("Next part") }
+            see("Part 6 of 6")
+            XCTAssertFalse(app.buttons["Next part"].isEnabled)
+            tap("Whole picture")
+            XCTAssertTrue(app.buttons["Part by part"].waitForExistence(timeout: 5))
+        }
+        tap("Part by part")
+        tap("Right hand")
+        tap("Finish")
+        see("You drew that")
+    }
+
     func testTimeLapse() {
         open()
         tap("Settings")

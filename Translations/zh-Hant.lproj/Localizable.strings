@@ -172,3 +172,12 @@
 "Every month an app update brings 10 new pictures. They are part of %@." = "每個月的 App 更新會帶來 10 張新圖片，包含在「%@」中。";
 "Every picture, 10 new ones every month in an app update, and as many of your own photos as you like. Tracing itself is free, with every tool." = "所有圖片、每個月隨 App 更新新增的 10 張圖片，以及不限張數的自己的照片。描圖本身完全免費，所有工具都能用。";
 "Subscribe for %@ a month" = "以每月 %@ 訂閱";
+"Part by part" = "分區描繪";
+"Part %lld of %lld" = "%lld / %lld";
+"Next part" = "下一區";
+"Previous part" = "上一區";
+"Whole picture" = "整張圖片";
+"Which hand do you draw with?" = "你用哪隻手畫畫？";
+"The parts come in an order that keeps your hand off finished lines." = "各區的順序會讓手避開已經畫好的線條。";
+"Right hand" = "右手";
+"Left hand" = "左手";

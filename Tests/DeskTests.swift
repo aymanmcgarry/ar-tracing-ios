@@ -198,6 +198,24 @@ final class DeskTests: XCTestCase {
         XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
     }
 
+    /// The parts belong to a locked picture. Moving it or opening it again starts with the whole one.
+    func testPartsGoAwayWhenThePictureMoves() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.drawInParts(with: .left)
+        XCTAssertNil(desk.parts, "nothing to divide until the picture is locked")
+        desk.lock()
+        desk.drawInParts(with: .left)
+        XCTAssertEqual(desk.parts?.count, 6)
+        desk.liftLock()
+        XCTAssertNil(desk.parts)
+        desk.lock()
+        desk.drawInParts(with: .right)
+        desk.leaveTrace()
+        try await openCamera()
+        XCTAssertNil(desk.parts)
+    }
+
     /// Back, and straight into the drawing again, before the camera had time to rest.
     func testGoingStraightBackKeepsTheCameraOn() async throws {
         desk.choices.makesTimeLapse = true

@@ -29,7 +29,7 @@ def key(text):
             depth, end = 1, at + 2
             while depth: depth += {"(": 1, ")": -1}.get(text[end], 0); end += 1
             inside = text[at + 2:end - 1]
-            out += "%lld" if re.search(r"count$|\.left$|seconds$|minutes$|^Int\(", inside) else "%@"
+            out += "%lld" if re.search(r"count$|number$|\.left$|seconds$|minutes$|^Int\(", inside) else "%@"
             at = end
         else: out += text[at]; at += 1
     return out

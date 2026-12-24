@@ -1,6 +1,6 @@
 # Nine more languages
 
-Everything the app shows is translated in `Translations/`: 174 texts, 130 picture names and the two permission questions. The names of later monthly pictures are in `next/`. The app's name stays the same everywhere.
+Everything the app shows is translated in `Translations/`: 183 texts, 130 picture names and the two permission questions. The names of later monthly pictures are in `next/`. The app's name stays the same everywhere.
 
 | Update | Languages |
 |---|---|

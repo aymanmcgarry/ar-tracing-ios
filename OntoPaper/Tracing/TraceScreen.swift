@@ -6,6 +6,7 @@ struct TraceScreen: View {
     @State private var isPeeking = false
     @State private var showsLock = false
     @State private var before: Placement?
+    @State private var asksHand = false
 
     private var isPlacing: Bool { desk.tracing == .placing }
 
@@ -38,6 +39,7 @@ struct TraceScreen: View {
                         .buttonStyle(.plain).padding(.bottom, 12)
                         .accessibilityLabel(desk.camera.isWide ? Text("Closer view") : Text("Wider view, shows more paper"))
                 }
+                if desk.tracing == .locked, desk.work?.guide != nil { partByPart.padding(.bottom, 12) }
                 bottom
             }
             if case .broken(let reason) = desk.camera.status { failed(reason) }
@@ -59,8 +61,9 @@ struct TraceScreen: View {
 
     private func picture(_ work: Work, _ guide: Guide, in screen: CGSize) -> some View {
         let size = work.placement.size(of: guide.size, in: screen)
+        // The other parts stay faintly visible, so it is clear where the lines go on.
         return GuideView(guide: guide, color: desk.choices.guideColor.color, isFlipped: work.look.isFlipped)
-            .opacity(isPeeking ? 0 : work.strength)
+            .opacity(isPeeking ? 0 : work.strength * (desk.parts == nil ? 1 : 0.18))
             .animation(.easeOut(duration: 0.12), value: isPeeking)
             .overlay { if isPlacing { handles(work, in: screen) } }
             .frame(width: size.width, height: size.height)
@@ -72,6 +75,19 @@ struct TraceScreen: View {
             .accessibilityAdjustableAction { way in
                 if isPlacing { resize(work, to: work.placement.scale * (way == .increment ? 1.1 : 1 / 1.1)) }
             }
+            .overlay { if let parts = desk.parts, !isPeeking { onePart(parts, work, guide, in: screen) } }
+    }
+
+    private func onePart(_ parts: Parts, _ work: Work, _ guide: Guide, in screen: CGSize) -> some View {
+        let size = work.placement.size(of: guide.size, in: screen), window = parts.frame(for: work.placement, picture: guide.size, in: screen)
+        return GuideView(guide: guide, color: desk.choices.guideColor.color, isFlipped: work.look.isFlipped)
+            .frame(width: size.width, height: size.height)
+            .rotationEffect(.radians(work.placement.angle))
+            .position(work.placement.center(in: screen))
+            .mask { Rectangle().frame(width: window.width + 12, height: window.height + 12).blur(radius: 5).position(x: window.midX, y: window.midY) }
+            .opacity(work.strength)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 
     private func handles(_ work: Work, in screen: CGSize) -> some View {
@@ -208,6 +224,37 @@ struct TraceScreen: View {
                     .buttonStyle(.pill(.white, .ink, height: 54)).frame(width: 118).disabled(desk.isFinishing)
             }
         }
+    }
+
+    /// Draws one part at a time, in an order that keeps the hand off finished pencil lines.
+    @ViewBuilder private var partByPart: some View {
+        if let parts = desk.parts {
+            HStack(spacing: 2) {
+                step("chevron.left", "Previous part") { desk.parts?.back() }.disabled(parts.isFirst).opacity(parts.isFirst ? 0.4 : 1)
+                Text("Part \(parts.number) of \(parts.count)").font(.bold(16)).monospacedDigit().fixedSize().contentTransition(.numericText())
+                step("chevron.right", "Next part") { desk.parts?.next() }.disabled(parts.isLast).opacity(parts.isLast ? 0.4 : 1)
+                step("xmark", "Whole picture") { desk.parts = nil }
+            }
+            .foregroundStyle(.white).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
+        } else {
+            Button { asksHand = true } label: {
+                Label("Part by part", systemImage: "square.grid.2x2").font(.bold(16)).foregroundStyle(.white)
+                    .padding(.horizontal, 18).frame(minHeight: 44).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
+            }
+            .buttonStyle(.plain)
+            .confirmationDialog("Which hand do you draw with?", isPresented: $asksHand, titleVisibility: .visible) {
+                Button("Right hand") { desk.drawInParts(with: .right) }
+                Button("Left hand") { desk.drawInParts(with: .left) }
+            } message: { Text("The parts come in an order that keeps your hand off finished lines.") }
+        }
+    }
+
+    private func step(_ icon: String, _ name: Words, action: @escaping () -> Void) -> some View {
+        Button { withAnimation(.easeInOut(duration: 0.25), action) } label: {
+            Image(systemName: icon).font(.system(size: 17, weight: .bold)).frame(width: 48, height: 44).contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(name))
     }
 
     private func failed(_ reason: String) -> some View {
