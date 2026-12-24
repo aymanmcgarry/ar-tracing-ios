@@ -1,0 +1,222 @@
+import PhotosUI
+import SwiftUI
+
+struct PicturesScreen: View {
+    @Environment(AppModel.self) private var model
+    @State private var group = Picture.Group.flowers
+    @State private var picked: PhotosPickerItem?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack {
+                    Text("Pictures").font(.title(38)).accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    RoundButton("slider.horizontal.2.square", "Settings", fill: .mist, tint: .leaf) { model.showsSettings = true }
+                }
+                if !model.drafts.cards.isEmpty { keepGoing }
+                myPhoto
+                tabs
+                grid
+            }
+            .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 30)
+        }
+        .scrollIndicators(.hidden)
+        .foregroundStyle(Color.ink)
+        .background(Color.white.ignoresSafeArea())
+        .overlay { if model.isLoadingPhoto { LoadingPhoto() } }
+        .onChange(of: picked) { _, item in
+            guard let item else { return }
+            picked = nil
+            Task { await model.choose(photo: try? await item.loadTransferable(type: Data.self)) }
+        }
+    }
+
+    // MARK: Unfinished drawings
+
+    private var keepGoing: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Keep going").font(.bold(18)).accessibilityAddTraits(.isHeader)
+            ScrollView(.horizontal) {
+                HStack(spacing: 12) {
+                    ForEach(model.drafts.cards) { card in DraftCard(card: card).containerRelativeFrame(.horizontal) }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollTargetBehavior(.viewAligned)
+            .scrollIndicators(.hidden)
+            .scrollClipDisabled()
+        }
+    }
+
+    // MARK: Own photo
+
+    @ViewBuilder private var myPhoto: some View {
+        #if targetEnvironment(simulator)
+        if let path = ProcessInfo.processInfo.environment["DEMO_PHOTO"], !path.isEmpty {
+            Button { Task { await model.choose(photo: demoData(path)) } } label: { photoCard }.buttonStyle(.plain).accessibilityIdentifier("myPhoto")
+        } else { photoPicker }
+        #else
+        photoPicker
+        #endif
+    }
+
+    #if targetEnvironment(simulator)
+    @State private var demoCount: UInt8 = 0
+    /// Each tap stands for a different photo, so the free limit can be tested.
+    private func demoData(_ path: String) -> Data? {
+        demoCount += 1
+        return (try? Data(contentsOf: URL(filePath: path))).map { $0 + [demoCount] }
+    }
+    #endif
+
+    private var photoPicker: some View {
+        PhotosPicker(selection: $picked, matching: .images, preferredItemEncoding: .compatible) { photoCard }
+            .buttonStyle(.plain).accessibilityIdentifier("myPhoto")
+    }
+
+    private var photoCard: some View {
+        ZStack(alignment: .leading) {
+            Color.hot
+            Art.catbird.resizable().scaledToFit().frame(height: 168).frame(maxWidth: .infinity, alignment: .trailing).offset(x: 6, y: 26)
+                .frame(height: 112).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Use my photo").font(.title(27))
+                if !model.purchases.isPaid {
+                    Text(model.freePhotos.left > 0 ? "\(model.freePhotos.left) left for free" : "Free photos used").font(.strong(16))
+                }
+            }
+            .padding(.leading, 20)
+        }
+        .foregroundStyle(.white)
+        .frame(minHeight: 112)
+        .clipShape(.rect(cornerRadius: 24))
+        .contentShape(.rect(cornerRadius: 24))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+
+    // MARK: Built-in pictures
+
+    private var tabs: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 22) {
+                ForEach(Picture.Group.allCases) { item in
+                    Button { withAnimation(.snappy(duration: 0.25)) { group = item } } label: {
+                        Text(item.name).font(.bold(16)).foregroundStyle(item == group ? Color.ink : .quiet)
+                            .frame(minHeight: 40)
+                            .overlay(alignment: .bottom) { Capsule().fill(item == group ? Color.hot : .clear).frame(height: 3) }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(item == group ? .isSelected : [])
+                }
+            }
+            .padding(.horizontal, 4)
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    private var grid: some View {
+        let pictures = Array(Catalog.pictures(in: group).enumerated())
+        return HStack(alignment: .top, spacing: 9) {
+            ForEach(0..<2, id: \.self) { side in
+                LazyVStack(spacing: 9) {
+                    ForEach(pictures.filter { $0.offset % 2 == side }, id: \.element.id) { spot, picture in
+                        Button { model.choose(picture) } label: {
+                            Plate(picture: picture, color: Color.plates[(spot + spot / 6) % Color.plates.count], isLocked: !picture.free && !model.purchases.isPaid)
+                                .frame(height: spot == 1 ? 180 : 214)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+        .id(group)
+        .transition(.opacity)
+    }
+}
+
+extension Art { static let catbird = plate("green-catbird") }
+
+struct Plate: View {
+    let picture: Picture
+    let color: Color
+    let isLocked: Bool
+    @State private var image: UIImage?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Group { if let image { Image(uiImage: image).resizable().scaledToFit().transition(.opacity) } else { Color.clear } }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            Text(picture.name).font(.bold(14)).foregroundStyle(Color.ink).lineLimit(2).minimumScaleFactor(0.85)
+        }
+        .padding(.horizontal, 14).padding(.top, 14).padding(.bottom, 10)
+        .background(color, in: .rect(cornerRadius: 22))
+        .overlay(alignment: .topTrailing) {
+            if isLocked {
+                Image(systemName: "lock.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(Color.ink)
+                    .frame(width: 28, height: 28).background(.white, in: .circle).padding(9)
+            }
+        }
+        .contentShape(.rect(cornerRadius: 22))
+        .task { let made = await PictureLoader.thumbnail(of: picture); withAnimation(.easeOut(duration: 0.2)) { image = made } }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(isLocked ? "\(picture.name), locked" : picture.name)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+private struct DraftCard: View {
+    @Environment(AppModel.self) private var model
+    let card: Drafts.Card
+    @State private var asksToRemove = false
+
+    var body: some View {
+        Button { model.resume(card.id) } label: {
+            HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(card.title).font(.title(27)).lineLimit(2).minimumScaleFactor(0.7)
+                    Text("Started \(card.started.formatted(.relative(presentation: .named, unitsStyle: .wide)))").font(.plain(16)).foregroundStyle(Color.pale)
+                    Spacer(minLength: 8)
+                    Text("Continue").font(.bold(16)).padding(.horizontal, 20).frame(height: 46).background(Color.hot, in: .capsule)
+                }
+                .padding(.top, 6)
+                Spacer(minLength: 0)
+                Group { if let preview = card.preview { Image(uiImage: preview).resizable().scaledToFit() } else { Color.clear } }
+                    .padding(9).frame(width: 168, height: 168).background(Color.cream, in: .rect(cornerRadius: 14))
+            }
+            .foregroundStyle(.white)
+            .padding(14).padding(.leading, 6)
+            .frame(height: 196)
+            .background(Color.leaf, in: .rect(cornerRadius: 24))
+            .contentShape(.rect(cornerRadius: 24))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Continue \(card.title)")
+        .accessibilityAddTraits(.isButton)
+        .overlay(alignment: .topTrailing) {
+            Button { asksToRemove = true } label: {
+                Image(systemName: "xmark").font(.system(size: 12, weight: .bold)).foregroundStyle(Color.ink)
+                    .frame(width: 28, height: 28).background(.white, in: .circle).frame(width: 44, height: 44).contentShape(.rect)
+            }
+            .buttonStyle(.plain).accessibilityLabel("Remove \(card.title)").padding(12)
+        }
+        .confirmationDialog("Remove this unfinished drawing? Your paper drawing is not affected.", isPresented: $asksToRemove, titleVisibility: .visible) {
+            Button("Remove", role: .destructive) { model.drafts.remove(card.id) }
+        }
+    }
+}
+
+private struct LoadingPhoto: View {
+    var body: some View {
+        ZStack {
+            Color.white.opacity(0.75).ignoresSafeArea()
+            VStack(spacing: 14) {
+                ProgressView().controlSize(.large).tint(Color.leaf)
+                Text("Finding the lines").font(.bold()).foregroundStyle(Color.ink)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}

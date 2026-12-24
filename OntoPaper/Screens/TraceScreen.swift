@@ -1,0 +1,207 @@
+import SwiftUI
+
+/// The camera with the guide on top. Place it, lock it, draw.
+struct TraceScreen: View {
+    @Environment(AppModel.self) private var model
+    @State private var isPeeking = false
+    @State private var showsLock = false
+    @State private var before: Placement?
+
+    private var isPlacing: Bool { model.tracing == .placing }
+
+    var body: some View {
+        ZStack {
+            GeometryReader { space in
+                ZStack {
+                    Color.black
+                    CameraPicture(camera: model.camera)
+                    if let work = model.work, let guide = work.guide { picture(work, guide, in: space.size) }
+                }
+                .contentShape(.rect)
+                .gesture(moves(in: space.size), including: isPlacing ? .all : .subviews)
+                .onAppear { model.onScreen(space.size) }
+                .onChange(of: space.size) { _, size in model.onScreen(size) }
+            }
+            .ignoresSafeArea()
+            if showsLock {
+                Image(systemName: "lock.fill").font(.system(size: 42)).foregroundStyle(Color.leaf).frame(width: 102, height: 102)
+                    .background(.white, in: .circle).shadow(color: .black.opacity(0.25), radius: 15, y: 10)
+                    .transition(.scale(scale: 0.6).combined(with: .opacity)).accessibilityHidden(true)
+            }
+            VStack(spacing: 0) {
+                topRow.padding(.horizontal, 20).padding(.top, 6)
+                Spacer()
+                if isPlacing, model.camera.canGoWider, model.camera.state == .running {
+                    Button(model.camera.isWide ? "0.5×" : "1×") { withAnimation { model.camera.toggleWide() } }
+                        .font(.bold(16)).foregroundStyle(.white).frame(width: 52, height: 44).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
+                        .buttonStyle(.plain).padding(.bottom, 12)
+                        .accessibilityLabel(model.camera.isWide ? "Closer view" : "Wider view, shows more paper")
+                }
+                bottom
+            }
+            if case .failed(let reason) = model.camera.state { failed(reason) }
+        }
+        .statusBarHidden(false)
+        .onChange(of: model.tracing) { old, new in
+            guard new == .locked, old == .placing else { return }
+            withAnimation(.bouncy) { showsLock = true }
+            Task {
+                try? await Task.sleep(for: .seconds(0.9))
+                withAnimation(.easeOut) { showsLock = false }
+            }
+        }
+    }
+
+    // MARK: The picture
+
+    private func picture(_ work: Work, _ guide: Guide, in screen: CGSize) -> some View {
+        let size = work.placement.size(of: guide.size, in: screen)
+        return GuideView(guide: guide, color: model.preferences.guideColor.color, isFlipped: work.look.isFlipped)
+            .opacity(isPeeking ? 0 : work.strength)
+            .animation(.easeOut(duration: 0.12), value: isPeeking)
+            .overlay { if isPlacing { handles(work, in: screen) } }
+            .frame(width: size.width, height: size.height)
+            .rotationEffect(.radians(work.placement.angle))
+            .position(work.placement.center(in: screen))
+            .accessibilityElement()
+            .accessibilityLabel("Guide picture, \(work.title)")
+            .accessibilityHint(isPlacing ? "Swipe up or down to resize" : "")
+            .accessibilityAdjustableAction { way in
+                if isPlacing { resize(work, to: work.placement.scale * (way == .increment ? 1.1 : 1 / 1.1)) }
+            }
+    }
+
+    private func handles(_ work: Work, in screen: CGSize) -> some View {
+        ZStack {
+            Rectangle().strokeBorder(.white, style: StrokeStyle(lineWidth: 2, dash: [7, 6])).shadow(color: .black.opacity(0.35), radius: 1)
+            GeometryReader { space in
+                ForEach(0..<4, id: \.self) { corner in
+                    Circle().fill(.white).frame(width: 18, height: 18).shadow(color: .black.opacity(0.35), radius: 3, y: 1)
+                        .frame(width: 44, height: 44).contentShape(.circle)
+                        .position(x: corner % 2 == 0 ? 0 : space.size.width, y: corner < 2 ? 0 : space.size.height)
+                        .gesture(DragGesture(minimumDistance: 1, coordinateSpace: .global).onChanged { drag in
+                            let start = before ?? work.placement
+                            before = start
+                            let middle = start.center(in: screen)
+                            let from = CGVector(dx: drag.startLocation.x - middle.x, dy: drag.startLocation.y - middle.y)
+                            let to = CGVector(dx: drag.location.x - middle.x, dy: drag.location.y - middle.y)
+                            resize(work, to: start.scale * hypot(to.dx, to.dy) / max(hypot(from.dx, from.dy), 1))
+                            work.placement.angle = start.angle + atan2(to.dy, to.dx) - atan2(from.dy, from.dx)
+                        }.onEnded { _ in before = nil })
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func resize(_ work: Work, to scale: Double) {
+        work.placement.scale = min(max(scale, Placement.scales.lowerBound), Placement.scales.upperBound)
+    }
+
+    private func moves(in screen: CGSize) -> some Gesture {
+        DragGesture(minimumDistance: 2).onChanged { drag in
+            change { work, start in
+                work.placement.x = min(max(start.x + drag.translation.width / screen.width, 0), 1)
+                work.placement.y = min(max(start.y + drag.translation.height / screen.height, 0), 1)
+            }
+        }.onEnded { _ in before = nil }
+        .simultaneously(with: MagnifyGesture().onChanged { pinch in
+            change { work, start in resize(work, to: start.scale * pinch.magnification) }
+        }.onEnded { _ in before = nil })
+        .simultaneously(with: RotateGesture().onChanged { twist in
+            change { work, start in work.placement.angle = start.angle + twist.rotation.radians }
+        }.onEnded { _ in before = nil })
+    }
+
+    private func change(_ edit: (Work, Placement) -> Void) {
+        guard isPlacing, let work = model.work else { return }
+        let start = before ?? work.placement
+        before = start
+        edit(work, start)
+    }
+
+    // MARK: Controls
+
+    private var topRow: some View {
+        HStack {
+            RoundButton("chevron.left", "Back", fill: Color(hex: 0x0A2F22).opacity(0.8), tint: .white, action: model.leaveTrace)
+            Spacer()
+            status
+            Spacer()
+            if model.camera.hasLight {
+                RoundButton(model.camera.isLightOn ? "flashlight.on.fill" : "flashlight.off.fill", model.camera.isLightOn ? "Turn the light off" : "Turn the light on",
+                            fill: model.camera.isLightOn ? Color(hex: 0xFFD23F) : Color(hex: 0x0A2F22).opacity(0.8), tint: model.camera.isLightOn ? .ink : .white) { model.camera.toggleLight() }
+            } else { Color.clear.frame(width: 44, height: 44) }
+        }
+    }
+
+    @ViewBuilder private var status: some View {
+        switch model.tracing {
+        case .placing:
+            Button { withAnimation(.snappy) { model.work?.placement = Placement() } } label: { pill("arrow.counterclockwise", "Reset") }.buttonStyle(.plain)
+        case .locked:
+            if isPeeking { pill("eye", "Guide hidden") }
+            else if model.camera.isDark, !model.camera.isLightOn { pill("flashlight.on.fill", "Dark? Use the light") }
+            else { Button(action: model.unlock) { pill("lock", "Locked in place") }.buttonStyle(.plain).accessibilityHint("Unlocks the picture") }
+        case .moved, .liningUp: pill("arrow.triangle.2.circlepath", "Phone moved")
+        }
+    }
+
+    private func pill(_ icon: String, _ text: String) -> some View {
+        Label(text, systemImage: icon).font(.bold(16)).foregroundStyle(Color.ink).lineLimit(1)
+            .padding(.leading, 14).padding(.trailing, 18).frame(height: 44).background(.white, in: .capsule)
+    }
+
+    @ViewBuilder private var bottom: some View {
+        switch model.tracing {
+        case .placing:
+            Panel {
+                Text("Move it where you want the drawing").font(.strong(16))
+                Button(action: model.lock) { Label("Lock it here", systemImage: "lock") }.buttonStyle(.pill)
+                    .disabled(model.camera.state != .running || model.work?.guide == nil)
+            }
+        case .locked: tracingPanel
+        case .moved, .liningUp:
+            Panel {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Your phone moved a little").font(.title(27)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                    Text("The guide and your drawing may no longer match.").font(.plain()).foregroundStyle(Color.pale).fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                HStack(spacing: 10) {
+                    Button { Task { await model.lineUp() } } label: { if model.tracing == .liningUp { ProgressView().tint(.white) } else { Text("Line up") } }.buttonStyle(.pill)
+                    Button("I’ll drag it") { model.dragInstead() }.buttonStyle(.pill(.white.opacity(0.12), .white))
+                }
+                .disabled(model.tracing == .liningUp)
+            }
+        }
+    }
+
+    private var tracingPanel: some View {
+        Panel {
+            if let work = model.work {
+                @Bindable var work = work
+                Slide(name: "Fade", value: $work.strength, range: 0.05...1).opacity(isPeeking ? 0.5 : 1)
+            }
+            HStack(spacing: 10) {
+                Label("Hold to hide", systemImage: "eye").font(.bold(16)).foregroundStyle(isPeeking ? Color.ink : .white)
+                    .frame(maxWidth: .infinity, minHeight: 54).background(isPeeking ? .white : .white.opacity(0.12), in: .capsule)
+                    .contentShape(.capsule)
+                    .gesture(DragGesture(minimumDistance: 0).onChanged { _ in isPeeking = true }.onEnded { _ in isPeeking = false })
+                    .accessibilityAddTraits(.isButton).accessibilityLabel(isPeeking ? "Show the guide" : "Hide the guide")
+                    .accessibilityAction { isPeeking.toggle() }
+                    .accessibilityIdentifier("peek")
+                Button { Task { await model.finish() } } label: { if model.isFinishing { ProgressView().tint(Color.ink) } else { Text("Finish") } }
+                    .buttonStyle(.pill(.white, .ink, height: 54)).frame(width: 118).disabled(model.isFinishing)
+            }
+        }
+    }
+
+    private func failed(_ reason: String) -> some View {
+        VStack(spacing: 16) {
+            Text(reason).font(.strong()).multilineTextAlignment(.center)
+            Button("Try again", action: model.openCamera).buttonStyle(.pill)
+        }
+        .foregroundStyle(Color.ink).padding(24).background(.white, in: .rect(cornerRadius: 28)).padding(36)
+    }
+}

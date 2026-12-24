@@ -1,0 +1,379 @@
+import Observation
+import SwiftUI
+import UIKit
+
+/// What is on screen and what happens next. Screens read this and call it.
+@MainActor
+@Observable
+final class AppModel {
+    enum Screen: Equatable { case welcome, pictures, look, stand, cameraOff, trace, finished }
+    enum PayReason: Identifiable { case photo, picture, settings; var id: Self { self } }
+    enum Tracing: Equatable { case placing, locked, moved, liningUp }
+
+    struct Drawing {
+        var page: UIImage
+        var film: URL?
+        var filmSeconds = 0.0
+        var minutes: Int
+    }
+
+    let preferences: Preferences
+    let freePhotos: FreePhotos
+    let drafts: Drafts
+    let purchases = Purchases()
+    let camera = CameraController()
+
+    private(set) var screen: Screen
+    var showsSettings = false
+    var payReason: PayReason?
+    private(set) var work: Work?
+    private(set) var tracing = Tracing.placing
+    private(set) var isLoadingPhoto = false
+    private(set) var isFinishing = false
+    private(set) var drawing: Drawing?
+    /// A short message at the bottom of the screen.
+    private(set) var note: String?
+
+    @ObservationIgnored private let motion = MotionWatcher()
+    @ObservationIgnored private var lastGoodFrame: CGImage?
+    @ObservationIgnored private var frameKeeper: Task<Void, Never>?
+    @ObservationIgnored private var noteTimer: Task<Void, Never>?
+    @ObservationIgnored private var screenSize = CGSize(width: 393, height: 852)
+    /// True once this drawing has been locked, so going back must not lose it.
+    @ObservationIgnored private var hasBegun = false
+    @ObservationIgnored private var isRecording = false
+
+    init() {
+        if AppInfo.isTest("-freshStart") {
+            if let name = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: name) }
+            try? FileManager.default.removeItem(at: URL.applicationSupportDirectory.appending(path: "Drafts"))
+        }
+        let preferences = Preferences()
+        self.preferences = preferences
+        freePhotos = FreePhotos()
+        drafts = Drafts()
+        screen = preferences.sawWelcome ? .pictures : .welcome
+    }
+
+    private func go(_ next: Screen) { withAnimation(.smooth(duration: 0.35)) { screen = next } }
+
+    func say(_ text: String) {
+        noteTimer?.cancel()
+        withAnimation { note = text }
+        UIAccessibility.post(notification: .announcement, argument: text)
+        noteTimer = Task {
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled { withAnimation { note = nil } }
+        }
+    }
+
+    // MARK: Choosing a picture
+
+    func leaveWelcome() {
+        preferences.sawWelcome = true
+        go(.pictures)
+    }
+
+    func choose(_ picture: Picture) {
+        guard let image = PictureLoader.image(at: picture.file) else { say("That picture couldn’t be opened."); return }
+        let work = Work(source: .picture(picture.id), title: picture.name, original: image, cutOut: nil)
+        begin(work, isOpen: picture.free || purchases.isPaid, reason: .picture)
+    }
+
+    /// Given nil when the photo could not be read, for example while it is still only in iCloud.
+    func choose(photo data: Data?) async {
+        isLoadingPhoto = true
+        defer { isLoadingPhoto = false }
+        guard let data, let image = await Task.detached(operation: { PictureLoader.image(from: data) }).value else {
+            say("That photo couldn’t be opened. Try another one.")
+            return
+        }
+        let mark = PictureLoader.fingerprint(of: data)
+        // A photo that is already see-through has its subject cut out.
+        let cutOut = image.isCutOut ? image : await Subject.cutOut(of: image)
+        var look = Look()
+        look.removesBackground = cutOut != nil
+        let work = Work(source: .photo(fingerprint: mark), title: "My photo", original: image, cutOut: cutOut, look: look)
+        begin(work, isOpen: purchases.isPaid || freePhotos.allows(mark), reason: .photo)
+    }
+
+    private func begin(_ work: Work, isOpen: Bool, reason: PayReason) {
+        self.work = work
+        hasBegun = false
+        if isOpen { go(.look) } else {
+            Task { await work.redraw() }
+            payReason = reason
+        }
+    }
+
+    func resume(_ id: UUID) {
+        guard let work = drafts.open(id) else {
+            say("That drawing couldn’t be opened.")
+            drafts.reload()
+            return
+        }
+        self.work = work
+        hasBegun = true
+        Task { await work.redraw() }
+        openCamera()
+    }
+
+    func backToPictures() {
+        drafts.reload()
+        work = nil
+        drawing = nil
+        go(.pictures)
+    }
+
+    /// The paid screen closes. When something was bought, carry on with the picture they picked.
+    func payClosed() {
+        let reason = payReason
+        payReason = nil
+        guard let reason, reason != .settings else { return }
+        if purchases.isPaid, work != nil { go(.look) }
+    }
+
+    // MARK: Camera
+
+    func putOnPaper() { preferences.sawStand ? openCamera() : go(.stand) }
+    func backToLook() { go(.look) }
+
+    func openCamera() {
+        preferences.sawStand = true
+        tracing = .placing
+        go(.trace)
+        Task {
+            await camera.start()
+            if camera.state == .refused { go(.cameraOff) } else { camera.hold(false) }
+        }
+    }
+
+    func onScreen(_ size: CGSize) { if size.width > 0, size.height > 0 { screenSize = size } }
+
+    func lock() {
+        guard let work, camera.state == .running else { return }
+        if let mark = work.fingerprint { freePhotos.count(mark) }
+        hasBegun = true
+        withAnimation(.snappy) { tracing = .locked }
+        if !drafts.save(work, preview: preview(of: work)) { say("Your iPhone is full, so this drawing can’t be kept for later.") }
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        watch()
+        startRecording()
+        #if targetEnvironment(simulator)
+        if AppInfo.isTest("-bump") {
+            Task {
+                try? await Task.sleep(for: .seconds(4))
+                camera.nudgeDemo()
+                try? await Task.sleep(for: .seconds(1))
+                await checkForMove(turned: 2)
+            }
+        }
+        #endif
+    }
+
+    func unlock() {
+        stopWatching()
+        withAnimation(.snappy) { tracing = .placing }
+        pauseRecording()
+    }
+
+    private func watch() {
+        UIApplication.shared.isIdleTimerDisabled = true
+        camera.hold(true)
+        lastGoodFrame = nil
+        motion.start { [weak self] turned in Task { await self?.checkForMove(turned: turned) } }
+        frameKeeper?.cancel()
+        frameKeeper = Task { [weak self] in
+            // The last good frame is what Line up compares with, so it has to be recent.
+            try? await Task.sleep(for: .seconds(1))
+            while !Task.isCancelled {
+                guard let self else { return }
+                let frame = await self.camera.frame()
+                if self.tracing == .locked, !Task.isCancelled, let frame { self.lastGoodFrame = frame }
+                try? await Task.sleep(for: .seconds(5))
+            }
+        }
+    }
+
+    private func stopWatching() {
+        UIApplication.shared.isIdleTimerDisabled = false
+        camera.hold(false)
+        motion.stop()
+        frameKeeper?.cancel()
+        frameKeeper = nil
+    }
+
+    /// The phone was knocked. Only speak up when the page really looks different.
+    func checkForMove(turned: Double) async {
+        guard tracing == .locked, let old = lastGoodFrame else { return }
+        frameKeeper?.cancel()
+        let change = await camera.frame().asyncMap { await Aligner.change(from: old, to: $0) } ?? nil
+        guard tracing == .locked else { return }
+        let hasMoved = change.map { $0.shift(in: CGSize(width: old.width, height: old.height)) > 0.008 || abs($0.angle) > 0.008 }
+        if hasMoved ?? (turned > 1) {
+            withAnimation(.snappy) { tracing = .moved }
+            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+        } else { watch() }
+    }
+
+    func lineUp() async {
+        guard let work, let old = lastGoodFrame else { return dragInstead(because: "There is nothing to compare with yet. Drag the picture back into place.") }
+        withAnimation { tracing = .liningUp }
+        guard let new = await camera.frame(), let change = await Aligner.change(from: old, to: new) else {
+            return dragInstead(because: "The page couldn’t be matched. Drag the picture back into place.")
+        }
+        let onScreen = change.onScreen(screenSize, frame: CGSize(width: old.width, height: old.height))
+        withAnimation(.smooth(duration: 0.7)) {
+            work.placement = work.placement.moved(by: onScreen, in: screenSize)
+            tracing = .locked
+        }
+        drafts.save(work, preview: nil)
+        watch()
+        startRecording()
+    }
+
+    func dragInstead(because reason: String? = nil) {
+        unlock()
+        if let reason { say(reason) }
+    }
+
+    func leaveTrace() {
+        stopWatching()
+        if let work, hasBegun {
+            drafts.save(work, preview: nil)
+            pauseRecording(thenStopCamera: true)
+            backToPictures()
+        } else {
+            camera.stop()
+            go(.look)
+        }
+    }
+
+    // MARK: Time-lapse
+
+    private func startRecording() {
+        guard preferences.makesTimeLapse, !isRecording, let work else { return }
+        isRecording = true
+        let file = drafts.folder(for: work.id).appending(path: "clip-\(UUID().uuidString).mov")
+        camera.record(with: TimeLapse(file: file) { [weak self] in
+            Task { @MainActor in self?.say("The time-lapse stopped because your iPhone is full. You can keep drawing.") }
+        })
+    }
+
+    private func pauseRecording(thenStopCamera: Bool = false) {
+        guard let work else { return }
+        isRecording = false
+        let hold = UIApplication.shared.beginBackgroundTask()
+        Task {
+            await keepClip(for: work)
+            if thenStopCamera { camera.stop() }
+            UIApplication.shared.endBackgroundTask(hold)
+        }
+    }
+
+    private func keepClip(for work: Work) async {
+        guard let clip = await camera.finishRecording() else { return }
+        work.clips.append(clip)
+        drafts.save(work, preview: nil)
+    }
+
+    // MARK: Finishing
+
+    func finish() async {
+        guard let work, !isFinishing else { return }
+        isFinishing = true
+        defer { isFinishing = false }
+        do {
+            let photo = try await camera.photo()
+            isRecording = false
+            await keepClip(for: work)
+            stopWatching()
+            let page = await Subject.page(in: photo)
+            let film = await TimeLapse.join(work.clips, into: drafts.folder(for: work.id).appending(path: "film.mov"))
+            let seconds = if let film { await TimeLapse.seconds(of: film) } else { 0.0 }
+            // Each frame stands for two seconds of drawing.
+            let minutes = Int((seconds * Double(TimeLapse.framesPerSecond) * 2 / 60).rounded(.up))
+            drawing = Drawing(page: UIImage(cgImage: page), film: film, filmSeconds: seconds, minutes: minutes)
+            camera.stop()
+            go(.finished)
+        } catch { say(error.localizedDescription) }
+    }
+
+    func keepDrawing() {
+        drawing = nil
+        openCamera()
+    }
+
+    func done() {
+        if let work { drafts.remove(work.id) }
+        backToPictures()
+    }
+
+    func saveDrawing() async -> PhotoLibrary.Outcome {
+        guard let drawing, let data = drawing.page.jpegData(compressionQuality: 0.95) else { return .failed }
+        let result = await PhotoLibrary.add(photo: data)
+        guard result == .saved, let film = drawing.film else { return result }
+        return await PhotoLibrary.add(videoAt: film)
+    }
+
+    // MARK: Coming and going
+
+    func wentAway() {
+        guard screen == .trace else { return }
+        motion.stop()
+        frameKeeper?.cancel()
+        if let work, hasBegun { drafts.save(work, preview: nil) }
+        pauseRecording(thenStopCamera: true)
+    }
+
+    func becameActive() {
+        if screen == .cameraOff {
+            Task { if await CameraController.isAllowed() { openCamera() } }
+        }
+        guard screen == .trace, camera.state == .idle else { return }
+        Task {
+            await camera.start()
+            guard tracing == .locked else { camera.hold(false); return }
+            // The phone was very likely picked up in the meantime.
+            if lastGoodFrame == nil { withAnimation { tracing = .moved }; return }
+            try? await Task.sleep(for: .seconds(1))
+            await checkForMove(turned: 90)
+            if tracing == .locked { startRecording() }
+        }
+    }
+
+    // MARK: Small picture for the Keep going card
+
+    private func preview(of work: Work) -> UIImage? {
+        guard let guide = work.guide else { return nil }
+        let shrink = min(1, 360 / max(guide.size.width, guide.size.height))
+        let size = CGSize(width: guide.size.width * shrink, height: guide.size.height * shrink)
+        return UIGraphicsImageRenderer(size: size).image { canvas in
+            if work.look.isFlipped {
+                canvas.cgContext.translateBy(x: size.width, y: 0)
+                canvas.cgContext.scaleBy(x: -1, y: 1)
+            }
+            (guide.isStencil ? guide.image.withTintColor(UIColor(Color.ink)) : guide.image).draw(in: CGRect(origin: .zero, size: size))
+        }
+    }
+}
+
+private extension Optional {
+    func asyncMap<T>(_ change: (Wrapped) async -> T) async -> T? {
+        if let self { await change(self) } else { nil }
+    }
+}
+
+extension CGImage {
+    /// True for pictures with see-through corners.
+    var isCutOut: Bool {
+        guard ![.none, .noneSkipLast, .noneSkipFirst].contains(alphaInfo) else { return false }
+        var corner = [UInt8](repeating: 255, count: 4)
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let canvas = CGContext(data: &corner, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: space,
+                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+        canvas.clear(CGRect(x: 0, y: 0, width: 1, height: 1))
+        canvas.draw(self, in: CGRect(x: 0, y: 1 - height, width: width, height: height))
+        return corner[3] < 10
+    }
+}

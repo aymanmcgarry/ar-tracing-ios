@@ -1,0 +1,145 @@
+import SwiftUI
+
+struct SettingsScreen: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var page: Page?
+    @State private var message: String?
+    @State private var showsPay = false
+
+    enum Page: String, Identifiable { case stand, help, privacy; var id: Self { self } }
+
+    var body: some View {
+        @Bindable var preferences = model.preferences
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                HStack {
+                    Text("Settings").font(.title(38)).accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    RoundButton("xmark", "Close", fill: .mist, tint: .leaf) { dismiss() }
+                }
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("Guide color").font(.bold())
+                    HStack(spacing: 14) {
+                        ForEach(GuideColor.allCases) { item in
+                            Button { preferences.guideColor = item } label: {
+                                Circle().fill(item.color).frame(width: 44, height: 44)
+                                    .overlay { if item == preferences.guideColor { Circle().stroke(Color.ink, lineWidth: 3).padding(-6) } }
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(item.name)
+                            .accessibilityAddTraits(item == preferences.guideColor ? .isSelected : [])
+                        }
+                    }
+                }
+                .padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.mist, in: .rect(cornerRadius: 24))
+
+                VStack(spacing: 0) {
+                    Toggle(isOn: $preferences.makesTimeLapse) { Text("Make a time-lapse").font(.strong()) }.tint(.hot).frame(minHeight: 62)
+                    row("How to rest your phone") { page = .stand }
+                    if model.purchases.isPaid {
+                        line
+                        HStack { Text("Everything is open"); Spacer(); Image(systemName: "checkmark").foregroundStyle(Color.leaf) }.font(.strong()).frame(minHeight: 62)
+                    } else {
+                        row("Unlock everything", detail: model.purchases.product.map { "\($0.displayPrice) once" }) { showsPay = true }
+                    }
+                    row("Restore purchase") { Task { message = await model.purchases.restore() ? "Everything is open again." : "No earlier purchase was found for this Apple Account." } }
+                    row("Help") { page = .help }
+                    row("Privacy: nothing leaves your phone") { page = .privacy }
+                }
+                .padding(.horizontal, 20).background(Color.mist, in: .rect(cornerRadius: 24))
+                Text("\(AppInfo.name) \(AppInfo.version)").font(.plain(14)).foregroundStyle(Color.quiet).frame(maxWidth: .infinity)
+            }
+            .padding(.horizontal, 20).padding(.top, 22).padding(.bottom, 30)
+        }
+        .scrollIndicators(.hidden)
+        .foregroundStyle(Color.ink)
+        .background(Color.white.ignoresSafeArea())
+        .sheet(item: $page) { page in
+            switch page {
+            case .stand: StandScreen(action: { self.page = nil }, button: "Got it")
+            case .help: HelpScreen()
+            case .privacy: PrivacyScreen()
+            }
+        }
+        .fullScreenCover(isPresented: $showsPay) { PayScreen(reason: .settings) { showsPay = false } }
+        .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
+    }
+
+    private var line: some View { Rectangle().fill(Color.ink.opacity(0.1)).frame(height: 1) }
+
+    private func row(_ name: String, detail: String? = nil, action: @escaping () -> Void) -> some View {
+        VStack(spacing: 0) {
+            line
+            Button(action: action) {
+                HStack {
+                    Text(name).multilineTextAlignment(.leading)
+                    Spacer()
+                    if let detail { Text(detail).foregroundStyle(Color.quiet) } else { Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.quiet) }
+                }
+                .font(.strong()).frame(minHeight: 62).contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+}
+
+struct HelpScreen: View {
+    private let answers = [
+        ("My guide won’t stay on the paper", "The guide stays still on your screen, so the phone has to stay still too. Rest it on something steady. If it gets bumped, tap Line up, or drag the picture back."),
+        ("I can’t see the whole page", "Raise the phone a little. On some iPhones you can also tap 1× before you lock the picture, to get a wider view."),
+        ("The paper looks blurry", "The phone is too close. Raise it an inch or two, and turn on the light if the room is dark."),
+        ("The lines are too busy, or too few", "Move the Detail slider before you put the picture on your paper. Photos with one clear subject and good light work best."),
+        ("Can I stop and finish later?", "Yes. Go back to Pictures at any time. Your drawing waits at the top. Tap it, and lay the picture over your page again."),
+        ("How do free photos count?", "A photo counts when you first lock it over your paper. Using the same photo again is free."),
+    ]
+
+    var body: some View {
+        TextPage(title: "Help") {
+            ForEach(answers, id: \.0) { question, answer in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(question).font(.bold(18)).accessibilityAddTraits(.isHeader)
+                    Text(answer).font(.plain())
+                }
+            }
+            if let email = AppInfo.contactEmail, let link = URL(string: "mailto:\(email)") { Link("Write to us", destination: link).font(.bold()).tint(.hot) }
+        }
+    }
+}
+
+struct PrivacyScreen: View {
+    var body: some View {
+        TextPage(title: "Privacy") {
+            Text("Nothing leaves your phone").font(.bold(18))
+            Text("\(AppInfo.name) has no account, no ads and no tracking. It does not send your photos, your drawings or anything about you to anyone.")
+            Text("The camera is only used to show your paper. Nothing is recorded unless you turn on time-lapse, and that video stays on your phone.")
+            Text("When you pick a photo, the app sees only that one photo. When you save a drawing, the app can add it to Photos but cannot look at what is there.")
+            Text("Unfinished drawings are kept on your phone until you finish or remove them. Deleting the app deletes them.")
+            Text("Apple handles payments. The app only learns whether everything is unlocked.")
+        }
+    }
+}
+
+private struct TextPage<Content: View>: View {
+    @Environment(\.dismiss) private var dismiss
+    let title: String
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                HStack {
+                    Text(title).font(.title(38)).accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    RoundButton("xmark", "Close", fill: .mist, tint: .leaf) { dismiss() }
+                }
+                content
+            }
+            .font(.plain())
+            .padding(.horizontal, 24).padding(.top, 22).padding(.bottom, 30)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .foregroundStyle(Color.ink)
+        .background(Color.white.ignoresSafeArea())
+    }
+}

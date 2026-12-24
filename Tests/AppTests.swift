@@ -1,0 +1,113 @@
+import AVFoundation
+import XCTest
+@testable import OntoPaper
+
+@MainActor
+final class AppTests: XCTestCase {
+    private func sample(_ name: String, _ kind: String) throws -> Data {
+        try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: kind)))
+    }
+
+    private func shelf() throws -> UserDefaults {
+        let store = try XCTUnwrap(UserDefaults(suiteName: "test"))
+        store.removePersistentDomain(forName: "test")
+        return store
+    }
+
+    func testCatalogIsWhatThePaidScreenPromises() {
+        XCTAssertEqual(Catalog.all.count, 120)
+        XCTAssertEqual(Set(Catalog.all.map(\.id)).count, 120)
+        for group in Picture.Group.allCases { XCTAssertEqual(Catalog.pictures(in: group).prefix(6).filter(\.free).count, 6) }
+        XCTAssertEqual(Catalog.all.filter(\.free).count, 24)
+    }
+
+    func testEveryPictureOpensAndIsCutOut() throws {
+        for picture in Catalog.all {
+            let image = try XCTUnwrap(PictureLoader.image(at: picture.file, edge: 60), picture.id)
+            XCTAssertNotEqual(image.alphaInfo, .none, picture.id)
+        }
+    }
+
+    func testThreePhotosAreFreeAndTheSameOneCountsOnce() throws {
+        let store = try shelf(), photos = FreePhotos(store: store)
+        photos.count("a")
+        photos.count("a")
+        XCTAssertEqual(photos.left, 2)
+        photos.count("b")
+        photos.count("c")
+        XCTAssertFalse(photos.allows("d"))
+        XCTAssertTrue(photos.allows("a"))
+        XCTAssertEqual(FreePhotos(store: store).left, 0, "still counted after the app is opened again")
+    }
+
+    func testGuidesAreMadeInTime() async throws {
+        let cat = try XCTUnwrap(PictureLoader.image(from: sample("cat", "png")))
+        XCTAssertTrue(cat.isCutOut)
+        let began = Date()
+        for style in Look.Style.allCases {
+            let made = await PictureMaker.shared.guide(from: cat, look: Look(style: style))
+            let guide = try XCTUnwrap(made)
+            XCTAssertEqual(guide.isStencil, style != .photo)
+            XCTAssertEqual(guide.size.width / guide.size.height, CGFloat(cat.width) / CGFloat(cat.height), accuracy: 0.01)
+        }
+        XCTAssertLessThan(Date().timeIntervalSince(began), 6)
+    }
+
+    func testDraftComesBackAsItWas() async throws {
+        let folder = URL.temporaryDirectory.appending(path: "drafts-\(UUID().uuidString)"), drafts = Drafts(folder: folder)
+        let cat = try XCTUnwrap(PictureLoader.image(from: sample("cat", "png")))
+        let work = Work(source: .photo(fingerprint: "x"), title: "My photo", original: cat, cutOut: cat)
+        work.placement = Placement(x: 0.3, y: 0.6, scale: 1.7, angle: 0.4)
+        work.look = Look(style: .shading, detail: 0.2, removesBackground: true, isFlipped: true)
+        XCTAssertTrue(drafts.save(work, preview: nil))
+        let again = try XCTUnwrap(Drafts(folder: folder).open(work.id))
+        XCTAssertEqual(again.placement, work.placement)
+        XCTAssertEqual(again.look, work.look)
+        XCTAssertEqual(again.source, work.source)
+        XCTAssertEqual(again.cutOut?.width, cat.width)
+        drafts.remove(work.id)
+        XCTAssertTrue(drafts.cards.isEmpty)
+        XCTAssertNil(drafts.open(work.id))
+    }
+
+    /// Draws the sample paper as if the phone had moved, then checks that the move is found.
+    func testLineUpFindsHowThePaperMoved() async throws {
+        let old = try XCTUnwrap(PictureLoader.image(from: sample("paper", "jpg"), edge: 960))
+        let size = CGSize(width: old.width, height: old.height), format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let real = Similarity(a: cos(0.04), b: sin(0.04), tx: 30, ty: -18)
+        let new = try XCTUnwrap(UIGraphicsImageRenderer(size: size, format: format).image { canvas in
+            canvas.cgContext.concatenate(CGAffineTransform(a: real.a, b: real.b, c: -real.b, d: real.a, tx: real.tx, ty: real.ty))
+            UIImage(cgImage: old).draw(in: CGRect(origin: .zero, size: size))
+        }.cgImage)
+        let made = await Aligner.change(from: old, to: new)
+        let found = try XCTUnwrap(made)
+        for spot in [CGPoint(x: 100, y: 200), CGPoint(x: 300, y: 700)] {
+            XCTAssertEqual(found.apply(spot).x, real.apply(spot).x, accuracy: 4)
+            XCTAssertEqual(found.apply(spot).y, real.apply(spot).y, accuracy: 4)
+        }
+    }
+
+    func testTimeLapseKeepsOneFrameEveryTwoSecondsAndJoins() async throws {
+        var pixels: CVPixelBuffer?
+        CVPixelBufferCreate(nil, 720, 960, kCVPixelFormatType_32BGRA, [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &pixels)
+        let frame = try XCTUnwrap(pixels)
+        var clips: [URL] = []
+        for part in 0..<2 {
+            var now = 0.0
+            let film = TimeLapse(file: .temporaryDirectory.appending(path: "part-\(part).mov"), clock: { now }) { XCTFail("recording stopped") }
+            while now < 60 {
+                film.add(frame)
+                now += 0.5
+                try await Task.sleep(for: .milliseconds(4))
+            }
+            let file = await film.finish()
+            clips.append(try XCTUnwrap(file))
+        }
+        let one = await TimeLapse.seconds(of: clips[0])
+        XCTAssertEqual(one, 1, accuracy: 0.15, "a minute of drawing is a second of video")
+        let joined = await TimeLapse.join(clips, into: .temporaryDirectory.appending(path: "joined.mov"))
+        let both = await TimeLapse.seconds(of: try XCTUnwrap(joined))
+        XCTAssertEqual(both, one * 2, accuracy: 0.15)
+    }
+}

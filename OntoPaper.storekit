@@ -1,0 +1,20 @@
+{
+  "identifier" : "ONTOPAPR",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "19.99",
+      "familyShareable" : false,
+      "internalID" : "6710000001",
+      "localizations" : [
+        { "description" : "All 120 pictures and as many of your own photos as you like", "displayName" : "Everything, paid once", "locale" : "en_US" }
+      ],
+      "productID" : "ontopaper.everything",
+      "referenceName" : "Everything, once",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : { "_locale" : "en_US", "_storefront" : "USA" },
+  "subscriptionGroups" : [],
+  "version" : { "major" : 3, "minor" : 0 }
+}
