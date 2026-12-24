@@ -30,5 +30,7 @@ struct Stage: View {
         }
         .sheet(isPresented: $desk.showsChoices) { ChoicesScreen() }
         .fullScreenCover(item: $desk.lockedBy) { UnlockScreen(reason: $0, close: desk.unlockClosed) }
+        // Beyond this, single words no longer fit on a small iPhone.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
     }
 }

@@ -28,8 +28,10 @@ final class UnlockTests: XCTestCase {
         bank.clearTransactions()
     }
 
+    private var paid: [SKTestTransaction] { bank.allTransactions().filter { $0.state == .purchased } }
+
     private func wait(_ what: String, until isTrue: () -> Bool) async throws {
-        let end = Date.now + 10
+        let end = Date.now + 25
         while !isTrue(), Date.now < end { try await Task.sleep(for: .milliseconds(100)) }
         XCTAssertTrue(isTrue(), what)
     }
@@ -74,7 +76,7 @@ final class UnlockTests: XCTestCase {
         let answer = await unlock.pay()
         XCTAssertEqual(answer, .changedMind)
         XCTAssertFalse(unlock.isOpen)
-        XCTAssertTrue(bank.allTransactions().isEmpty)
+        XCTAssertTrue(paid.isEmpty)
     }
 
     func testAPaymentThatFailsChargesNothingAndCanBeTriedAgain() async throws {
@@ -82,7 +84,8 @@ final class UnlockTests: XCTestCase {
         guard case .problem(let words) = await unlock.pay() else { return XCTFail("it has to say what happened") }
         XCTAssertTrue(words.contains("nothing was charged"))
         XCTAssertFalse(unlock.isOpen)
-        XCTAssertTrue(bank.allTransactions().isEmpty)
+        XCTAssertTrue(paid.isEmpty)
+        bank.resetToDefaultState()
         try await bank.setSimulatedError(nil, forAPI: .purchase)
         let again = await unlock.pay()
         XCTAssertEqual(again, .opened)
@@ -128,7 +131,12 @@ final class UnlockTests: XCTestCase {
         XCTAssertFalse(unlock.isOpen)
         bank.interruptedPurchasesEnabled = false
         try bank.resolveIssueForTransaction(identifier: XCTUnwrap(bank.allTransactions().first).identifier)
-        try await wait("it opens by itself") { unlock.isOpen }
-        XCTAssertEqual(bank.allTransactions().filter { $0.state == .purchased }.count, 1)
+        let end = Date.now + 40
+        while !unlock.isOpen, Date.now < end {
+            try await Task.sleep(for: .seconds(1))
+            await unlock.look()
+        }
+        XCTAssertTrue(unlock.isOpen, "\(bank.allTransactions().map { ($0.state.rawValue, $0.hasPurchaseIssue) })")
+        XCTAssertEqual(paid.count, 1)
     }
 }

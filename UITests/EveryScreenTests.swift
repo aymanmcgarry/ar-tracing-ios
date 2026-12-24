@@ -87,7 +87,7 @@ final class EveryScreenTests: HandsOnTests {
         list.name = "step-accessibility"
         list.lifetime = .keepAlways
         add(list)
-        XCTAssertTrue(found.isEmpty, "\n" + found.joined(separator: "\n"))
+        XCTAssertTrue(found.isEmpty, found.joined(separator: " ## "))
     }
 
     /// Dark mode at the same time: the app keeps its own colors, so nothing may turn unreadable.

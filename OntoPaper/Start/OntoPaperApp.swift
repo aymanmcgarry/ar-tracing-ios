@@ -18,7 +18,11 @@ private struct Whole: View {
         Stage()
             .task { await desk.unlock.keepWatch() }
             .onChange(of: presence) {
-                if presence == .active { desk.cameBack() }
+                if presence == .active {
+                    desk.cameBack()
+                    // A payment may have been approved or refunded meanwhile.
+                    Task { await desk.unlock.look() }
+                }
                 if presence == .background { desk.wentAway() }
             }
     }

@@ -43,6 +43,8 @@ struct TraceScreen: View {
             if case .broken(let reason) = desk.camera.status { failed(reason) }
         }
         .statusBarHidden(false)
+        // The controls must never cover the paper.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .onChange(of: desk.tracing) { old, new in
             guard new == .locked, old == .placing else { return }
             withAnimation(.bouncy) { showsLock = true }
@@ -141,7 +143,7 @@ struct TraceScreen: View {
             Circle().fill(Color.hot).frame(width: 9, height: 9)
             Text("Filming time-lapse").font(.bold(14))
         }
-        .foregroundStyle(.white).padding(.horizontal, 14).frame(height: 32).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
+        .foregroundStyle(.white).padding(.horizontal, 14).padding(.vertical, 6).frame(minHeight: 32).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
         .accessibilityElement(children: .combine)
     }
 
@@ -159,7 +161,7 @@ struct TraceScreen: View {
 
     private func pill(_ icon: String, _ text: String) -> some View {
         Label(text, systemImage: icon).font(.bold(16)).foregroundStyle(Color.ink).lineLimit(1)
-            .padding(.leading, 14).padding(.trailing, 18).frame(height: 44).background(.white, in: .capsule)
+            .padding(.leading, 14).padding(.trailing, 18).frame(minHeight: 44).background(.white, in: .capsule)
     }
 
     @ViewBuilder private var bottom: some View {

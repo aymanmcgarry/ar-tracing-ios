@@ -9,7 +9,7 @@ struct FinishedScreen: View {
 
     var body: some View {
         @Bindable var choices = desk.choices
-        VStack(spacing: 14) {
+        FullPage { VStack(spacing: 14) {
             HStack {
                 RoundButton("chevron.left", "Keep drawing", fill: .black.opacity(0.14), tint: .white, action: desk.keepDrawing)
                 Spacer()
@@ -20,7 +20,7 @@ struct FinishedScreen: View {
                 Image(uiImage: drawing.page).resizable().scaledToFit().clipShape(.rect(cornerRadius: 6))
                     .rotationEffect(.degrees(-2.5)).shadow(color: Color(hex: 0x6B0F0A).opacity(0.5), radius: 16, y: 14)
                     .padding(.horizontal, 22).padding(.vertical, 10)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, minHeight: 240, maxHeight: .infinity)
                     .accessibilityLabel("Photo of your drawing")
                 if let url = drawing.film {
                     Button { film = AVPlayer(url: url) } label: { filmRow(drawing) }.buttonStyle(.plain)
@@ -44,7 +44,7 @@ struct FinishedScreen: View {
                 .padding(.top, 4)
             }
         }
-        .padding(.horizontal, 24).padding(.top, 6).padding(.bottom, 14)
+        .padding(.horizontal, 24).padding(.top, 6).padding(.bottom, 14) }
         .foregroundStyle(.white)
         .background(Color.hot.ignoresSafeArea())
         .sheet(isPresented: Binding(get: { film != nil }, set: { if !$0 { film = nil } })) {
@@ -68,6 +68,7 @@ struct FinishedScreen: View {
     }
 
     private func save() async {
+        guard !isSaving, !isSaved else { return }
         isSaving = true
         defer { isSaving = false }
         do {

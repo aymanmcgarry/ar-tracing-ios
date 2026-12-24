@@ -4,9 +4,9 @@ struct FirstLook: View {
     @Environment(Desk.self) private var desk
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        FullPage { VStack(alignment: .leading, spacing: 0) {
             HalfAndHalf(lines: Art.amaryllisLines, picture: Art.amaryllis, color: .white, cut: 0.44)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 200, maxHeight: .infinity)
                 .padding(.horizontal, 24).padding(.top, 12)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 12) {
@@ -17,7 +17,7 @@ struct FirstLook: View {
                 Button("Choose a picture", action: desk.leaveWelcome).buttonStyle(.pill).padding(.top, 8)
             }
             .padding(.horizontal, 28).padding(.bottom, 16)
-        }
+        } }
         .foregroundStyle(.white)
         .background(Color.leaf.ignoresSafeArea())
     }

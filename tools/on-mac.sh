@@ -29,7 +29,20 @@ while IFS= read -r line; do
   echo "== $kind, iOS $ios"
   xcodebuild test-without-building "${common[@]}" -destination "id=$phone" "${picks[@]}" -resultBundlePath "$RUNNER_TEMP/$name.xcresult" > "$out/$name.log" 2>&1 || bad=1
   grep -E ' error: |^Test Case .*(passed|failed|skipped)' "$out/$name.log"
-  xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$name.xcresult" --output-path "$out/$name"
+  xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$name.xcresult" --output-path "$RUNNER_TEMP/$name" > /dev/null
+  mkdir -p "$out/$name"
+  # Our own pictures and what the app looked like at a failure. The films are far too large to keep.
+  python3 - "$RUNNER_TEMP/$name" "$out/$name" <<'PY'
+import json, shutil, sys
+start, end = sys.argv[1:]
+for test in json.load(open(start + "/manifest.json")):
+    for file in test["attachments"]:
+        words = file["suggestedHumanReadableName"]
+        story = test["testIdentifier"].split("/")[-1].strip("()")
+        if words.startswith("step-"): shutil.copy(f"{start}/{file['exportedFileName']}", f"{end}/{words.split('_')[0]}.{words.split('.')[-1]}")
+        elif words.startswith("App UI hierarchy") or (file.get("isAssociatedWithFailure") and words.endswith(".png")):
+            shutil.copy(f"{start}/{file['exportedFileName']}", f"{end}/failed-{story}-{file['exportedFileName'][:8]}.{file['exportedFileName'].split('.')[-1]}")
+PY
   xcrun simctl delete "$phone"
 done <<< "${PLAN//;/$'\n'}"
 exit $bad

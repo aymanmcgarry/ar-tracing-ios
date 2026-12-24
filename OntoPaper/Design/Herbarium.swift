@@ -34,8 +34,9 @@ struct PillStyle: ButtonStyle {
         configuration.label
             .font(.bold(height < 58 ? 16 : 18))
             .foregroundStyle(text)
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
+            .lineLimit(2)
+            .minimumScaleFactor(0.6)
+            .multilineTextAlignment(.center)
             .padding(.horizontal, 14)
             .frame(maxWidth: .infinity, minHeight: height)
             .background(fill, in: .capsule)
@@ -137,6 +138,18 @@ struct HalfAndHalf: View {
 
     private func part(from start: Double, to end: Double) -> some View {
         GeometryReader { space in Rectangle().frame(width: space.size.width * (end - start)).offset(x: space.size.width * start) }
+    }
+}
+
+/// Fills the screen, and scrolls only when large text needs more room than there is.
+struct FullPage<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        GeometryReader { space in
+            ScrollView { content.frame(maxWidth: .infinity, minHeight: space.size.height) }
+                .scrollBounceBehavior(.basedOnSize).scrollIndicators(.hidden)
+        }
     }
 }
 

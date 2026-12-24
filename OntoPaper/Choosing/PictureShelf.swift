@@ -5,6 +5,7 @@ struct PictureShelf: View {
     @Environment(Desk.self) private var desk
     @State private var group = Picture.Group.flowers
     @State private var picked: PhotosPickerItem?
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         ScrollView {
@@ -125,7 +126,7 @@ struct PictureShelf: View {
                     ForEach(pictures.filter { $0.offset % 2 == side }, id: \.element.id) { spot, picture in
                         Button { desk.choose(picture) } label: {
                             Plate(picture: picture, color: Color.plates[(spot + spot / 6) % Color.plates.count], isLocked: !picture.free && !desk.unlock.isOpen)
-                                .frame(height: spot == 1 ? 180 : 214)
+                                .frame(height: (spot == 1 ? 180 : 214) + (textSize.isAccessibilitySize ? 70 : 0))
                         }
                         .buttonStyle(.plain)
                     }
@@ -171,6 +172,7 @@ private struct DraftCard: View {
     @Environment(Desk.self) private var desk
     let card: Drafts.Card
     @State private var asksToRemove = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         Button { desk.resume(card.id) } label: {
@@ -179,16 +181,16 @@ private struct DraftCard: View {
                     Text(card.title).font(.title(27)).lineLimit(2).minimumScaleFactor(0.7)
                     Text(card.age()).font(.plain(16)).foregroundStyle(Color.pale)
                     Spacer(minLength: 8)
-                    Text("Continue").font(.bold(16)).padding(.horizontal, 20).frame(height: 46).background(Color.hot, in: .capsule)
+                    Text("Continue").font(.bold(16)).padding(.horizontal, 20).frame(minHeight: 46).background(Color.hot, in: .capsule)
                 }
                 .padding(.top, 6)
                 Spacer(minLength: 0)
                 Group { if let preview = card.preview { Image(uiImage: preview).resizable().scaledToFit() } else { Color.clear } }
-                    .padding(9).frame(width: 168, height: 168).background(Color.cream, in: .rect(cornerRadius: 14))
+                    .padding(9).frame(width: textSize.isAccessibilitySize ? 96 : 168, height: textSize.isAccessibilitySize ? 96 : 168).background(Color.cream, in: .rect(cornerRadius: 14))
             }
             .foregroundStyle(.white)
             .padding(14).padding(.leading, 6)
-            .frame(height: 196)
+            .frame(minHeight: 196)
             .background(Color.leaf, in: .rect(cornerRadius: 24))
             .contentShape(.rect(cornerRadius: 24))
         }

@@ -11,7 +11,7 @@ struct UnlockScreen: View {
     @State private var readsPrivacy = false
 
     var body: some View {
-        VStack(spacing: 0) {
+        FullPage { VStack(spacing: 0) {
             hero.frame(minHeight: 120, maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 12) {
                 Text(headline).font(.title(38)).lineSpacing(-3).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
@@ -23,21 +23,16 @@ struct UnlockScreen: View {
                     Text("You buy a license to use the pictures. See Terms.").font(.plain(13)).foregroundStyle(Color.pale)
                 }
                 .multilineTextAlignment(.center).frame(maxWidth: .infinity)
-                HStack {
-                    Button("Not now", action: close)
-                    Spacer()
-                    Button("Restore") { Task { await restore() } }.disabled(isPaying)
-                    Spacer()
-                    Button("Terms") { open(Facts.terms) }
-                    Spacer()
-                    Button("Privacy") { readsPrivacy = true }
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { smallButtons(Spacer(minLength: 0)) }
+                    VStack(alignment: .leading, spacing: 0) { smallButtons(EmptyView()) }
                 }
-                .font(.strong(14)).foregroundStyle(Color.pale).buttonStyle(.plain).frame(minHeight: 44)
+                .font(.strong(14)).foregroundStyle(Color.pale).buttonStyle(.plain).frame(maxWidth: .infinity)
             }
             .padding(.horizontal, 28).padding(.top, 26)
             .foregroundStyle(.white)
-            .background(Color.leaf.ignoresSafeArea(edges: .bottom))
-        }
+            .background(Color.leaf)
+        } }
         .background(Color.leaf.ignoresSafeArea())
         .overlay(alignment: .topTrailing) { RoundButton("xmark", "Close", action: close).padding(.trailing, 18).padding(.top, 6) }
         .alert(answer ?? "", isPresented: Binding(get: { answer != nil }, set: { if !$0 { answer = nil } })) { Button("OK") {} }
@@ -46,6 +41,18 @@ struct UnlockScreen: View {
         // Also when a parent approves it, or it was bought on another phone.
         .onChange(of: desk.unlock.isOpen) { if desk.unlock.isOpen { close() } }
     }
+
+    @ViewBuilder private func smallButtons(_ gap: some View) -> some View {
+        Button(action: close) { small("Not now") }
+        gap
+        Button { Task { await restore() } } label: { small("Restore") }.disabled(isPaying)
+        gap
+        Button { open(Facts.terms) } label: { small("Terms") }
+        gap
+        Button { readsPrivacy = true } label: { small("Privacy") }
+    }
+
+    private func small(_ name: String) -> some View { Text(name).fixedSize().frame(minWidth: 44, minHeight: 44).contentShape(.rect) }
 
     private var headline: String {
         reason == .settings ? "Trace anything you like" : "This one is ready to trace"

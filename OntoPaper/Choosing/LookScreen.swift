@@ -28,6 +28,8 @@ struct LookScreen: View {
                     }
                     Button("Put it on my paper", action: desk.putOnPaper).buttonStyle(.pill).disabled(work.guide == nil).padding(.top, 2)
                 }
+                // The picture needs the rest of the screen.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .animation(.snappy, value: work.look.style)
             }
             .background(Color.petal.ignoresSafeArea())
@@ -80,7 +82,7 @@ private struct StylePicker: View {
         HStack(spacing: 0) {
             ForEach(Look.Style.allCases) { item in
                 Button { withAnimation(.snappy(duration: 0.25)) { style = item } } label: {
-                    Text(item.name).font(.bold()).foregroundStyle(item == style ? Color.ink : .white)
+                    Text(item.name).font(.bold()).lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(item == style ? Color.ink : .white)
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .background { if item == style { Capsule().fill(.white).matchedGeometryEffect(id: "pick", in: space) } }
                         .contentShape(.capsule)

@@ -226,7 +226,9 @@ final class TracingStoryTests: HandsOnTests {
         tap("Finish")
         tap("Share")
         XCTAssertTrue(app.otherElements["ActivityListView"].firstMatch.waitForExistence(timeout: 12), "Apple's share sheet")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
+        let shut = app.buttons["header.closeButton"].firstMatch
+        if shut.waitForExistence(timeout: 3) { shut.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).tap() }
+        XCTAssertTrue(app.otherElements["ActivityListView"].firstMatch.waitForNonExistence(timeout: 8))
         tap("Keep drawing")
         tap("Lock it here")
         tap("Back")

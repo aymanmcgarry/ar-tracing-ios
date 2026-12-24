@@ -21,6 +21,7 @@ struct LineArt {
 
         let inside = subject.map { $0 > 0.5 ? Float(1) : 0 }
         var tone = [Float](repeating: 1, count: gray.count)
+        let gray = evened()
         for i in gray.indices where inside[i] > 0 { tone[i] = gray[i] }
         for _ in 0..<2 { tone = Self.smoothKeepingEdges(tone, width, height, radius: max(2, Int(5 * size)), softness: 0.0032 - 0.0027 * detail) }
 
@@ -69,6 +70,15 @@ struct LineArt {
             let tone = max(0, (dark - cut) / (1 - cut)) * 0.72 * min(max(subject[i], 0), 1)
             return max(UInt8(tone * 255), UInt8(Float(lines[i]) * 0.9))
         }
+    }
+
+    /// A washed-out or nearly black photo has all its tones close together. Spreads them out, so the edges can be found.
+    private func evened() -> [Float] {
+        let (low, high) = Self.range(of: gray, where: subject)
+        let gain = min(0.4 / max(high - low, 0.01), 4)
+        guard gain > 1 else { return gray }
+        let top = max(high, 0.9)
+        return gray.map { min(max(top - (high - $0) * gain, 0), 1) }
     }
 
     // MARK: Building blocks
