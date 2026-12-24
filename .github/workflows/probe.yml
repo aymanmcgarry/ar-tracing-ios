@@ -1,0 +1,16 @@
+name: Look at the Macs
+on: { push: { branches: [probe] } }
+permissions: { contents: write }
+jobs:
+  look:
+    strategy: { fail-fast: false, matrix: { mac: [macos-15, xcode-27] } }
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 10
+    steps:
+      - run: |
+          mkdir r && cd r && git init -q -b probe-${{ matrix.mac }}
+          { ls -d /Applications/Xcode*; xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devicetypes | grep -E "iPhone|iPad"; } > info.txt 2>&1
+          P=$(xcode-select -p)/Platforms
+          find $P -path '*StoreKitTest*' -name '*.swiftinterface' | grep -i simulator | grep arm64 | head -1 | xargs -I{} cp {} StoreKitTest.txt
+          git add . && git -c user.name=mac -c user.email=mac@users.noreply.github.com commit -qm look
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-${{ matrix.mac }}
