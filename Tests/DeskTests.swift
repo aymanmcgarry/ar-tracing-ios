@@ -239,7 +239,7 @@ final class DeskTests: XCTestCase {
         desk.drawInParts(with: .left)
         XCTAssertNil(desk.parts, "nothing to divide until the picture is locked")
         desk.lock()
-        try await wait("the lines are ready") { desk.work?.guide != nil }
+        await desk.work?.redraw()
         desk.drawInParts(with: .left)
         XCTAssertEqual(desk.parts?.count, 6)
         desk.liftLock()
