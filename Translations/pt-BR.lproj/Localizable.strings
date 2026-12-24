@@ -36,7 +36,6 @@
 "How do free photos count?" = "Como as fotos grátis são contadas?";
 "A photo counts when you first lock it over your paper. Using the same photo again is free." = "Uma foto conta quando você a fixa sobre o papel pela primeira vez. Usar a mesma foto de novo é grátis.";
 "What is in %@?" = "O que inclui %@?";
-"Every picture, 10 new ones on the first of each month, and as many of your own photos as you like. Tracing itself is free, with every tool." = "Todas as imagens, 10 novas no dia 1º de cada mês e quantas fotos suas você quiser. Decalcar é grátis, com todas as ferramentas.";
 "How do I cancel?" = "Como faço para cancelar?";
 "Open Settings here and tap Manage subscription, or open Settings on your iPhone, tap your name, then Subscriptions. It stays open until the month you paid for is over." = "Abra Ajustes aqui e toque em Gerenciar assinatura, ou abra os Ajustes do iPhone, toque no seu nome e depois em Assinaturas. O plano continua ativo até o fim do mês que você pagou.";
 "What happens when my plan ends?" = "O que acontece quando meu plano termina?";
@@ -61,9 +60,6 @@
 "Mushrooms" = "Cogumelos";
 "Pictures" = "Imagens";
 "Hummingbirds" = "Beija-flores";
-"Orchids" = "Orquídeas";
-"Parrots" = "Papagaios";
-"Sea creatures" = "Criaturas do mar";
 "Started today" = "Começado hoje";
 "Started yesterday" = "Começado ontem";
 "Started %@" = "Começado em %@";
@@ -72,13 +68,7 @@
 "Detail" = "Detalhe";
 "Remove background" = "Remover o fundo";
 "Put it on my paper" = "Colocar no meu papel";
-"New this month" = "Novidades do mês";
-"Coming %@" = "A partir de %@";
-"New this month: %@" = "Novidades do mês: %@";
-"Coming %@: %@" = "A partir de %@: %@";
 "New every month" = "Novas todo mês";
-"10 pictures join the shelf on the first of every month. They are part of %@." = "No dia 1º de cada mês entram 10 imagens. Elas fazem parte de %@.";
-"Coming" = "Em breve";
 "Keep going" = "Continue de onde parou";
 "Use my photo" = "Usar minha foto";
 "%lld left for free" = "Grátis: restam %lld";
@@ -128,7 +118,6 @@
 "10 new pictures every month" = "10 imagens novas todo mês";
 "As many of your own photos as you like" = "Quantas fotos suas você quiser";
 "a month" = "por mês";
-"Subscribe" = "Assinar";
 "Try again" = "Tentar de novo";
 "This plan is waiting for approval. Everything opens by itself once it is approved." = "O plano está aguardando aprovação. Tudo é liberado sozinho assim que for aprovado.";
 "That picture couldn’t be opened." = "Não foi possível abrir essa imagem.";
@@ -178,3 +167,8 @@
 "Show the guide" = "Mostrar a guia";
 "Hide the guide" = "Ocultar a guia";
 "Finish" = "Terminar";
+"New pictures" = "Imagens novas";
+"New pictures: %@" = "Imagens novas: %@";
+"Every month an app update brings 10 new pictures. They are part of %@." = "Todo mês, uma atualização do app traz 10 imagens novas. Elas fazem parte de %@.";
+"Every picture, 10 new ones every month in an app update, and as many of your own photos as you like. Tracing itself is free, with every tool." = "Todas as imagens, 10 novas todo mês em uma atualização do app e quantas fotos suas você quiser. Decalcar é grátis, com todas as ferramentas.";
+"Subscribe for %@ a month" = "Assinar por %@ por mês";

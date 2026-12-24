@@ -1,6 +1,6 @@
 # Where the 180 pictures come from
 
-120 are there from the start. 60 more come out 10 a month, listed at the end.
+130 are in version 1.0: 120 and the first monthly set. The other sets wait in `next/` for the monthly updates and are listed at the end.
 
 All are scans of public domain books, shared as open data by the Biodiversity Heritage Library, which marks these volumes as no longer in copyright. Backgrounds were removed and colors cleaned up. The gray sea life engravings were tinted.
 
@@ -127,7 +127,7 @@ All are scans of public domain books, shared as open data by the Biodiversity He
 | Sand dollar | sea | Haeckel, Kunstformen der Natur, 1904 (kunstformenderna00haec) | 0145 |
 | Crown jellyfish | sea | Haeckel, Kunstformen der Natur, 1904 (kunstformenderna00haec) | 0181 |
 
-## Month 1: Hummingbirds
+## Set 1: Hummingbirds, in version 1.0
 
 | Picture | Group | Book | Scan |
 |---|---|---|---|
@@ -142,7 +142,7 @@ All are scans of public domain books, shared as open data by the Biodiversity He
 | Golden-breasted puffleg | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0294 |
 | Emerald-bellied puffleg | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0318 |
 
-## Month 2: Orchids
+## Set 2, for a later update: Orchids
 
 | Picture | Group | Book | Scan |
 |---|---|---|---|
@@ -157,7 +157,7 @@ All are scans of public domain books, shared as open data by the Biodiversity He
 | Christmas orchid | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0207 |
 | Orange orchid | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0211 |
 
-## Month 3: Butterflies
+## Set 3, for a later update: Butterflies
 
 | Picture | Group | Book | Scan |
 |---|---|---|---|
@@ -172,7 +172,7 @@ All are scans of public domain books, shared as open data by the Biodiversity He
 | Polyphemus moth | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0215 |
 | Luna moth | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0219 |
 
-## Month 4: Parrots
+## Set 4, for a later update: Parrots
 
 | Picture | Group | Book | Scan |
 |---|---|---|---|
@@ -187,7 +187,7 @@ All are scans of public domain books, shared as open data by the Biodiversity He
 | Cockatiels | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0065 |
 | Red-collared lorikeet | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0079 |
 
-## Month 5: In the sea
+## Set 5, for a later update: In the sea
 
 | Picture | Group | Book | Scan |
 |---|---|---|---|
@@ -202,7 +202,7 @@ All are scans of public domain books, shared as open data by the Biodiversity He
 | Wolffish | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0149 |
 | Fourhorn sculpin | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0217 |
 
-## Month 6: Mushrooms
+## Set 6, for a later update: Mushrooms
 
 | Picture | Group | Book | Scan |
 |---|---|---|---|

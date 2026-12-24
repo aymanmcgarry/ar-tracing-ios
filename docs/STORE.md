@@ -3,18 +3,18 @@
 Nothing here has been sent to Apple. Every line has to match a promise that a test proves.
 
 ## Listing
-- **Name:** Onto Paper: Trace Any Photo
+- **Name:** Trace Any Photo: Onto Paper (27 of 30). The name under the icon is Onto Paper
 - **Subtitle:** Tracing app to draw by hand
 - **Keywords (96 of 100):** drawing,sketch,camera,picture,stencil,art,outline,pencil,lines,copy,flowers,birds,beginner,craft
-  Left out: lucida (a rival's name) and learn (there are no lessons). Check the searches again 4 weeks before launch.
+  Left out: lucida (a rival's name) and learn (there are no lessons). Check the searches again when gate 3 has passed.
   Searches to aim for: tracing paper (6 of the first 10 apps are small), trace photo (5 of 9). Not ar drawing, tracing app or camera lucida, which are full of big apps.
-- **Screenshots and captions:** the result, how it works, what sets it apart, then the rest.
+- **Screenshots and captions:** the result, how it works, what sets it apart, then the rest. Bold text, with the key word larger. The name opens with common words, so the pictures have to show what is ours: the old plates, the half-and-half tulip and Line up.
   1. The finished page with a tulip: Get any photo onto paper
   2. The camera screen with a half-drawn tulip: Rest your phone, follow the lines
   3. The Line up panel: Bumped? Line it up again
   4. An own photo as lines: Your photos, turned into lines
   5. The page New every month: 10 new pictures every month
-- **Languages:** separate US, UK, Australian and Canadian pages at launch, below. Spanish (Mexico), Portuguese (Brazil) and Japanese are drafted in `STORE-LANGUAGES.md` and wait for the first update.
+- **Languages:** separate US, UK, Australian and Canadian pages at launch, below. Nine more languages are drafted in `STORE-LANGUAGES.md` and wait for the first two updates after launch.
 - **Description:**
 
   Pick a picture, rest your iPhone above a sheet of paper, and follow the lines you see on the screen.
@@ -23,7 +23,7 @@ Nothing here has been sent to Apple. Every line has to match a promise that a te
 
   Free, with every tool: 24 pictures and 3 of your own photos.
 
-  Full Shelf is a monthly plan. It opens every picture, brings 10 new ones on the first of each month, and lets you trace as many of your own photos as you like. It renews every month until you cancel, which you can do at any time in the app or in your iPhone's settings. When it ends, you can still finish every drawing you have started.
+  Full Shelf is a monthly plan. It opens every picture, brings 10 new ones every month in an app update, and lets you trace as many of your own photos as you like. It renews every month until you cancel, which you can do at any time in the app or in your iPhone's settings. When it ends, you can still finish every drawing you have started.
 
   No account, no ads and no tracking. Your photos and drawings stay on your phone.
 
@@ -56,6 +56,7 @@ One unfinished drawing waits at the top of the Pictures screen, exactly where it
 - To try it for free: Choose a picture, Amaryllis, Put it on my paper, Continue, Lock it here, Finish.
 - To see the plan: tap any picture with a lock, or Settings, Full Shelf. The camera, the tracing and every tool are free. The plan is for pictures and for more of your own photos.
 - **The page with the price comes up by itself once.** That is after someone's first finished drawing, when they tap Done. It can be closed at once, and closing leads back to the drawing. It never comes up by itself again, and not at all for someone who has the plan, has seen the page before, or while the price can't be loaded. It also opens when someone taps a locked picture or Full Shelf in Settings.
-- **What subscribers get every month:** 10 new pictures on the first of the month. The next six months are inside the app already and come out by date. The page New every month, right on the Pictures screen, lists each month with its theme and date. Nothing else depends on a date, and there is no server or remote switch.
+- **What subscribers get every month:** an app update with 10 new pictures on one theme. The page New every month, right on the Pictures screen, shows every set that is in this version, and version 1.0 has the first, Hummingbirds. Nothing is hidden, locked by date or switched on from outside, and there is no server.
+- **The button on that page** says Subscribe for the price a month. The price, the renewal, Restore, Terms and Privacy are on the same page.
 - The pictures are scans of public domain books from 1797 to 1904, shared by the Biodiversity Heritage Library. `PICTURES.md` lists the book and page of each one.
 - It uses only Apple's own frameworks and sends nothing anywhere.

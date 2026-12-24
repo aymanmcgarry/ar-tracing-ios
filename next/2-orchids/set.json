@@ -1,0 +1,174 @@
+{
+ "theme": "Orchids",
+ "pictures": [
+  {
+   "id": "percivals-cattleya",
+   "name": "Percival’s cattleya",
+   "group": "flowers"
+  },
+  {
+   "id": "slipper-orchid",
+   "name": "Sander’s slipper orchid",
+   "group": "flowers"
+  },
+  {
+   "id": "dows-cattleya",
+   "name": "Dow’s cattleya",
+   "group": "flowers"
+  },
+  {
+   "id": "lawrences-cattleya",
+   "name": "Lawrence’s cattleya",
+   "group": "flowers"
+  },
+  {
+   "id": "nun-orchid",
+   "name": "Madagascar nun orchid",
+   "group": "flowers"
+  },
+  {
+   "id": "tulip-cattleya",
+   "name": "Tulip cattleya",
+   "group": "flowers"
+  },
+  {
+   "id": "pencil-orchid",
+   "name": "Pencil orchid",
+   "group": "flowers"
+  },
+  {
+   "id": "white-nun",
+   "name": "White nun orchid",
+   "group": "flowers"
+  },
+  {
+   "id": "christmas-orchid",
+   "name": "Christmas orchid",
+   "group": "flowers"
+  },
+  {
+   "id": "orange-orchid",
+   "name": "Orange orchid",
+   "group": "flowers"
+  }
+ ],
+ "words": {
+  "es-419": {
+   "theme": "Orquídeas",
+   "Percival’s cattleya": "Cattleya de Percival",
+   "Sander’s slipper orchid": "Zapatilla de Sander",
+   "Dow’s cattleya": "Cattleya de Dow",
+   "Lawrence’s cattleya": "Cattleya de Lawrence",
+   "Madagascar nun orchid": "Orquídea monja de Madagascar",
+   "Tulip cattleya": "Cattleya tulipán",
+   "Pencil orchid": "Orquídea lápiz",
+   "White nun orchid": "Monja blanca",
+   "Christmas orchid": "Flor de Navidad",
+   "Orange orchid": "Orquídea naranja"
+  },
+  "pt-BR": {
+   "theme": "Orquídeas",
+   "Percival’s cattleya": "Cattleya-de-percival",
+   "Sander’s slipper orchid": "Sapatinho-de-sander",
+   "Dow’s cattleya": "Cattleya-de-dow",
+   "Lawrence’s cattleya": "Cattleya-de-lawrence",
+   "Madagascar nun orchid": "Orquídea-freira de Madagascar",
+   "Tulip cattleya": "Cattleya-tulipa",
+   "Pencil orchid": "Orquídea-lápis",
+   "White nun orchid": "Orquídea-freira-branca",
+   "Christmas orchid": "Orquídea-de-natal",
+   "Orange orchid": "Orquídea laranja"
+  },
+  "ja": {
+   "theme": "ラン",
+   "Percival’s cattleya": "カトレア・パーシバリアナ",
+   "Sander’s slipper orchid": "パフィオペディルム・サンデリアヌム",
+   "Dow’s cattleya": "カトレア・ドウィアナ",
+   "Lawrence’s cattleya": "カトレア・ローレンセアナ",
+   "Madagascar nun orchid": "マダガスカルのカクチョウラン",
+   "Tulip cattleya": "チューリップ咲きのカトレア",
+   "Pencil orchid": "棒葉バンダ",
+   "White nun orchid": "リカステ",
+   "Christmas orchid": "クリスマスカトレア",
+   "Orange orchid": "オレンジ色のラン"
+  },
+  "de": {
+   "theme": "Orchideen",
+   "Percival’s cattleya": "Percivals Cattleya",
+   "Sander’s slipper orchid": "Sanders Frauenschuh",
+   "Dow’s cattleya": "Dows Cattleya",
+   "Lawrence’s cattleya": "Lawrences Cattleya",
+   "Madagascar nun orchid": "Madagaskar-Nonnenorchidee",
+   "Tulip cattleya": "Tulpen-Cattleya",
+   "Pencil orchid": "Bleistift-Orchidee",
+   "White nun orchid": "Weiße Nonne",
+   "Christmas orchid": "Weihnachtsorchidee",
+   "Orange orchid": "Orange Orchidee"
+  },
+  "fr": {
+   "theme": "Orchidées",
+   "Percival’s cattleya": "Cattleya de Percival",
+   "Sander’s slipper orchid": "Sabot de Sander",
+   "Dow’s cattleya": "Cattleya de Dow",
+   "Lawrence’s cattleya": "Cattleya de Lawrence",
+   "Madagascar nun orchid": "Orchidée nonne de Madagascar",
+   "Tulip cattleya": "Cattleya tulipe",
+   "Pencil orchid": "Orchidée crayon",
+   "White nun orchid": "Nonne blanche",
+   "Christmas orchid": "Orchidée de Noël",
+   "Orange orchid": "Orchidée orange"
+  },
+  "es": {
+   "theme": "Orquídeas",
+   "Percival’s cattleya": "Cattleya de Percival",
+   "Sander’s slipper orchid": "Zapatilla de Sander",
+   "Dow’s cattleya": "Cattleya de Dow",
+   "Lawrence’s cattleya": "Cattleya de Lawrence",
+   "Madagascar nun orchid": "Orquídea monja de Madagascar",
+   "Tulip cattleya": "Cattleya tulipán",
+   "Pencil orchid": "Orquídea lápiz",
+   "White nun orchid": "Monja blanca",
+   "Christmas orchid": "Flor de Navidad",
+   "Orange orchid": "Orquídea naranja"
+  },
+  "it": {
+   "theme": "Orchidee",
+   "Percival’s cattleya": "Cattleya di Percival",
+   "Sander’s slipper orchid": "Scarpetta di Sander",
+   "Dow’s cattleya": "Cattleya di Dow",
+   "Lawrence’s cattleya": "Cattleya di Lawrence",
+   "Madagascar nun orchid": "Orchidea monaca del Madagascar",
+   "Tulip cattleya": "Cattleya tulipano",
+   "Pencil orchid": "Orchidea matita",
+   "White nun orchid": "Monaca bianca",
+   "Christmas orchid": "Orchidea di Natale",
+   "Orange orchid": "Orchidea arancione"
+  },
+  "ko": {
+   "theme": "난초",
+   "Percival’s cattleya": "퍼시벌 카틀레야",
+   "Sander’s slipper orchid": "산더 슬리퍼난초",
+   "Dow’s cattleya": "도우 카틀레야",
+   "Lawrence’s cattleya": "로렌스 카틀레야",
+   "Madagascar nun orchid": "마다가스카르 수녀난초",
+   "Tulip cattleya": "튤립 카틀레야",
+   "Pencil orchid": "연필난초",
+   "White nun orchid": "흰수녀난초",
+   "Christmas orchid": "크리스마스 난초",
+   "Orange orchid": "주황색 난초"
+  },
+  "zh-Hant": {
+   "theme": "蘭花",
+   "Percival’s cattleya": "珀西瓦爾嘉德麗雅蘭",
+   "Sander’s slipper orchid": "長鬚兜蘭",
+   "Dow’s cattleya": "道氏嘉德麗雅蘭",
+   "Lawrence’s cattleya": "勞倫斯嘉德麗雅蘭",
+   "Madagascar nun orchid": "馬達加斯加鶴頂蘭",
+   "Tulip cattleya": "鬱金香嘉德麗雅蘭",
+   "Pencil orchid": "鉛筆蘭",
+   "White nun orchid": "白修女蘭",
+   "Christmas orchid": "聖誕蘭",
+   "Orange orchid": "橙色蘭花"
+  }
+ }
+}

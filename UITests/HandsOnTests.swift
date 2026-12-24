@@ -4,8 +4,6 @@ import XCTest
 class HandsOnTests: XCTestCase {
     lazy var app = XCUIApplication()
     var switches = ["-freshStart"]
-    /// The app thinks it is this day, so that the pictures of the month don't depend on when the tests run.
-    var day = "2027-03-10"
 
     /// The tests are written in English. In another language they look for the translated words.
     var language: String?
@@ -33,7 +31,6 @@ class HandsOnTests: XCTestCase {
         if let language { app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")] }
         let given = ProcessInfo.processInfo.environment
         app.launchEnvironment = given.filter { $0.key.hasPrefix("DEMO_") }
-        app.launchEnvironment["DEMO_DAY"] = day
         app.launch()
     }
 
@@ -93,7 +90,7 @@ extension HandsOnTests {
         see("Pictures")
         sleep(1)
         try look("pictures")
-        buttons(starting: "New this month").tap()
+        buttons(starting: "New pictures").tap()
         see("New every month")
         sleep(1)
         try look("months")

@@ -72,7 +72,7 @@ struct UnlockScreen: View {
     }
 
     private var gifts: [String] {
-        [String(localized: "All \(Catalog.shelf(on: desk.today).count) pictures"), String(localized: "10 new pictures every month"),
+        [String(localized: "All \(Catalog.all.count) pictures"), String(localized: "10 new pictures every month"),
          String(localized: "As many of your own photos as you like")]
     }
 
@@ -107,7 +107,7 @@ struct UnlockScreen: View {
 
     /// Nil while the price is on its way. Nobody is asked to pay before they have seen it.
     private var buttonText: Words? {
-        if desk.unlock.offer != nil { return "Subscribe" }
+        if let offer = desk.unlock.offer { return "Subscribe for \(offer.displayPrice) a month" }
         return desk.unlock.isOutOfReach ? "Try again" : nil
     }
 

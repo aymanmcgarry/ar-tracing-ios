@@ -26,8 +26,6 @@ final class Desk {
     private(set) var screen: Screen
     var showsChoices = false
     var showsMonths = false
-    /// Decides which monthly pictures are out.
-    private(set) var today = Facts.today()
     var lockedBy: LockedBy?
     private(set) var work: Work?
     private(set) var tracing = Tracing.placing
@@ -373,7 +371,6 @@ final class Desk {
     }
 
     func cameBack() {
-        today = Facts.today()
         if screen == .cameraOff {
             Task { if await PaperCamera.mayLook() { openCamera() } }
         }

@@ -100,9 +100,9 @@ struct PictureShelf: View {
 
     // MARK: Built-in pictures
 
-    /// Butterflies and mushrooms only get a tab once their pictures are out.
+    /// Butterflies and mushrooms only get a tab once an update brings their pictures.
     private var groups: [Picture.Group] {
-        let filled = Set(Catalog.shelf(on: desk.today).map(\.group))
+        let filled = Set(Catalog.all.map(\.group))
         return Picture.Group.allCases.filter(filled.contains)
     }
 
@@ -125,7 +125,7 @@ struct PictureShelf: View {
     }
 
     private var grid: some View {
-        PictureGrid(pictures: Catalog.shelf(on: desk.today).filter { $0.group == group }, choose: desk.choose)
+        PictureGrid(pictures: Catalog.all.filter { $0.group == group }, choose: desk.choose)
             .id(group)
             .transition(.opacity)
     }

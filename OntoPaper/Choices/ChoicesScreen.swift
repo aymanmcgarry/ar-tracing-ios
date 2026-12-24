@@ -111,7 +111,7 @@ struct HelpPage: View {
         ("The lines are too busy, or too few", "Move the Detail slider before you put the picture on your paper. Photos with one clear subject and good light work best."),
         ("Can I stop and finish later?", "Yes. Go back to Pictures at any time. Your drawing waits at the top. Tap it, and lay the picture over your page again."),
         ("How do free photos count?", "A photo counts when you first lock it over your paper. Using the same photo again is free."),
-        ("What is in \(Facts.plan)?", "Every picture, 10 new ones on the first of each month, and as many of your own photos as you like. Tracing itself is free, with every tool."),
+        ("What is in \(Facts.plan)?", "Every picture, 10 new ones every month in an app update, and as many of your own photos as you like. Tracing itself is free, with every tool."),
         ("How do I cancel?", "Open Settings here and tap Manage subscription, or open Settings on your iPhone, tap your name, then Subscriptions. It stays open until the month you paid for is over."),
         ("What happens when my plan ends?", "Nothing is deleted. You can still finish every drawing you have started, and the 24 free pictures stay free."),
         ("My payment didn’t work", "Tap Manage subscription in Settings and check your payment method. Everything opens again as soon as Apple is paid."),

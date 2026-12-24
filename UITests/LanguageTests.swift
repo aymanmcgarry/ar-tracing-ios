@@ -15,7 +15,13 @@ final class LanguageTests: HandsOnTests {
         shoot("\(language)-paid-settings")
     }
 
-    func testSpanish() { visit(in: "es") }
+    func testSpanishInMexico() { visit(in: "es-419") }
     func testPortuguese() { visit(in: "pt-BR") }
     func testJapanese() { visit(in: "ja") }
+    func testGerman() { visit(in: "de") }
+    func testFrench() { visit(in: "fr") }
+    func testSpanishInSpain() { visit(in: "es") }
+    func testItalian() { visit(in: "it") }
+    func testKorean() { visit(in: "ko") }
+    func testTraditionalChinese() { visit(in: "zh-Hant") }
 }

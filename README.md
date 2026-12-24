@@ -4,7 +4,7 @@ An iPhone app for tracing. Pick a picture, rest the phone above a sheet of paper
 Working name. Not in the App Store yet.
 
 ## What it does
-- 120 built-in pictures from old natural history books, 10 new ones every month, or your own photo with the background removed.
+- 130 built-in pictures from old natural history books, 10 new ones with every monthly update, or your own photo with the background removed.
 - Turns any picture into lines or shading, with a Detail slider.
 - Lays it over the live camera. Move, turn and resize it, then lock it.
 - Notices when the phone was bumped, and lines the guide up with the page again.
@@ -41,9 +41,9 @@ The plan names the devices and, after a colon, single tests:
 An iPhone app that also runs on iPad, in an iPhone-sized window. It has no widgets.
 
 ## New pictures every month
-Every picture in `catalog.json` with a `month` comes out on the first day of that month. `Batch` in `Catalog.swift` holds the first month and the themes.
-Six months are inside the app and listed on the page New every month, so nothing is hidden from Apple or anyone else.
-`AppTests.testNewPicturesDontRunOut` fails two months before the last batch, so there is time for an update with more.
+Each month's 10 pictures arrive as a real App Store update. Nothing in the app is locked by date, and it never holds pictures it doesn't show.
+Version 1.0 has the first set, Hummingbirds. The next five wait in `next/`, outside the app, with their names in every language.
+`tools/next-pictures.py` checks that at least two sets are ready, and `tools/next-pictures.py --add` puts the next one into the app.
 `design/source/monthly.py` cut them out of the scans.
 
 ## Only a real iPhone can tell

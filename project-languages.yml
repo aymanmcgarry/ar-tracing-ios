@@ -1,6 +1,6 @@
-# The app with Spanish, Portuguese and Japanese inside. Version 1.0 goes out without them, from project.yml.
+# The app with all nine translations inside. Version 1.0 goes out without them, from project.yml.
 #   xcodegen generate --spec project-languages.yml
-# When the languages are released, move the line with Translations into project.yml and delete this file.
+# docs/LANGUAGES.md says how to release them.
 include: [project.yml]
 targets:
   OntoPaper:

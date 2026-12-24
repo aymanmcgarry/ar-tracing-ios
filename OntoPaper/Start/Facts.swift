@@ -21,14 +21,6 @@ enum Facts {
 
     static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
 
-    /// The tests can pretend it is another month.
-    static func today() -> Date {
-        #if targetEnvironment(simulator)
-        if let day = ProcessInfo.processInfo.environment["DEMO_DAY"], let date = try? Date(day + "T12:00:00Z", strategy: .iso8601) { return date }
-        #endif
-        return .now
-    }
-
     /// Switches for the automatic tests. They do nothing outside the simulator.
     static func isTest(_ flag: String) -> Bool {
         #if targetEnvironment(simulator)

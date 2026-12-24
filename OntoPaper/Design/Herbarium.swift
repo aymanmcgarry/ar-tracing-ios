@@ -17,8 +17,14 @@ extension Color {
 }
 
 extension Font {
-    /// The other letters come from Figtree. Apple fills in Japanese by itself, but only in a plain style, so titles name theirs.
-    static func title(_ size: CGFloat) -> Font { .custom(Facts.language == "ja" ? "HiraMinProN-W6" : "Gloock-Regular", size: size, relativeTo: .largeTitle) }
+    static func title(_ size: CGFloat) -> Font { .custom(titleName, size: size, relativeTo: .largeTitle) }
+    /// Gloock and Figtree only have Latin letters. Apple fills in the others, but in a plain style, so titles name a stronger one that every iPhone has.
+    private static let titleName = switch Facts.language {
+    case "ja": "HiraMinProN-W6"
+    case "ko": "AppleSDGothicNeo-Bold"
+    case "zh-Hant": "PingFangTC-Semibold"
+    default: "Gloock-Regular"
+    }
     static func plain(_ size: CGFloat = 17) -> Font { .custom("Figtree-Medium", size: size, relativeTo: .body) }
     static func strong(_ size: CGFloat = 17) -> Font { .custom("Figtree-SemiBold", size: size, relativeTo: .body) }
     static func bold(_ size: CGFloat = 17) -> Font { .custom("Figtree-Bold", size: size, relativeTo: .body) }

@@ -1,0 +1,174 @@
+{
+ "theme": "Sea creatures",
+ "pictures": [
+  {
+   "id": "john-dory",
+   "name": "John Dory",
+   "group": "sea"
+  },
+  {
+   "id": "plaice",
+   "name": "Plaice",
+   "group": "sea"
+  },
+  {
+   "id": "red-mullet",
+   "name": "Red mullet",
+   "group": "sea"
+  },
+  {
+   "id": "gurnard",
+   "name": "Gurnard",
+   "group": "sea"
+  },
+  {
+   "id": "thornback-ray",
+   "name": "Thornback ray",
+   "group": "sea"
+  },
+  {
+   "id": "anglerfish",
+   "name": "Anglerfish",
+   "group": "sea"
+  },
+  {
+   "id": "porpoise",
+   "name": "Harbor porpoise",
+   "group": "sea"
+  },
+  {
+   "id": "salmon",
+   "name": "Atlantic salmon",
+   "group": "sea"
+  },
+  {
+   "id": "wolffish",
+   "name": "Wolffish",
+   "group": "sea"
+  },
+  {
+   "id": "sculpin",
+   "name": "Fourhorn sculpin",
+   "group": "sea"
+  }
+ ],
+ "words": {
+  "es-419": {
+   "theme": "Criaturas del mar",
+   "John Dory": "Pez de San Pedro",
+   "Plaice": "Solla",
+   "Red mullet": "Salmonete",
+   "Gurnard": "Rubio",
+   "Thornback ray": "Raya de clavos",
+   "Anglerfish": "Rape",
+   "Harbor porpoise": "Marsopa común",
+   "Atlantic salmon": "Salmón del Atlántico",
+   "Wolffish": "Pez lobo",
+   "Fourhorn sculpin": "Charrasco de cuatro cuernos"
+  },
+  "pt-BR": {
+   "theme": "Criaturas do mar",
+   "John Dory": "Peixe-galo",
+   "Plaice": "Solha",
+   "Red mullet": "Salmonete",
+   "Gurnard": "Cabrinha",
+   "Thornback ray": "Raia-lenga",
+   "Anglerfish": "Tamboril",
+   "Harbor porpoise": "Toninha-comum",
+   "Atlantic salmon": "Salmão-do-atlântico",
+   "Wolffish": "Peixe-lobo",
+   "Fourhorn sculpin": "Peixe-escorpião-de-quatro-chifres"
+  },
+  "ja": {
+   "theme": "海の仲間たち",
+   "John Dory": "マトウダイ",
+   "Plaice": "プレイス",
+   "Red mullet": "ヒメジ",
+   "Gurnard": "ホウボウ",
+   "Thornback ray": "イボガンギエイ",
+   "Anglerfish": "アンコウ",
+   "Harbor porpoise": "ネズミイルカ",
+   "Atlantic salmon": "タイセイヨウサケ",
+   "Wolffish": "オオカミウオ",
+   "Fourhorn sculpin": "四つ角のカジカ"
+  },
+  "de": {
+   "theme": "Meerestiere",
+   "John Dory": "Petersfisch",
+   "Plaice": "Scholle",
+   "Red mullet": "Rotbarbe",
+   "Gurnard": "Knurrhahn",
+   "Thornback ray": "Nagelrochen",
+   "Anglerfish": "Seeteufel",
+   "Harbor porpoise": "Schweinswal",
+   "Atlantic salmon": "Atlantischer Lachs",
+   "Wolffish": "Seewolf",
+   "Fourhorn sculpin": "Vierhörniger Seeskorpion"
+  },
+  "fr": {
+   "theme": "Animaux marins",
+   "John Dory": "Saint-pierre",
+   "Plaice": "Plie",
+   "Red mullet": "Rouget",
+   "Gurnard": "Grondin",
+   "Thornback ray": "Raie bouclée",
+   "Anglerfish": "Baudroie",
+   "Harbor porpoise": "Marsouin",
+   "Atlantic salmon": "Saumon atlantique",
+   "Wolffish": "Poisson-loup",
+   "Fourhorn sculpin": "Chaboisseau à quatre cornes"
+  },
+  "es": {
+   "theme": "Criaturas del mar",
+   "John Dory": "Pez de San Pedro",
+   "Plaice": "Solla",
+   "Red mullet": "Salmonete",
+   "Gurnard": "Rubio",
+   "Thornback ray": "Raya de clavos",
+   "Anglerfish": "Rape",
+   "Harbor porpoise": "Marsopa común",
+   "Atlantic salmon": "Salmón del Atlántico",
+   "Wolffish": "Pez lobo",
+   "Fourhorn sculpin": "Charrasco de cuatro cuernos"
+  },
+  "it": {
+   "theme": "Creature del mare",
+   "John Dory": "Pesce San Pietro",
+   "Plaice": "Platessa",
+   "Red mullet": "Triglia",
+   "Gurnard": "Gallinella",
+   "Thornback ray": "Razza chiodata",
+   "Anglerfish": "Rana pescatrice",
+   "Harbor porpoise": "Focena",
+   "Atlantic salmon": "Salmone atlantico",
+   "Wolffish": "Pesce lupo",
+   "Fourhorn sculpin": "Scorfano a quattro corna"
+  },
+  "ko": {
+   "theme": "바다 친구들",
+   "John Dory": "달고기",
+   "Plaice": "유럽가자미",
+   "Red mullet": "노랑촉수",
+   "Gurnard": "성대",
+   "Thornback ray": "가시홍어",
+   "Anglerfish": "아귀",
+   "Harbor porpoise": "쇠돌고래",
+   "Atlantic salmon": "대서양연어",
+   "Wolffish": "대서양늑대물고기",
+   "Fourhorn sculpin": "네뿔둑중개"
+  },
+  "zh-Hant": {
+   "theme": "海中生物",
+   "John Dory": "魴魚",
+   "Plaice": "歐洲鰈",
+   "Red mullet": "紅鬚鯛",
+   "Gurnard": "角魚",
+   "Thornback ray": "背棘鰩",
+   "Anglerfish": "鮟鱇魚",
+   "Harbor porpoise": "鼠海豚",
+   "Atlantic salmon": "大西洋鮭",
+   "Wolffish": "狼魚",
+   "Fourhorn sculpin": "四角床杜父魚"
+  }
+ }
+}

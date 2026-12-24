@@ -1,0 +1,174 @@
+{
+ "theme": "Mushrooms",
+ "pictures": [
+  {
+   "id": "plums-and-custard",
+   "name": "Plums and custard",
+   "group": "mushrooms"
+  },
+  {
+   "id": "scarlet-elf-cup",
+   "name": "Scarlet elf cup",
+   "group": "mushrooms"
+  },
+  {
+   "id": "chanterelle",
+   "name": "Chanterelle",
+   "group": "mushrooms"
+  },
+  {
+   "id": "peppery-bolete",
+   "name": "Peppery bolete",
+   "group": "mushrooms"
+  },
+  {
+   "id": "horn-of-plenty",
+   "name": "Horn of plenty",
+   "group": "mushrooms"
+  },
+  {
+   "id": "rustgill",
+   "name": "Spectacular rustgill",
+   "group": "mushrooms"
+  },
+  {
+   "id": "copper-spike",
+   "name": "Copper spike",
+   "group": "mushrooms"
+  },
+  {
+   "id": "orange-bolete",
+   "name": "Orange bolete",
+   "group": "mushrooms"
+  },
+  {
+   "id": "herald-of-winter",
+   "name": "Herald of winter",
+   "group": "mushrooms"
+  },
+  {
+   "id": "scaly-tooth",
+   "name": "Scaly tooth",
+   "group": "mushrooms"
+  }
+ ],
+ "words": {
+  "es-419": {
+   "theme": "Hongos",
+   "Plums and custard": "Hongo ciruela y natilla",
+   "Scarlet elf cup": "Copa escarlata",
+   "Chanterelle": "Rebozuelo",
+   "Peppery bolete": "Boleto picante",
+   "Horn of plenty": "Trompeta negra",
+   "Spectacular rustgill": "Hongo risueño dorado",
+   "Copper spike": "Hongo clavo cobrizo",
+   "Orange bolete": "Boleto anaranjado",
+   "Herald of winter": "Heraldo del invierno",
+   "Scaly tooth": "Diente escamoso"
+  },
+  "pt-BR": {
+   "theme": "Cogumelos",
+   "Plums and custard": "Cogumelo-ameixa",
+   "Scarlet elf cup": "Taça-escarlate",
+   "Chanterelle": "Cantarelo",
+   "Peppery bolete": "Boleto-picante",
+   "Horn of plenty": "Trombeta-negra",
+   "Spectacular rustgill": "Cogumelo-dourado-gigante",
+   "Copper spike": "Cogumelo-prego-cobre",
+   "Orange bolete": "Boleto-laranja",
+   "Herald of winter": "Arauto-do-inverno",
+   "Scaly tooth": "Dente-escamoso"
+  },
+  "ja": {
+   "theme": "キノコ",
+   "Plums and custard": "サマツモドキ",
+   "Scarlet elf cup": "ベニチャワンタケ",
+   "Chanterelle": "アンズタケ",
+   "Peppery bolete": "コショウイグチ",
+   "Horn of plenty": "クロラッパタケ",
+   "Spectacular rustgill": "オオワライタケ",
+   "Copper spike": "クギタケ",
+   "Orange bolete": "キンチャヤマイグチ",
+   "Herald of winter": "シモフリヌメリガサ",
+   "Scaly tooth": "シシタケ"
+  },
+  "de": {
+   "theme": "Pilze",
+   "Plums and custard": "Purpurfilziger Holzritterling",
+   "Scarlet elf cup": "Scharlachroter Kelchbecherling",
+   "Chanterelle": "Pfifferling",
+   "Peppery bolete": "Pfefferröhrling",
+   "Horn of plenty": "Totentrompete",
+   "Spectacular rustgill": "Beringter Flämmling",
+   "Copper spike": "Kupferroter Gelbfuß",
+   "Orange bolete": "Rotkappe",
+   "Herald of winter": "Frostschneckling",
+   "Scaly tooth": "Schuppiger Stacheling"
+  },
+  "fr": {
+   "theme": "Champignons",
+   "Plums and custard": "Tricholome rutilant",
+   "Scarlet elf cup": "Pézize écarlate",
+   "Chanterelle": "Girolle",
+   "Peppery bolete": "Bolet poivré",
+   "Horn of plenty": "Trompette de la mort",
+   "Spectacular rustgill": "Gymnopile remarquable",
+   "Copper spike": "Gomphide rutilant",
+   "Orange bolete": "Bolet orangé",
+   "Herald of winter": "Hygrophore de novembre",
+   "Scaly tooth": "Hydne écailleux"
+  },
+  "es": {
+   "theme": "Setas",
+   "Plums and custard": "Seta ciruela y natillas",
+   "Scarlet elf cup": "Copa escarlata",
+   "Chanterelle": "Rebozuelo",
+   "Peppery bolete": "Boleto picante",
+   "Horn of plenty": "Trompeta negra",
+   "Spectacular rustgill": "Seta risueña dorada",
+   "Copper spike": "Seta clavo cobriza",
+   "Orange bolete": "Boleto anaranjado",
+   "Herald of winter": "Heraldo del invierno",
+   "Scaly tooth": "Diente escamoso"
+  },
+  "it": {
+   "theme": "Funghi",
+   "Plums and custard": "Agarico rutilante",
+   "Scarlet elf cup": "Peziza scarlatta",
+   "Chanterelle": "Finferlo",
+   "Peppery bolete": "Boleto pepato",
+   "Horn of plenty": "Trombetta dei morti",
+   "Spectacular rustgill": "Gimnopilo dorato",
+   "Copper spike": "Chiodo di rame",
+   "Orange bolete": "Porcinello rosso",
+   "Herald of winter": "Igroforo d’inverno",
+   "Scaly tooth": "Steccherino squamoso"
+  },
+  "ko": {
+   "theme": "버섯",
+   "Plums and custard": "솔버섯",
+   "Scarlet elf cup": "술잔버섯",
+   "Chanterelle": "꾀꼬리버섯",
+   "Peppery bolete": "매운그물버섯",
+   "Horn of plenty": "뿔나팔버섯",
+   "Spectacular rustgill": "갈황색미치광이버섯",
+   "Copper spike": "못버섯",
+   "Orange bolete": "등색껄껄이그물버섯",
+   "Herald of winter": "겨울버섯",
+   "Scaly tooth": "비늘노루털버섯"
+  },
+  "zh-Hant": {
+   "theme": "蕈菇",
+   "Plums and custard": "赭紅擬口蘑",
+   "Scarlet elf cup": "緋紅肉杯菌",
+   "Chanterelle": "雞油菌",
+   "Peppery bolete": "胡椒牛肝菌",
+   "Horn of plenty": "灰喇叭菌",
+   "Spectacular rustgill": "橘黃裸傘",
+   "Copper spike": "血紅鉚釘菇",
+   "Orange bolete": "橙黃疣柄牛肝菌",
+   "Herald of winter": "冬之使者菇",
+   "Scaly tooth": "鱗形肉齒菌"
+  }
+ }
+}

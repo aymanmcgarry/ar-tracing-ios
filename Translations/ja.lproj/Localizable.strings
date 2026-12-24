@@ -36,7 +36,6 @@
 "How do free photos count?" = "無料の写真はどう数えますか？";
 "A photo counts when you first lock it over your paper. Using the same photo again is free." = "写真を初めて紙の上で固定したときに1枚と数えます。同じ写真をもう一度使うのは無料です。";
 "What is in %@?" = "「%@」には何が含まれますか？";
-"Every picture, 10 new ones on the first of each month, and as many of your own photos as you like. Tracing itself is free, with every tool." = "すべての絵、毎月1日に加わる新しい絵10枚、そして自分の写真を何枚でも使えます。なぞって描くこと自体は、すべての機能が無料です。";
 "How do I cancel?" = "解約するには？";
 "Open Settings here and tap Manage subscription, or open Settings on your iPhone, tap your name, then Subscriptions. It stays open until the month you paid for is over." = "このアプリの「設定」で「サブスクリプションを管理」をタップするか、iPhoneの「設定」で自分の名前、「サブスクリプション」の順にタップしてください。お支払い済みの1か月が終わるまでは使えます。";
 "What happens when my plan ends?" = "プランが終わるとどうなりますか？";
@@ -61,9 +60,6 @@
 "Mushrooms" = "キノコ";
 "Pictures" = "絵";
 "Hummingbirds" = "ハチドリ";
-"Orchids" = "ラン";
-"Parrots" = "インコとオウム";
-"Sea creatures" = "海の仲間たち";
 "Started today" = "今日描き始めました";
 "Started yesterday" = "昨日描き始めました";
 "Started %@" = "%@に描き始めました";
@@ -72,13 +68,7 @@
 "Detail" = "細かさ";
 "Remove background" = "背景を消す";
 "Put it on my paper" = "紙に重ねる";
-"New this month" = "今月の新しい絵";
-"Coming %@" = "%@に登場";
-"New this month: %@" = "今月の新しい絵：%@";
-"Coming %@: %@" = "%@に登場：%@";
 "New every month" = "毎月の新しい絵";
-"10 pictures join the shelf on the first of every month. They are part of %@." = "毎月1日に絵が10枚増えます。「%@」に含まれます。";
-"Coming" = "これから登場";
 "Keep going" = "描きかけの絵";
 "Use my photo" = "自分の写真を使う";
 "%lld left for free" = "無料であと%lld枚";
@@ -128,7 +118,6 @@
 "10 new pictures every month" = "毎月10枚の新しい絵";
 "As many of your own photos as you like" = "自分の写真を何枚でも";
 "a month" = "/月";
-"Subscribe" = "登録する";
 "Try again" = "もう一度試す";
 "This plan is waiting for approval. Everything opens by itself once it is approved." = "プランは承認待ちです。承認されると、自動的にすべて使えるようになります。";
 "That picture couldn’t be opened." = "この絵を開けませんでした。";
@@ -178,3 +167,8 @@
 "Show the guide" = "ガイドを表示";
 "Hide the guide" = "ガイドを隠す";
 "Finish" = "仕上げる";
+"New pictures" = "新しい絵";
+"New pictures: %@" = "新しい絵：%@";
+"Every month an app update brings 10 new pictures. They are part of %@." = "毎月のアプリのアップデートで、新しい絵が10枚加わります。「%@」に含まれています。";
+"Every picture, 10 new ones every month in an app update, and as many of your own photos as you like. Tracing itself is free, with every tool." = "すべての絵、毎月のアップデートで加わる新しい絵10枚、そして自分の写真を何枚でも使えます。なぞって描くこと自体は、すべての機能が無料です。";
+"Subscribe for %@ a month" = "月額%@で登録する";

@@ -1,0 +1,174 @@
+{
+ "theme": "Butterflies",
+ "pictures": [
+  {
+   "id": "monarch",
+   "name": "Monarch",
+   "group": "butterflies"
+  },
+  {
+   "id": "pipevine-swallowtail",
+   "name": "Pipevine swallowtail",
+   "group": "butterflies"
+  },
+  {
+   "id": "zebra-swallowtail",
+   "name": "Zebra swallowtail",
+   "group": "butterflies"
+  },
+  {
+   "id": "cloudless-sulphur",
+   "name": "Cloudless sulphur",
+   "group": "butterflies"
+  },
+  {
+   "id": "queen-butterfly",
+   "name": "Queen",
+   "group": "butterflies"
+  },
+  {
+   "id": "red-spotted-purple",
+   "name": "Red-spotted purple",
+   "group": "butterflies"
+  },
+  {
+   "id": "question-mark",
+   "name": "Question mark",
+   "group": "butterflies"
+  },
+  {
+   "id": "gulf-fritillary",
+   "name": "Gulf fritillary",
+   "group": "butterflies"
+  },
+  {
+   "id": "polyphemus-moth",
+   "name": "Polyphemus moth",
+   "group": "butterflies"
+  },
+  {
+   "id": "luna-moth",
+   "name": "Luna moth",
+   "group": "butterflies"
+  }
+ ],
+ "words": {
+  "es-419": {
+   "theme": "Mariposas",
+   "Monarch": "Mariposa monarca",
+   "Pipevine swallowtail": "Cola de golondrina azul",
+   "Zebra swallowtail": "Mariposa cebra de cola",
+   "Cloudless sulphur": "Azufrada sin nubes",
+   "Queen": "Mariposa reina",
+   "Red-spotted purple": "Púrpura de puntos rojos",
+   "Question mark": "Mariposa signo de pregunta",
+   "Gulf fritillary": "Mariposa pasionaria",
+   "Polyphemus moth": "Polilla Polifemo",
+   "Luna moth": "Polilla luna"
+  },
+  "pt-BR": {
+   "theme": "Borboletas",
+   "Monarch": "Borboleta-monarca",
+   "Pipevine swallowtail": "Borboleta-azul-de-cauda",
+   "Zebra swallowtail": "Borboleta-zebra-de-cauda",
+   "Cloudless sulphur": "Borboleta-amarela",
+   "Queen": "Borboleta-rainha",
+   "Red-spotted purple": "Púrpura-de-pintas-vermelhas",
+   "Question mark": "Borboleta-interrogação",
+   "Gulf fritillary": "Borboleta-do-maracujá",
+   "Polyphemus moth": "Mariposa-polifemo",
+   "Luna moth": "Mariposa-luna"
+  },
+  "ja": {
+   "theme": "チョウ",
+   "Monarch": "オオカバマダラ",
+   "Pipevine swallowtail": "アオジャコウアゲハ",
+   "Zebra swallowtail": "トラフタイマイ",
+   "Cloudless sulphur": "ワタリオオキチョウ",
+   "Queen": "ジョオウマダラ",
+   "Red-spotted purple": "アメリカアオイチモンジ",
+   "Question mark": "ギモンフタテハ",
+   "Gulf fritillary": "ヒョウモンドクチョウ",
+   "Polyphemus moth": "ポリフェムスヤママユ",
+   "Luna moth": "アメリカオオミズアオ"
+  },
+  "de": {
+   "theme": "Schmetterlinge",
+   "Monarch": "Monarchfalter",
+   "Pipevine swallowtail": "Blauer Schwalbenschwanz",
+   "Zebra swallowtail": "Zebra-Schwalbenschwanz",
+   "Cloudless sulphur": "Wolkenloser Schwefelfalter",
+   "Queen": "Königinfalter",
+   "Red-spotted purple": "Rotpunkt-Eisvogel",
+   "Question mark": "Fragezeichen-Falter",
+   "Gulf fritillary": "Passionsblumenfalter",
+   "Polyphemus moth": "Polyphemusspinner",
+   "Luna moth": "Mondspinner"
+  },
+  "fr": {
+   "theme": "Papillons",
+   "Monarch": "Monarque",
+   "Pipevine swallowtail": "Papillon de l’aristoloche",
+   "Zebra swallowtail": "Papillon zèbre",
+   "Cloudless sulphur": "Papillon jaune citron",
+   "Queen": "Papillon reine",
+   "Red-spotted purple": "Amiral à points rouges",
+   "Question mark": "Papillon point d’interrogation",
+   "Gulf fritillary": "Papillon de la passion",
+   "Polyphemus moth": "Papillon Polyphème",
+   "Luna moth": "Papillon lune"
+  },
+  "es": {
+   "theme": "Mariposas",
+   "Monarch": "Mariposa monarca",
+   "Pipevine swallowtail": "Cola de golondrina azul",
+   "Zebra swallowtail": "Mariposa cebra de cola",
+   "Cloudless sulphur": "Azufrada sin nubes",
+   "Queen": "Mariposa reina",
+   "Red-spotted purple": "Púrpura de puntos rojos",
+   "Question mark": "Mariposa signo de pregunta",
+   "Gulf fritillary": "Mariposa pasionaria",
+   "Polyphemus moth": "Polilla Polifemo",
+   "Luna moth": "Polilla luna"
+  },
+  "it": {
+   "theme": "Farfalle",
+   "Monarch": "Farfalla monarca",
+   "Pipevine swallowtail": "Macaone blu",
+   "Zebra swallowtail": "Macaone zebra",
+   "Cloudless sulphur": "Farfalla zolfo",
+   "Queen": "Farfalla regina",
+   "Red-spotted purple": "Ammiraglio a punti rossi",
+   "Question mark": "Farfalla punto interrogativo",
+   "Gulf fritillary": "Farfalla della passiflora",
+   "Polyphemus moth": "Falena Polifemo",
+   "Luna moth": "Falena luna"
+  },
+  "ko": {
+   "theme": "나비",
+   "Monarch": "제왕나비",
+   "Pipevine swallowtail": "푸른호랑나비",
+   "Zebra swallowtail": "얼룩말호랑나비",
+   "Cloudless sulphur": "노랑나비",
+   "Queen": "여왕나비",
+   "Red-spotted purple": "붉은점보라나비",
+   "Question mark": "물음표나비",
+   "Gulf fritillary": "표범독나비",
+   "Polyphemus moth": "폴리페무스나방",
+   "Luna moth": "달나방"
+  },
+  "zh-Hant": {
+   "theme": "蝴蝶",
+   "Monarch": "帝王斑蝶",
+   "Pipevine swallowtail": "藍燕尾蝶",
+   "Zebra swallowtail": "斑馬燕尾蝶",
+   "Cloudless sulphur": "大黃粉蝶",
+   "Queen": "女王斑蝶",
+   "Red-spotted purple": "紅點紫蛺蝶",
+   "Question mark": "問號蛺蝶",
+   "Gulf fritillary": "海灣豹斑蝶",
+   "Polyphemus moth": "獨眼巨人蛾",
+   "Luna moth": "月形天蠶蛾"
+  }
+ }
+}

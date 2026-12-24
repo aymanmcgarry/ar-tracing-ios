@@ -18,15 +18,19 @@ if grep -rniE 'example\.com|lorem|TODO|FIXME' OntoPaper --include='*.swift'; the
 if grep -rnE '\$[0-9]+|4\.99' OntoPaper --include='*.swift' | grep -vE '\$0'; then no "a price is typed into the app"; else ok "no price typed into the app"; fi
 
 python3 tools/words.py || bad=1
+python3 tools/next-pictures.py || bad=1
 
 app=${1:-}
 if [[ -n $app ]]; then
-  for word in freshStart cameraRefused DEMO_PAPER DEMO_PHOTO DEMO_DAY PretendPaper example.com; do
+  for word in freshStart cameraRefused DEMO_PAPER DEMO_PHOTO PretendPaper example.com; do
     if strings -a "$app/OntoPaper" | grep -q -- "$word"; then no "'$word' is in the finished app"; else ok "'$word' isn't in the finished app"; fi
   done
   if find "$app" -name '*.storekit' -o -name 'paper.jpg' -o -name 'cat.png' -o -name '*.xctest' | grep .; then no "test files are in the finished app"; else ok "no test files"; fi
   [[ -d $app/Frameworks ]] && ls "$app/Frameworks" && no "it carries other frameworks"
   [[ -f $app/PrivacyInfo.xcprivacy ]] && ok "privacy file is inside" || no "privacy file is missing"
+  # The app holds the pictures it shows, and none that wait for a later update.
+  shown=$(grep -c '"id"' OntoPaper/Resources/catalog.json); inside=$(find "$app/Pictures" -name '*.webp' | wc -l | xargs)
+  if [[ $shown == "$inside" ]]; then ok "$inside pictures, all of them shown"; else no "$inside pictures inside, but $shown are shown"; fi
   # Translations wait until a fluent reader has checked them and the English page does well.
   if find "$app" -name '*.lproj' ! -name 'en.lproj' ! -name 'Base.lproj' | grep .; then no "unreleased languages are in the finished app"; else ok "only English"; fi
   # Every link in the app has to open.

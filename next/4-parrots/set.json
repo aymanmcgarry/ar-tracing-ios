@@ -1,0 +1,174 @@
+{
+ "theme": "Parrots",
+ "pictures": [
+  {
+   "id": "scarlet-macaw",
+   "name": "Scarlet macaw",
+   "group": "birds"
+  },
+  {
+   "id": "yellow-cockatoo",
+   "name": "Yellow-crested cockatoo",
+   "group": "birds"
+  },
+  {
+   "id": "pink-cockatoo",
+   "name": "Pink cockatoo",
+   "group": "birds"
+  },
+  {
+   "id": "blue-yellow-macaw",
+   "name": "Blue-and-yellow macaw",
+   "group": "birds"
+  },
+  {
+   "id": "lears-macaw",
+   "name": "Lear’s macaw",
+   "group": "birds"
+  },
+  {
+   "id": "pale-headed-rosella",
+   "name": "Pale-headed rosella",
+   "group": "birds"
+  },
+  {
+   "id": "red-capped-parrot",
+   "name": "Red-capped parrot",
+   "group": "birds"
+  },
+  {
+   "id": "eastern-rosella",
+   "name": "Eastern rosella",
+   "group": "birds"
+  },
+  {
+   "id": "cockatiels",
+   "name": "Cockatiels",
+   "group": "birds"
+  },
+  {
+   "id": "red-collared-lorikeet",
+   "name": "Red-collared lorikeet",
+   "group": "birds"
+  }
+ ],
+ "words": {
+  "es-419": {
+   "theme": "Loros",
+   "Scarlet macaw": "Guacamaya roja",
+   "Yellow-crested cockatoo": "Cacatúa sulfúrea",
+   "Pink cockatoo": "Cacatúa inca",
+   "Blue-and-yellow macaw": "Guacamaya azul y amarilla",
+   "Lear’s macaw": "Guacamaya de Lear",
+   "Pale-headed rosella": "Perico pálido",
+   "Red-capped parrot": "Perico capelo",
+   "Eastern rosella": "Perico multicolor",
+   "Cockatiels": "Ninfas",
+   "Red-collared lorikeet": "Lori cuellirrojo"
+  },
+  "pt-BR": {
+   "theme": "Papagaios",
+   "Scarlet macaw": "Araracanga",
+   "Yellow-crested cockatoo": "Cacatua-de-crista-amarela",
+   "Pink cockatoo": "Cacatua-rosa",
+   "Blue-and-yellow macaw": "Arara-canindé",
+   "Lear’s macaw": "Arara-azul-de-lear",
+   "Pale-headed rosella": "Rosela-de-cabeça-pálida",
+   "Red-capped parrot": "Periquito-de-barrete-vermelho",
+   "Eastern rosella": "Rosela-multicolorida",
+   "Cockatiels": "Calopsitas",
+   "Red-collared lorikeet": "Lóri-de-pescoço-vermelho"
+  },
+  "ja": {
+   "theme": "インコとオウム",
+   "Scarlet macaw": "コンゴウインコ",
+   "Yellow-crested cockatoo": "コバタン",
+   "Pink cockatoo": "クルマサカオウム",
+   "Blue-and-yellow macaw": "ルリコンゴウインコ",
+   "Lear’s macaw": "コスミレコンゴウインコ",
+   "Pale-headed rosella": "ホオアオサメクサインコ",
+   "Red-capped parrot": "ユーカリインコ",
+   "Eastern rosella": "ナナクサインコ",
+   "Cockatiels": "オカメインコ",
+   "Red-collared lorikeet": "アカエリゴシキセイガイインコ"
+  },
+  "de": {
+   "theme": "Papageien",
+   "Scarlet macaw": "Scharlachara",
+   "Yellow-crested cockatoo": "Gelbwangenkakadu",
+   "Pink cockatoo": "Inkakakadu",
+   "Blue-and-yellow macaw": "Gelbbrustara",
+   "Lear’s macaw": "Learara",
+   "Pale-headed rosella": "Blasskopfsittich",
+   "Red-capped parrot": "Rotkappensittich",
+   "Eastern rosella": "Rosellasittich",
+   "Cockatiels": "Nymphensittiche",
+   "Red-collared lorikeet": "Rotnackenlori"
+  },
+  "fr": {
+   "theme": "Perroquets",
+   "Scarlet macaw": "Ara rouge",
+   "Yellow-crested cockatoo": "Cacatoès soufré",
+   "Pink cockatoo": "Cacatoès de Leadbeater",
+   "Blue-and-yellow macaw": "Ara bleu",
+   "Lear’s macaw": "Ara de Lear",
+   "Pale-headed rosella": "Perruche à tête pâle",
+   "Red-capped parrot": "Perruche à tête pourpre",
+   "Eastern rosella": "Perruche omnicolore",
+   "Cockatiels": "Calopsittes",
+   "Red-collared lorikeet": "Loriquet à col rouge"
+  },
+  "es": {
+   "theme": "Loros",
+   "Scarlet macaw": "Guacamayo rojo",
+   "Yellow-crested cockatoo": "Cacatúa sulfúrea",
+   "Pink cockatoo": "Cacatúa inca",
+   "Blue-and-yellow macaw": "Guacamayo azul y amarillo",
+   "Lear’s macaw": "Guacamayo de Lear",
+   "Pale-headed rosella": "Perico pálido",
+   "Red-capped parrot": "Perico capelo",
+   "Eastern rosella": "Perico multicolor",
+   "Cockatiels": "Ninfas",
+   "Red-collared lorikeet": "Lori cuellirrojo"
+  },
+  "it": {
+   "theme": "Pappagalli",
+   "Scarlet macaw": "Ara scarlatta",
+   "Yellow-crested cockatoo": "Cacatua crestagialla",
+   "Pink cockatoo": "Cacatua rosa",
+   "Blue-and-yellow macaw": "Ara gialloblu",
+   "Lear’s macaw": "Ara indaco",
+   "Pale-headed rosella": "Rosella testachiara",
+   "Red-capped parrot": "Pappagallo capirosso",
+   "Eastern rosella": "Rosella orientale",
+   "Cockatiels": "Calopsitte",
+   "Red-collared lorikeet": "Lorichetto dal collare rosso"
+  },
+  "ko": {
+   "theme": "앵무새",
+   "Scarlet macaw": "금강앵무",
+   "Yellow-crested cockatoo": "유황앵무",
+   "Pink cockatoo": "분홍관앵무",
+   "Blue-and-yellow macaw": "청금강앵무",
+   "Lear’s macaw": "리어금강앵무",
+   "Pale-headed rosella": "흰머리장미앵무",
+   "Red-capped parrot": "붉은머리앵무",
+   "Eastern rosella": "장미앵무",
+   "Cockatiels": "왕관앵무",
+   "Red-collared lorikeet": "붉은목무지개앵무"
+  },
+  "zh-Hant": {
+   "theme": "鸚鵡",
+   "Scarlet macaw": "緋紅金剛鸚鵡",
+   "Yellow-crested cockatoo": "小葵花鳳頭鸚鵡",
+   "Pink cockatoo": "彩冠鳳頭鸚鵡",
+   "Blue-and-yellow macaw": "琉璃金剛鸚鵡",
+   "Lear’s macaw": "李爾氏金剛鸚鵡",
+   "Pale-headed rosella": "白頭玫瑰鸚鵡",
+   "Red-capped parrot": "紅頂鸚鵡",
+   "Eastern rosella": "東方玫瑰鸚鵡",
+   "Cockatiels": "玄鳳鸚鵡",
+   "Red-collared lorikeet": "紅領吸蜜鸚鵡"
+  }
+ }
+}

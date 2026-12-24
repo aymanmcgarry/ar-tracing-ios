@@ -141,37 +141,21 @@ final class TracingStoryTests: HandsOnTests {
 
     private var price: XCUIElement { app.descendants(matching: .any)["price"].firstMatch }
 
-    /// What is new this month and what comes next, from the shelf to a picture.
+    /// The newest pictures, from the shelf to one of them.
     func testNewEveryMonth() {
         open()
-        shoot("32-pictures-in-march")
-        XCTAssertTrue(app.buttons["Flowers"].exists)
-        XCTAssertFalse(app.buttons["Butterflies"].exists, "not out before April")
-        buttons(starting: "New this month: Orchids").tap()
-        see("New this month: Orchids")
+        shoot("32-pictures-with-new-ones")
+        XCTAssertFalse(app.buttons["Butterflies"].exists, "nothing that isn't in this version")
+        buttons(starting: "New pictures: Hummingbirds").tap()
+        see("Every month an app update brings 10 new pictures. They are part of Full Shelf.")
+        see("Hummingbirds")
         shoot("33-new-every-month")
-        for _ in 0..<8 where !app.staticTexts["Coming"].isHittable { app.swipeUp() }
-        app.swipeUp()
-        shoot("34-coming")
-        for _ in 0..<8 where !lockedPicture.isHittable { app.swipeDown() }
+        XCTAssertFalse(app.staticTexts["Coming"].exists)
+        for _ in 0..<4 where !lockedPicture.isHittable { app.swipeUp(velocity: .slow) }
         lockedPicture.tap()
         see("This one is ready to trace")
-        XCTAssertTrue(app.staticTexts["All 140 pictures"].exists)
+        XCTAssertTrue(app.staticTexts["All 130 pictures"].exists)
         tap("Not now")
-        app.terminate()
-
-        day = "2027-01-20"
-        launch(again: true)
-        XCTAssertTrue(buttons(starting: "Coming February 1: Hummingbirds").waitForExistence(timeout: 8))
-        shoot("35-pictures-before-february")
-        app.terminate()
-
-        day = "2027-07-04"
-        launch(again: true)
-        for _ in 0..<4 where !app.buttons["Mushrooms"].isHittable { app.buttons["Sea life"].swipeLeft() }
-        tap("Mushrooms")
-        XCTAssertTrue(app.buttons["Chanterelle, locked"].waitForExistence(timeout: 5))
-        shoot("36-mushrooms")
     }
 
     func testTimeLapse() {

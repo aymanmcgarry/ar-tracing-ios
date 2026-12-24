@@ -15,7 +15,7 @@ final class AppTests: XCTestCase {
     }
 
     func testCatalogIsWhatThePaidScreenPromises() {
-        let start = Catalog.shelf(on: day("2027-01-31"))
+        let start = Catalog.all.filter { $0.month == nil }
         XCTAssertEqual(start.count, 120)
         XCTAssertEqual(Set(Catalog.all.map(\.id)).count, Catalog.all.count)
         for group in [Picture.Group.flowers, .fruit, .birds, .sea] {
@@ -24,33 +24,14 @@ final class AppTests: XCTestCase {
         XCTAssertEqual(Catalog.all.filter(\.free).count, 24)
     }
 
-    private func day(_ text: String) -> Date { Calendar.current.date(from: DateComponents(year: Int(text.prefix(4)), month: Int(text.dropFirst(5).prefix(2)), day: Int(text.suffix(2))))! }
-
-    func testTenNewPicturesComeOutOnTheFirstOfEveryMonth() {
-        XCTAssertGreaterThanOrEqual(Batch.all.count, 6)
+    /// Subscribers are promised ten new pictures a month. tools/next-pictures.py watches that enough are ready for the next updates.
+    func testEveryMonthlySetHasTenLockedPictures() {
+        XCTAssertFalse(Batch.all.isEmpty)
         for batch in Batch.all {
             XCTAssertEqual(batch.pictures.count, 10, batch.theme.key)
-            XCTAssertEqual(Calendar(identifier: .gregorian).component(.day, from: batch.starts), 1)
-            XCTAssertEqual(Catalog.shelf(on: batch.starts).count, 120 + batch.id * 10)
-            XCTAssertEqual(Catalog.shelf(on: batch.starts - 1).count, 110 + batch.id * 10, "not a second early")
-            XCTAssertEqual(Batch.new(on: batch.starts + 27 * 86400), batch)
-            XCTAssertNotEqual(Batch.new(on: batch.starts - 1), batch)
+            XCTAssertFalse(batch.pictures.contains(where: \.free), batch.theme.key)
         }
-        XCTAssertEqual(Set(zip(Batch.all, Batch.all.dropFirst()).map { Calendar(identifier: .gregorian).dateComponents([.month], from: $0.starts, to: $1.starts).month }), [1])
-        XCTAssertEqual(Catalog.all.compactMap(\.month).count, Batch.all.count * 10, "every monthly picture has a month that exists")
-        XCTAssertEqual(Batch.all.first?.date, "February 1")
-    }
-
-    func testTheListSaysWhatIsNewAndWhatComes() {
-        XCTAssertNil(Batch.new(on: day("2027-01-15")))
-        XCTAssertEqual(Batch.coming(after: day("2027-01-15")).count, Batch.all.count)
-        XCTAssertEqual(Batch.new(on: day("2027-03-01"))?.theme.key, "Orchids")
-        XCTAssertEqual(Batch.coming(after: day("2027-03-01")).first?.theme.key, "Butterflies")
-    }
-
-    /// Subscribers are promised ten new pictures every month. When this fails, the next update has to bring more.
-    func testNewPicturesDontRunOut() throws {
-        XCTAssertGreaterThan(try XCTUnwrap(Batch.all.last).starts, .now + 60 * 86400)
+        XCTAssertEqual(Catalog.all.compactMap(\.month).count, Batch.all.count * 10, "every monthly picture has a set that exists")
     }
 
     func testEveryPictureOpensAndIsCutOut() throws {

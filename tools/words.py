@@ -9,13 +9,15 @@ A string in the code counts as text when it has a letter in it and isn't on the 
 import json, pathlib, re, sys
 
 root = pathlib.Path(__file__).parent.parent
-languages = ["es", "pt-BR", "ja"]
+# The first four go out together, the others one update later.
+languages = ["es-419", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant"]
 
 # Strings that nobody reads: names of icons, files, settings, fonts, filters, links and test switches.
 def is_name(before, text):
     plain = re.sub(r"\\\(.*?\)+", "", text)
     if not re.search(r"[A-Za-z]{2}", plain) and "\\(" not in text: return True
     if re.match(r"[-a-z]\S*$", plain) or re.match(r"(CI|CF)[A-Z]\S+$", plain): return True
+    if re.match(r"\w+-(Regular|Medium|SemiBold|Semibold|Bold|W6)$", text): return True
     if text.endswith((".webp", ".mov")) or text.startswith(("http", "mailto")): return True
     return bool(re.search(r"(appending\(path:|custom\(.*|environment\[|table:|verbatim: .*|identifier:|static let name =)\s*$", before))
 
