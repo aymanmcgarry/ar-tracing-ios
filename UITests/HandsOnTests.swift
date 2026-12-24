@@ -4,6 +4,8 @@ import XCTest
 class HandsOnTests: XCTestCase {
     lazy var app = XCUIApplication()
     var switches = ["-freshStart"]
+    /// The app thinks it is this day, so that the pictures of the month don't depend on when the tests run.
+    var day = "2027-03-10"
 
     override func setUpWithError() throws { continueAfterFailure = false }
 
@@ -11,6 +13,7 @@ class HandsOnTests: XCTestCase {
         app.launchArguments = again ? switches.filter { $0 != "-freshStart" } : switches
         let given = ProcessInfo.processInfo.environment
         app.launchEnvironment = given.filter { $0.key.hasPrefix("DEMO_") }
+        app.launchEnvironment["DEMO_DAY"] = day
         app.launch()
     }
 

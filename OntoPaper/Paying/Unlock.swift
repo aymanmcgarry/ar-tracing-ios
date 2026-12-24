@@ -1,28 +1,47 @@
 import Observation
 import StoreKit
 
-/// Everything opens with one payment, so there is one thing to sell and one thing to know: is it open?
+/// One plan, paid by the month. While it runs, everything is open.
 @MainActor
 @Observable
 final class Unlock {
     enum Answer: Equatable { case opened, changedMind, needsApproval, problem(String) }
 
-    nonisolated static let id = "ontopaper.everything"
+    /// Where the plan stands, for Settings.
+    enum Standing: Equatable {
+        case none
+        case renews(Date)
+        /// Cancelled, but paid until this day.
+        case ends(Date)
+        /// Apple couldn't charge the card. It may still be open while Apple tries again.
+        case paymentTrouble
+    }
+
+    nonisolated static let id = "ontopaper.fullshelf.monthly"
 
     private(set) var isOpen = false
+    private(set) var standing = Standing.none
     /// What Apple says it costs here. Nil until the App Store has answered.
     private(set) var offer: Product?
     /// The App Store was asked for the price and didn’t answer.
     private(set) var isOutOfReach = false
+    /// Looks again right after the paid month is over, in case the app is still open then.
+    @ObservationIgnored private var alarm: Task<Void, Never>?
 
-    /// Runs as long as the app does. Hears about approvals, refunds and payments on another phone.
+    /// Runs as long as the app does. Hears about approvals, renewals, refunds and payments on another phone.
     func keepWatch() async {
         await look()
         await askPrice()
+        async let changes: Void = watchStanding()
         for await news in Transaction.updates {
             await (try? news.payloadValue)?.finish()
             await look()
         }
+        await changes
+    }
+
+    private func watchStanding() async {
+        for await _ in Product.SubscriptionInfo.Status.updates { await look() }
     }
 
     func askPrice() async {
@@ -31,10 +50,32 @@ final class Unlock {
         isOutOfReach = offer == nil
     }
 
-    /// Apple signs every receipt. One that can't be checked, or was refunded, doesn't count.
+    /// Apple keeps the list of what is paid for right now, grace days included. It is signed, and works without a connection.
     func look() async {
-        let receipt = try? await Transaction.latest(for: Self.id)?.payloadValue
-        isOpen = receipt.map { $0.revocationDate == nil } ?? false
+        var receipt: Transaction?
+        for await signed in Transaction.currentEntitlements {
+            if let paid = try? signed.payloadValue, paid.productID == Self.id, paid.revocationDate == nil { receipt = paid }
+        }
+        let known = await standing(of: receipt)
+        isOpen = receipt != nil
+        standing = known
+        alarm?.cancel()
+        guard let end = receipt?.expirationDate, end > .now else { return }
+        alarm = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(end.timeIntervalSinceNow + 1))
+            if !Task.isCancelled { await self?.look() }
+        }
+    }
+
+    private func standing(of receipt: Transaction?) async -> Standing {
+        guard let receipt else {
+            let last = try? await Transaction.latest(for: Self.id)?.payloadValue
+            return await last?.subscriptionStatus?.state == .inBillingRetryPeriod ? .paymentTrouble : .none
+        }
+        guard let status = await receipt.subscriptionStatus, let end = receipt.expirationDate else { return .none }
+        if status.state == .inGracePeriod { return .paymentTrouble }
+        let renews = (try? status.renewalInfo.payloadValue.willAutoRenew) ?? true
+        return renews ? .renews(end) : .ends(end)
     }
 
     func pay() async -> Answer {
@@ -49,7 +90,7 @@ final class Unlock {
         guard let receipt = try? signed.payloadValue else { return .problem("Apple couldn’t confirm the payment yet. Try Restore in a minute.") }
         await receipt.finish()
         await look()
-        return .opened
+        return isOpen ? .opened : .problem("Apple is still confirming the payment. Try Restore in a minute.")
     }
 
     /// For a new phone, or after deleting the app.

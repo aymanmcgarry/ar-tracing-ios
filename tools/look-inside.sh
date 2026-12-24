@@ -15,11 +15,11 @@ kits=$(grep -rhoE '^(@preconcurrency )?import [A-Za-z]+' OntoPaper --include='*.
 for kit in $kits; do case $kit in AVFoundation|AVKit|CoreGraphics|CoreImage|CoreMotion|CryptoKit|Foundation|ImageIO|Observation|Photos|PhotosUI|StoreKit|SwiftUI|UIKit|Vision|simd|CoreVideo|CoreMedia) ;; *) no "imports $kit";; esac; done
 ok "only Apple's own frameworks: $kits"
 if grep -rniE 'example\.com|lorem|TODO|FIXME' OntoPaper --include='*.swift'; then no "a placeholder is left"; else ok "no placeholders"; fi
-if grep -rnE '\$[0-9]+|19\.99' OntoPaper --include='*.swift' | grep -vE '\$0'; then no "a price is typed into the app"; else ok "no price typed into the app"; fi
+if grep -rnE '\$[0-9]+|4\.99' OntoPaper --include='*.swift' | grep -vE '\$0'; then no "a price is typed into the app"; else ok "no price typed into the app"; fi
 
 app=${1:-}
 if [[ -n $app ]]; then
-  for word in freshStart cameraRefused DEMO_PAPER DEMO_PHOTO PretendPaper example.com; do
+  for word in freshStart cameraRefused DEMO_PAPER DEMO_PHOTO DEMO_DAY PretendPaper example.com; do
     if strings -a "$app/OntoPaper" | grep -q -- "$word"; then no "'$word' is in the finished app"; else ok "'$word' isn't in the finished app"; fi
   done
   if find "$app" -name '*.storekit' -o -name 'paper.jpg' -o -name 'cat.png' -o -name '*.xctest' | grep .; then no "test files are in the finished app"; else ok "no test files"; fi

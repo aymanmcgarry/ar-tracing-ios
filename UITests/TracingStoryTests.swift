@@ -100,7 +100,49 @@ final class TracingStoryTests: HandsOnTests {
         XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 20), "carries on with the photo")
         tap("Back to pictures")
         shoot("18-pictures-paid")
+        tap("Settings")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Renews '")).firstMatch.waitForExistence(timeout: 8))
+        shoot("30-settings-with-plan")
+        tap("Manage subscription")
+        sleep(4)
+        shoot("31-manage-subscription")
+        app.terminate()
         bank.clearTransactions()
+    }
+
+    private var price: XCUIElement { app.descendants(matching: .any)["price"].firstMatch }
+
+    /// What is new this month and what comes next, from the shelf to a picture.
+    func testNewEveryMonth() {
+        open()
+        shoot("32-pictures-in-march")
+        XCTAssertTrue(app.buttons["Flowers"].exists)
+        XCTAssertFalse(app.buttons["Butterflies"].exists, "not out before April")
+        buttons(starting: "New this month: Orchids").tap()
+        see("New this month: Orchids")
+        shoot("33-new-every-month")
+        for _ in 0..<8 where !app.staticTexts["Coming"].isHittable { app.swipeUp() }
+        app.swipeUp()
+        shoot("34-coming")
+        for _ in 0..<8 where !lockedPicture.isHittable { app.swipeDown() }
+        lockedPicture.tap()
+        see("This one is ready to trace")
+        XCTAssertTrue(app.staticTexts["All 140 pictures"].exists)
+        tap("Not now")
+        app.terminate()
+
+        day = "2027-01-20"
+        launch(again: true)
+        XCTAssertTrue(buttons(starting: "Coming February 1: Hummingbirds").waitForExistence(timeout: 8))
+        shoot("35-pictures-before-february")
+        app.terminate()
+
+        day = "2027-07-04"
+        launch(again: true)
+        for _ in 0..<4 where !app.buttons["Mushrooms"].isHittable { app.buttons["Sea life"].swipeLeft() }
+        tap("Mushrooms")
+        XCTAssertTrue(app.buttons["Chanterelle, locked"].waitForExistence(timeout: 5))
+        shoot("36-mushrooms")
     }
 
     func testTimeLapse() {
@@ -139,7 +181,7 @@ final class TracingStoryTests: HandsOnTests {
         tap("Help")
         shoot("22-help")
         tap("Close")
-        buttons(starting: "Unlock everything").tap()
+        buttons(starting: "Full Shelf").tap()
         see("Trace anything you like")
         shoot("23-paid-from-settings")
         tap("Not now")
@@ -244,9 +286,9 @@ final class TracingStoryTests: HandsOnTests {
         see("Nothing leaves your phone")
         XCTAssertTrue(app.links["Read this on the web"].exists || app.buttons["Read this on the web"].exists)
         tap("Close")
-        tap("Restore purchase")
+        tap("Restore subscription")
         XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 20))
-        XCTAssertTrue(app.alerts.firstMatch.label.contains("No earlier purchase"))
+        XCTAssertTrue(app.alerts.firstMatch.label.contains("No running plan"))
         app.alerts.buttons["OK"].tap()
         tap("Close")
         see("Pictures")
@@ -282,8 +324,9 @@ final class TracingStoryTests: HandsOnTests {
         shoot("28-paid-screen-offline")
         try await bank.setSimulatedError(nil, forAPI: .loadProducts)
         app.buttons["buy"].tap()
-        XCTAssertTrue(buttons(starting: "Unlock for").waitForExistence(timeout: 12))
-        XCTAssertTrue(app.buttons["buy"].label.contains("19.99"))
+        XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 12))
+        XCTAssertTrue(price.label.contains("4.99") && price.label.contains("a month"), price.label)
+        XCTAssertTrue(app.staticTexts["Renews every month until you cancel."].exists)
         app.buttons["buy"].tap()
         XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 12))
         XCTAssertTrue(app.alerts.firstMatch.label.contains("waiting for approval"))

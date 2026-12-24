@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// Shows the very picture they picked, already half turned into lines.
@@ -14,15 +15,13 @@ struct UnlockScreen: View {
         FullPage { VStack(spacing: 0) {
             hero.frame(minHeight: 120, maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 12) {
-                Text(headline).font(.title(38)).lineSpacing(-3).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-                Text(explanation).font(.plain()).foregroundStyle(Color.pale).fixedSize(horizontal: false, vertical: true)
+                Text(headline).font(.title(34)).lineSpacing(-3).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                if reason == .photo { Text("Your 3 free photos are used.").font(.plain()).foregroundStyle(Color.pale) }
+                plan
                 Button { Task { await buy() } } label: { if let buttonText, !isPaying { Text(buttonText) } else { ProgressView().tint(.white) } }
-                    .buttonStyle(.pill).disabled(isPaying).padding(.top, 6).accessibilityIdentifier("buy")
-                VStack(spacing: 3) {
-                    Text(desk.unlock.isOutOfReach ? "The App Store can’t be reached. Check your connection." : "One payment. Never a subscription.").font(.strong(15))
-                    Text("You buy a license to use the pictures. See Terms.").font(.plain(13)).foregroundStyle(Color.pale)
-                }
-                .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                    .buttonStyle(.pill).disabled(isPaying).accessibilityIdentifier("buy")
+                Text(desk.unlock.isOutOfReach ? "The App Store can’t be reached. Check your connection." : "Renews every month until you cancel.")
+                    .font(.strong(15)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 12) { smallButtons(Spacer(minLength: 0)) }
                     VStack(alignment: .leading, spacing: 0) { smallButtons(EmptyView()) }
@@ -58,16 +57,38 @@ struct UnlockScreen: View {
         reason == .settings ? "Trace anything you like" : "This one is ready to trace"
     }
 
-    private var explanation: String {
-        switch reason {
-        case .photo: "You have used your 3 free photos. Pay once and trace as many as you like, plus all 120 pictures."
-        case .picture, .settings: "Pay once to open all 120 pictures and trace as many of your own photos as you like."
+    /// The plan on a label, like the ones in a plant collection: its name, what is in it, and the price.
+    private var plan: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(Facts.plan).font(.bold(18)).accessibilityAddTraits(.isHeader)
+            ForEach(["All \(Catalog.shelf(on: desk.today).count) pictures", "10 new pictures every month", "As many of your own photos as you like"], id: \.self) { gift in
+                HStack(alignment: .firstTextBaseline, spacing: 9) {
+                    Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.hot).accessibilityHidden(true)
+                    Text(gift).font(.strong(16)).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            if let offer = desk.unlock.offer {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 7) { price(offer) }
+                    VStack(alignment: .leading, spacing: 0) { price(offer) }
+                }
+                .accessibilityElement(children: .combine).accessibilityIdentifier("price")
+            }
         }
+        .foregroundStyle(Color.ink)
+        .padding(.horizontal, 18).padding(.vertical, 14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.cream, in: .rect(cornerRadius: 18))
+    }
+
+    @ViewBuilder private func price(_ offer: Product) -> some View {
+        Text(offer.displayPrice).font(.title(44)).fixedSize()
+        Text("a month").font(.bold(18)).fixedSize()
     }
 
     /// Nil while the price is on its way. Nobody is asked to pay before they have seen it.
     private var buttonText: String? {
-        if let offer = desk.unlock.offer { return "Unlock for \(offer.displayPrice)" }
+        if desk.unlock.offer != nil { return "Subscribe" }
         return desk.unlock.isOutOfReach ? "Try again" : nil
     }
 
@@ -99,7 +120,7 @@ struct UnlockScreen: View {
         guard desk.unlock.offer != nil else { return await desk.unlock.askPrice() }
         switch await desk.unlock.pay() {
         case .opened, .changedMind: break
-        case .needsApproval: answer = "This purchase is waiting for approval. Everything opens by itself once it is approved."
+        case .needsApproval: answer = "This plan is waiting for approval. Everything opens by itself once it is approved."
         case .problem(let reason): answer = reason
         }
     }
@@ -107,6 +128,6 @@ struct UnlockScreen: View {
     private func restore() async {
         isPaying = true
         defer { isPaying = false }
-        if await !desk.unlock.restore() { answer = "No earlier purchase was found for this Apple Account." }
+        if await !desk.unlock.restore() { answer = "No running plan was found for this Apple Account." }
     }
 }

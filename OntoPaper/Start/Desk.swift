@@ -25,6 +25,9 @@ final class Desk {
 
     private(set) var screen: Screen
     var showsChoices = false
+    var showsMonths = false
+    /// Decides which monthly pictures are out.
+    private(set) var today = Facts.today()
     var lockedBy: LockedBy?
     private(set) var work: Work?
     private(set) var tracing = Tracing.placing
@@ -43,6 +46,7 @@ final class Desk {
     @ObservationIgnored private var screenSize = CGSize(width: 393, height: 852)
     /// True once this drawing has been locked, so going back must not lose it.
     @ObservationIgnored private var hasBegun = false
+    @ObservationIgnored private var chosenMeanwhile: Picture?
     /// Counts how often the camera was asked for, so that a late goodbye doesn't switch off a new visit.
     @ObservationIgnored private var visits = 0
 
@@ -93,6 +97,18 @@ final class Desk {
         guard let image = PictureLoader.image(at: picture.file) else { say("That picture couldn’t be opened."); return }
         let work = Work(source: .picture(picture.id), title: picture.name, original: image, cutOut: nil)
         begin(work, isOpen: picture.free || unlock.isOpen, reason: .picture)
+    }
+
+    /// Tapped on the page with new pictures. That page has to be gone before the next one can come.
+    func chooseAfterClosing(_ picture: Picture) {
+        chosenMeanwhile = picture
+        showsMonths = false
+    }
+
+    func monthsClosed() {
+        guard let picture = chosenMeanwhile else { return }
+        chosenMeanwhile = nil
+        choose(picture)
     }
 
     /// Given nil when the photo could not be read, for example while it is still only in iCloud.
@@ -344,6 +360,7 @@ final class Desk {
     }
 
     func cameBack() {
+        today = Facts.today()
         if screen == .cameraOff {
             Task { if await PaperCamera.mayLook() { openCamera() } }
         }

@@ -1,4 +1,6 @@
-# Where the 120 pictures come from
+# Where the 180 pictures come from
+
+120 are there from the start. 60 more come out 10 a month, listed at the end.
 
 All are scans of public domain books, shared as open data by the Biodiversity Heritage Library, which marks these volumes as no longer in copyright. Backgrounds were removed and colors cleaned up. The gray sea life engravings were tinted.
 
@@ -124,3 +126,93 @@ All are scans of public domain books, shared as open data by the Biodiversity He
 | Flower jellyfish | sea | Haeckel, Kunstformen der Natur, 1904 (kunstformenderna00haec) | 0487 |
 | Sand dollar | sea | Haeckel, Kunstformen der Natur, 1904 (kunstformenderna00haec) | 0145 |
 | Crown jellyfish | sea | Haeckel, Kunstformen der Natur, 1904 (kunstformenderna00haec) | 0181 |
+
+## Month 1: Hummingbirds
+
+| Picture | Group | Book | Scan |
+|---|---|---|---|
+| White-tailed goldenthroat | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0118 |
+| Empress brilliant | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0134 |
+| Golden-bellied starfrontlet | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0142 |
+| Gould’s jewelfront | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0198 |
+| Gould’s inca | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0214 |
+| Blue-tufted starthroat | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0250 |
+| Green-backed firecrown | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0258 |
+| Juan Fernández firecrown | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0266 |
+| Golden-breasted puffleg | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0294 |
+| Emerald-bellied puffleg | birds | Gould, A Monograph of the Trochilidae, v.4, 1861 (monographTrochi4Goul) | 0318 |
+
+## Month 2: Orchids
+
+| Picture | Group | Book | Scan |
+|---|---|---|---|
+| Percival’s cattleya | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0019 |
+| Sander’s slipper orchid | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0023 |
+| Dow’s cattleya | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0031 |
+| Lawrence’s cattleya | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0061 |
+| Madagascar nun orchid | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0083 |
+| Tulip cattleya | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0095 |
+| Pencil orchid | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0125 |
+| White nun orchid | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0183 |
+| Christmas orchid | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0207 |
+| Orange orchid | flowers | Sander, Reichenbachia, v.1, 1888 (barcode mobot31753000311263) | 0211 |
+
+## Month 3: Butterflies
+
+| Picture | Group | Book | Scan |
+|---|---|---|---|
+| Monarch | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0051 |
+| Pipevine swallowtail | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0039 |
+| Zebra swallowtail | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0043 |
+| Cloudless sulphur | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0047 |
+| Queen | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0055 |
+| Red-spotted purple | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0067 |
+| Question mark | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0071 |
+| Gulf fritillary | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0075 |
+| Polyphemus moth | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0215 |
+| Luna moth | butterflies | Smith and Abbot, The Natural History of the Rarer Lepidopterous Insects of Georgia, t.1, 1797 (barcode mobot31753000314424) | 0219 |
+
+## Month 4: Parrots
+
+| Picture | Group | Book | Scan |
+|---|---|---|---|
+| Scarlet macaw | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0025 |
+| Yellow-crested cockatoo | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0019 |
+| Pink cockatoo | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0021 |
+| Blue-and-yellow macaw | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0027 |
+| Lear’s macaw | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0029 |
+| Pale-headed rosella | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0049 |
+| Red-capped parrot | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0053 |
+| Eastern rosella | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0057 |
+| Cockatiels | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0065 |
+| Red-collared lorikeet | birds | Lear, Illustrations of the Family of Psittacidae, or Parrots, 1832 (Illustrationsfa00Lear) | 0079 |
+
+## Month 5: In the sea
+
+| Picture | Group | Book | Scan |
+|---|---|---|---|
+| John Dory | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0083 |
+| Plaice | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0085 |
+| Red mullet | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0115 |
+| Gurnard | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0121 |
+| Thornback ray | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0167 |
+| Anglerfish | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0175 |
+| Harbor porpoise | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0185 |
+| Atlantic salmon | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0197 |
+| Wolffish | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0149 |
+| Fourhorn sculpin | sea | Bloch, Ichthyologie, v.1 plates, 1796 (ichthyologieouhi01bloc) | 0217 |
+
+## Month 6: Mushrooms
+
+| Picture | Group | Book | Scan |
+|---|---|---|---|
+| Plums and custard | mushrooms | Sowerby, Coloured Figures of English Fungi, 1797 (colouredfigureso00sowe) | 0121 |
+| Scarlet elf cup | mushrooms | Sowerby, Coloured Figures of English Fungi, 1797 (colouredfigureso00sowe) | 0085 |
+| Chanterelle | mushrooms | Sowerby, Coloured Figures of English Fungi, 1797 (colouredfigureso00sowe) | 0151 |
+| Peppery bolete | mushrooms | Sowerby, Coloured Figures of English Fungi, 1797 (colouredfigureso00sowe) | 0127 |
+| Horn of plenty | mushrooms | Sowerby, Coloured Figures of English Fungi, 1797 (colouredfigureso00sowe) | 0207 |
+| Spectacular rustgill | mushrooms | Sowerby, Coloured Figures of English Fungi, 1797 (colouredfigureso00sowe) | 0213 |
+| Copper spike | mushrooms | Sowerby, Coloured Figures of English Fungi, 1797 (colouredfigureso00sowe) | 0269 |
+| Orange bolete | mushrooms | Sowerby, Coloured Figures of English Fungi, 1797 (colouredfigureso00sowe) | 0279 |
+| Herald of winter | mushrooms | Sowerby, Coloured Figures of English Fungi, 1797 (colouredfigureso00sowe) | 0075 |
+| Scaly tooth | mushrooms | Sowerby, Coloured Figures of English Fungi, 1797 (colouredfigureso00sowe) | 0205 |

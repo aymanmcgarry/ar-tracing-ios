@@ -5,7 +5,6 @@ struct PictureShelf: View {
     @Environment(Desk.self) private var desk
     @State private var group = Picture.Group.flowers
     @State private var picked: PhotosPickerItem?
-    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         ScrollView {
@@ -17,6 +16,7 @@ struct PictureShelf: View {
                 }
                 if !desk.drafts.cards.isEmpty { keepGoing }
                 myPhoto
+                MonthCard()
                 tabs
                 grid
             }
@@ -100,10 +100,16 @@ struct PictureShelf: View {
 
     // MARK: Built-in pictures
 
+    /// Butterflies and mushrooms only get a tab once their pictures are out.
+    private var groups: [Picture.Group] {
+        let filled = Set(Catalog.shelf(on: desk.today).map(\.group))
+        return Picture.Group.allCases.filter(filled.contains)
+    }
+
     private var tabs: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 22) {
-                ForEach(Picture.Group.allCases) { item in
+                ForEach(groups) { item in
                     Button { withAnimation(.snappy(duration: 0.25)) { group = item } } label: {
                         Text(item.name).font(.bold(16)).foregroundStyle(item == group ? Color.ink : .quiet)
                             .frame(minHeight: 40)
@@ -119,12 +125,26 @@ struct PictureShelf: View {
     }
 
     private var grid: some View {
-        let pictures = Array(Catalog.pictures(in: group).enumerated())
-        return HStack(alignment: .top, spacing: 9) {
+        PictureGrid(pictures: Catalog.shelf(on: desk.today).filter { $0.group == group }, choose: desk.choose)
+            .id(group)
+            .transition(.opacity)
+    }
+}
+
+/// Two uneven columns, like pictures pinned to a wall.
+struct PictureGrid: View {
+    @Environment(Desk.self) private var desk
+    @Environment(\.dynamicTypeSize) private var textSize
+    let pictures: [Picture]
+    let choose: (Picture) -> Void
+
+    var body: some View {
+        let numbered = Array(pictures.enumerated())
+        HStack(alignment: .top, spacing: 9) {
             ForEach(0..<2, id: \.self) { side in
                 LazyVStack(spacing: 9) {
-                    ForEach(pictures.filter { $0.offset % 2 == side }, id: \.element.id) { spot, picture in
-                        Button { desk.choose(picture) } label: {
+                    ForEach(numbered.filter { $0.offset % 2 == side }, id: \.element.id) { spot, picture in
+                        Button { choose(picture) } label: {
                             Plate(picture: picture, color: Color.plates[(spot + spot / 6) % Color.plates.count], isLocked: !picture.free && !desk.unlock.isOpen)
                                 .frame(height: (spot == 1 ? 180 : 214) + (textSize.isAccessibilitySize ? 70 : 0))
                         }
@@ -133,8 +153,6 @@ struct PictureShelf: View {
                 }
             }
         }
-        .id(group)
-        .transition(.opacity)
     }
 }
 

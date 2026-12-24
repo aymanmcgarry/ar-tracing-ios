@@ -88,6 +88,38 @@ final class DeskTests: XCTestCase {
         XCTAssertNil(desk.lockedBy, "a photo that was used before stays free")
     }
 
+    /// The plan ended, or was never there: a drawing on paper can still be finished.
+    func testAStartedDrawingCanBeFinishedWithoutThePlan() async throws {
+        let paid = try XCTUnwrap(Catalog.all.last { !$0.free }), image = try XCTUnwrap(PictureLoader.image(at: paid.file))
+        let work = Work(source: .picture(paid.id), title: paid.name, original: image, cutOut: nil)
+        await work.redraw()
+        XCTAssertTrue(desk.drafts.save(work, preview: nil))
+        desk.choose(paid)
+        XCTAssertEqual(desk.lockedBy, .picture, "starting it anew needs the plan")
+        desk.unlockClosed()
+        desk = freshDesk()
+        XCTAssertFalse(desk.unlock.isOpen)
+        desk.resume(try XCTUnwrap(desk.drafts.cards.first).id)
+        XCTAssertNil(desk.lockedBy)
+        try await wait("the camera starts") { desk.camera.status == .live }
+        desk.lock()
+        XCTAssertEqual(desk.tracing, .locked)
+        await desk.finish()
+        XCTAssertEqual(desk.screen, .finished)
+    }
+
+    func testAPictureFromTheMonthlyPageOpensAfterThePageIsGone() throws {
+        desk.showsMonths = true
+        desk.chooseAfterClosing(try XCTUnwrap(Batch.all.first?.pictures.first))
+        XCTAssertFalse(desk.showsMonths)
+        XCTAssertNil(desk.lockedBy)
+        desk.monthsClosed()
+        XCTAssertEqual(desk.lockedBy, .picture)
+        desk.unlockClosed()
+        desk.monthsClosed()
+        XCTAssertNil(desk.lockedBy, "only once")
+    }
+
     func testTheScreenStaysAwakeOnlyWhileLocked() async throws {
         desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
         try await openCamera()

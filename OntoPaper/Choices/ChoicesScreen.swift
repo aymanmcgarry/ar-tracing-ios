@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 struct ChoicesScreen: View {
@@ -6,6 +7,7 @@ struct ChoicesScreen: View {
     @State private var page: Page?
     @State private var message: String?
     @State private var showsPay = false
+    @State private var managesPlan = false
 
     enum Page: String, Identifiable { case stand, help, privacy; var id: Self { self } }
 
@@ -39,11 +41,13 @@ struct ChoicesScreen: View {
                     row("How to rest your phone") { page = .stand }
                     if desk.unlock.isOpen {
                         line
-                        HStack { Text("Everything is open"); Spacer(); Image(systemName: "checkmark").foregroundStyle(Color.leaf) }.font(.strong()).frame(minHeight: 62)
+                        HStack { Text(Facts.plan); Spacer(); Text(standing).foregroundStyle(Color.quiet).multilineTextAlignment(.trailing) }.font(.strong()).frame(minHeight: 62)
+                            .accessibilityElement(children: .combine)
                     } else {
-                        row("Unlock everything", detail: desk.unlock.offer.map { "\($0.displayPrice) once" }) { showsPay = true }
+                        row(Facts.plan, detail: desk.unlock.standing == .paymentTrouble ? standing : desk.unlock.offer.map { "\($0.displayPrice) a month" }) { showsPay = true }
                     }
-                    row("Restore purchase") { Task { message = await desk.unlock.restore() ? "Everything is open again." : "No earlier purchase was found for this Apple Account." } }
+                    if desk.unlock.standing != .none { row("Manage subscription") { managesPlan = true } }
+                    row("Restore subscription") { Task { message = await desk.unlock.restore() ? "Everything is open again." : "No running plan was found for this Apple Account." } }
                     row("Help") { page = .help }
                     row("Privacy: nothing leaves your phone") { page = .privacy }
                 }
@@ -62,9 +66,21 @@ struct ChoicesScreen: View {
             case .privacy: PrivacyPage()
             }
         }
+        .manageSubscriptionsSheet(isPresented: $managesPlan)
         .fullScreenCover(isPresented: $showsPay) { UnlockScreen(reason: .settings) { showsPay = false } }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
     }
+
+    private var standing: String {
+        switch desk.unlock.standing {
+        case .none: "Open"
+        case .renews(let day): "Renews \(short(day))"
+        case .ends(let day): "Open until \(short(day))"
+        case .paymentTrouble: "Payment problem"
+        }
+    }
+
+    private func short(_ day: Date) -> String { day.formatted(.dateTime.month(.abbreviated).day().locale(Locale(identifier: "en_US"))) }
 
     private var line: some View { Rectangle().fill(Color.ink.opacity(0.1)).frame(height: 1) }
 
@@ -92,6 +108,10 @@ struct HelpPage: View {
         ("The lines are too busy, or too few", "Move the Detail slider before you put the picture on your paper. Photos with one clear subject and good light work best."),
         ("Can I stop and finish later?", "Yes. Go back to Pictures at any time. Your drawing waits at the top. Tap it, and lay the picture over your page again."),
         ("How do free photos count?", "A photo counts when you first lock it over your paper. Using the same photo again is free."),
+        ("What is in \(Facts.plan)?", "Every picture, 10 new ones on the first of each month, and as many of your own photos as you like. Tracing itself is free, with every tool."),
+        ("How do I cancel?", "Open Settings here and tap Manage subscription, or open Settings on your iPhone, tap your name, then Subscriptions. It stays open until the month you paid for is over."),
+        ("What happens when my plan ends?", "Nothing is deleted. You can still finish every drawing you have started, and the 24 free pictures stay free."),
+        ("My payment didn’t work", "Tap Manage subscription in Settings and check your payment method. Everything opens again as soon as Apple is paid."),
     ]
 
     var body: some View {
@@ -116,7 +136,7 @@ struct PrivacyPage: View {
             Text("The camera is only used to show your paper. Nothing is recorded unless you turn on time-lapse, and that video stays on your phone.")
             Text("When you pick a photo, the app sees only that one photo. When you save a drawing, the app can add it to Photos but cannot look at what is there.")
             Text("Unfinished drawings are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them.")
-            Text("Apple handles payments. The app only learns whether everything is unlocked.")
+            Text("Apple handles payments. The app only learns whether your plan is running.")
             Link("Read this on the web", destination: Facts.privacyPage).font(.bold()).tint(.leaf).frame(minHeight: 44)
         }
     }

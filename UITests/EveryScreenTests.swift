@@ -10,6 +10,11 @@ final class EveryScreenTests: HandsOnTests {
         see("Pictures")
         sleep(1)
         try look("pictures")
+        buttons(starting: "New this month").tap()
+        see("New every month")
+        sleep(1)
+        try look("months")
+        tap("Close")
         for _ in 0..<8 where !(lockedPicture.exists && lockedPicture.isHittable) { app.swipeUp(velocity: .slow) }
         lockedPicture.tap()
         see("This one is ready to trace")

@@ -4,14 +4,14 @@ An iPhone app for tracing. Pick a picture, rest the phone above a sheet of paper
 Working name. Not in the App Store yet.
 
 ## What it does
-- 120 built-in pictures from old natural history books, or your own photo with the background removed.
+- 120 built-in pictures from old natural history books, 10 new ones every month, or your own photo with the background removed.
 - Turns any picture into lines or shading, with a Detail slider.
 - Lays it over the live camera. Move, turn and resize it, then lock it.
 - Notices when the phone was bumped, and lines the guide up with the page again.
 - Takes a clean picture of the finished page, and a time-lapse if you turn it on.
 - Unfinished drawings wait under Keep going.
 
-Free: 24 pictures, 3 of your own photos, every tool. $19.99 once opens everything. No account, ads, tracking or server.
+Free: 24 pictures, 3 of your own photos, every tool. The Full Shelf plan, $4.99 a month, opens everything. Drawings that were started can always be finished. No account, ads, tracking or server.
 
 ## Where things are
 | Folder | What |
@@ -21,7 +21,7 @@ Free: 24 pictures, 3 of your own photos, every tool. $19.99 once opens everythin
 | `OntoPaper/Guides` | Cutting out a subject, lines and shading |
 | `OntoPaper/Tracing` | The camera, placing and locking, time-lapse, bumps and Line up |
 | `OntoPaper/Finishing` | The finished page, saving and sharing |
-| `OntoPaper/Paying` | The one payment |
+| `OntoPaper/Paying` | The monthly plan |
 | `OntoPaper/Choices` | Settings, help and privacy |
 | `OntoPaper/Design` | Colors, fonts and shared controls |
 | `design` | Approved design. `docs/PICTURES.md` lists where every picture comes from |
@@ -39,6 +39,12 @@ The plan names the devices and, after a colon, single tests:
 - Logs and pictures of every step land on the `results-…` branches. The simulator has no camera, so it shows `Tests/paper.jpg`.
 
 An iPhone app that also runs on iPad, in an iPhone-sized window. It has no widgets.
+
+## New pictures every month
+Every picture in `catalog.json` with a `month` comes out on the first day of that month. `Batch` in `Catalog.swift` holds the first month and the themes.
+Six months are inside the app and listed on the page New every month, so nothing is hidden from Apple or anyone else.
+`AppTests.testNewPicturesDontRunOut` fails two months before the last batch, so there is time for an update with more.
+`design/source/monthly.py` cut them out of the scans.
 
 ## Only a real iPhone can tell
 Close focus and which lens is used, the light, how often Line up finds the page, the bump sensor, and how good cut-outs of real photos are.

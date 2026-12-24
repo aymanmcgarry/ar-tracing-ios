@@ -1,20 +1,33 @@
 {
   "identifier" : "ONTOPAPR",
   "nonRenewingSubscriptions" : [],
-  "products" : [
+  "products" : [],
+  "settings" : { "_locale" : "en_US", "_storefront" : "USA" },
+  "subscriptionGroups" : [
     {
-      "displayPrice" : "19.99",
-      "familyShareable" : false,
-      "internalID" : "6710000001",
-      "localizations" : [
-        { "description" : "All 120 pictures and as many of your own photos as you like", "displayName" : "Everything, paid once", "locale" : "en_US" }
-      ],
-      "productID" : "ontopaper.everything",
-      "referenceName" : "Everything, once",
-      "type" : "NonConsumable"
+      "id" : "21700001",
+      "localizations" : [],
+      "name" : "Full Shelf",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "4.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6710000002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            { "description" : "Every picture, 10 new each month, all your photos", "displayName" : "Full Shelf", "locale" : "en_US" }
+          ],
+          "productID" : "ontopaper.fullshelf.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Full Shelf, monthly",
+          "subscriptionGroupID" : "21700001",
+          "type" : "RecurringSubscription"
+        }
+      ]
     }
   ],
-  "settings" : { "_locale" : "en_US", "_storefront" : "USA" },
-  "subscriptionGroups" : [],
   "version" : { "major" : 3, "minor" : 0 }
 }

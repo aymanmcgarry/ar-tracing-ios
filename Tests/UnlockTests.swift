@@ -3,7 +3,7 @@ import StoreKitTest
 import XCTest
 @testable import OntoPaper
 
-/// Everything that can happen between tapping the price and owning the app, in Apple's test store.
+/// Everything that can happen between tapping the price and the plan running out, in Apple's test store.
 @MainActor
 final class UnlockTests: XCTestCase {
     private var bank: SKTestSession!
@@ -28,6 +28,7 @@ final class UnlockTests: XCTestCase {
         bank.clearTransactions()
     }
 
+    private var newest: SKTestTransaction? { bank.allTransactions().max { $0.identifier < $1.identifier } }
     private var paid: [SKTestTransaction] { bank.allTransactions().filter { $0.state == .purchased } }
 
     private func wait(_ what: String, until isTrue: () -> Bool) async throws {
@@ -36,11 +37,15 @@ final class UnlockTests: XCTestCase {
         XCTAssertTrue(isTrue(), what)
     }
 
-    func testThePriceComesFromAppleAndIsPaidOnce() async throws {
+    func testThePlanIsPaidByTheMonthWithoutATrial() async throws {
         let offer = try XCTUnwrap(unlock.offer)
-        XCTAssertEqual(offer.price, Decimal(string: "19.99"))
-        XCTAssertEqual(offer.type, .nonConsumable, "one payment, never a subscription")
-        XCTAssertTrue(offer.displayPrice.contains("19"))
+        XCTAssertEqual(offer.price, Decimal(string: "4.99"))
+        XCTAssertEqual(offer.type, .autoRenewable)
+        let terms = try XCTUnwrap(offer.subscription)
+        XCTAssertEqual(terms.subscriptionPeriod.unit, .month)
+        XCTAssertEqual(terms.subscriptionPeriod.value, 1, "the paid screen says a month")
+        XCTAssertNil(terms.introductoryOffer)
+        XCTAssertEqual(offer.displayName, Facts.plan)
     }
 
     func testPriceIsWrittenTheLocalWay() async throws {
@@ -48,7 +53,7 @@ final class UnlockTests: XCTestCase {
         bank.storefront = "DEU"
         let abroad = Unlock()
         await abroad.askPrice()
-        XCTAssertTrue(try XCTUnwrap(abroad.offer).displayPrice.contains("19,99"), abroad.offer?.displayPrice ?? "")
+        XCTAssertTrue(try XCTUnwrap(abroad.offer).displayPrice.contains("4,99"), abroad.offer?.displayPrice ?? "")
     }
 
     func testPayingOpensAndARefundLocksAgain() async throws {
@@ -138,5 +143,60 @@ final class UnlockTests: XCTestCase {
         }
         XCTAssertTrue(unlock.isOpen, "\(bank.allTransactions().map { ($0.state.rawValue, $0.hasPurchaseIssue) })")
         XCTAssertEqual(paid.count, 1)
+    }
+
+    // MARK: Month after month
+
+    private func subscribe() async throws -> Int {
+        let answer = await unlock.pay()
+        XCTAssertEqual(answer, .opened)
+        return try XCTUnwrap(newest).identifier
+    }
+
+    func testTheNextMonthKeepsItOpen() async throws {
+        _ = try await subscribe()
+        guard case .renews(let first) = unlock.standing else { return XCTFail("\(unlock.standing)") }
+        XCTAssertGreaterThan(first, .now)
+        try bank.forceRenewalOfSubscription(productIdentifier: Unlock.id)
+        try await wait("the renewal is noticed") { paid.count == 2 }
+        await unlock.look()
+        XCTAssertTrue(unlock.isOpen)
+        guard case .renews = unlock.standing else { return XCTFail("\(unlock.standing)") }
+    }
+
+    func testCancelledStaysOpenUntilTheMonthIsOver() async throws {
+        let payment = try await subscribe()
+        try bank.disableAutoRenewForTransaction(identifier: payment)
+        try await wait("Settings says until when") { if case .ends = unlock.standing { true } else { false } }
+        XCTAssertTrue(unlock.isOpen)
+        try bank.expireSubscription(productIdentifier: Unlock.id)
+        try await wait("it closes when the month is over") { !unlock.isOpen }
+        XCTAssertEqual(unlock.standing, .none)
+        let again = await unlock.pay()
+        XCTAssertEqual(again, .opened, "and can be started again")
+    }
+
+    func testAnUnpaidRenewalClosesAndPayingOpensItAgain() async throws {
+        _ = try await subscribe()
+        bank.shouldEnterBillingRetryOnRenewal = true
+        try bank.forceRenewalOfSubscription(productIdentifier: Unlock.id)
+        try await wait("it closes and says why") { !unlock.isOpen && unlock.standing == .paymentTrouble }
+        bank.shouldEnterBillingRetryOnRenewal = false
+        try bank.resolveIssueForTransaction(identifier: XCTUnwrap(newest).identifier)
+        try await wait("it opens by itself") { unlock.isOpen }
+    }
+
+    func testGraceDaysKeepItOpen() async throws {
+        _ = try await subscribe()
+        bank.billingGracePeriodIsEnabled = true
+        bank.shouldEnterBillingRetryOnRenewal = true
+        try bank.forceRenewalOfSubscription(productIdentifier: Unlock.id)
+        try await wait("Settings mentions the payment") { unlock.standing == .paymentTrouble }
+        XCTAssertTrue(unlock.isOpen)
+    }
+
+    func testABoughtPlanOnAnotherPhoneOpensThisOne() async throws {
+        _ = try await bank.buyProduct(identifier: Unlock.id)
+        try await wait("without a tap") { unlock.isOpen }
     }
 }
