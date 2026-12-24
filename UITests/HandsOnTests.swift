@@ -57,7 +57,7 @@ class HandsOnTests: XCTestCase {
 
     /// iOS asks by itself, outside the app.
     func answerApple(_ button: String) {
-        let answer = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons[button]
+        let answer = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons.matching(identifier: button).firstMatch
         if answer.waitForExistence(timeout: 5) { answer.tap() }
     }
 
@@ -131,6 +131,7 @@ extension HandsOnTests {
         XCTAssertTrue(app.buttons[said("Right hand")].waitForExistence(timeout: 5))
         tap("Right hand")
         tap("Next part")
+        sleep(1)
         try look("part")
         tap("Whole picture")
         tap("Back")
@@ -143,7 +144,8 @@ extension HandsOnTests {
         try look("finished")
         app.terminate()
 
-        switches = ["-freshStart", "-bump"]
+        let usual = switches
+        switches = usual + ["-bump"]
         open()
         reach("Amaryllis")
         putOnPaper("Amaryllis")
@@ -152,7 +154,7 @@ extension HandsOnTests {
         try look("moved")
         app.terminate()
 
-        switches = ["-freshStart", "-cameraRefused"]
+        switches = usual + ["-cameraRefused"]
         open()
         reach("Amaryllis")
         tap("Amaryllis")

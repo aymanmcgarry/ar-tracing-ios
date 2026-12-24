@@ -163,13 +163,13 @@ final class TracingStoryTests: HandsOnTests {
         switches.append("-hand")
         open()
         putOnPaper("Amaryllis")
-        XCTAssertFalse(app.buttons["Lift to look"].exists, "only once the picture is locked")
+        XCTAssertFalse(app.switches["Lift to look"].exists, "only once the picture is locked")
         tap("Lock it here")
         shoot("41-lift-to-look")
         XCTAssertTrue(app.staticTexts["Guide hidden"].waitForExistence(timeout: 30), "the hand left")
         shoot("42-hand-away")
         XCTAssertTrue(app.staticTexts["Guide hidden"].waitForNonExistence(timeout: 8), "and the guide is back")
-        tap("Lift to look")
+        app.switches["Lift to look"].firstMatch.tap()
         XCTAssertFalse(app.staticTexts["Guide hidden"].waitForExistence(timeout: 16), "switched off, it stays")
         shoot("43-lift-to-look-off")
         tap("Finish")
@@ -330,7 +330,7 @@ final class TracingStoryTests: HandsOnTests {
         tap("Share")
         XCTAssertTrue(app.otherElements["ActivityListView"].firstMatch.waitForExistence(timeout: 12), "Apple's share sheet")
         let shut = app.buttons["header.closeButton"].firstMatch
-        if shut.waitForExistence(timeout: 3) { shut.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).tap() }
+        if shut.waitForExistence(timeout: 3) { shut.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).tap() }
         XCTAssertTrue(app.otherElements["ActivityListView"].firstMatch.waitForNonExistence(timeout: 8))
         tap("Keep drawing")
         tap("Lock it here")

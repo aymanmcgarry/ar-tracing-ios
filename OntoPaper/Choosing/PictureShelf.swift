@@ -112,8 +112,9 @@ struct PictureShelf: View {
                 ForEach(groups) { item in
                     Button { withAnimation(.snappy(duration: 0.25)) { group = item } } label: {
                         Text(item.name).font(.bold(16)).foregroundStyle(item == group ? Color.ink : .quiet)
-                            .frame(minHeight: 40)
+                            .frame(minWidth: 44, minHeight: 44)
                             .overlay(alignment: .bottom) { Capsule().fill(item == group ? Color.hot : .clear).frame(height: 3) }
+                            .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(item == group ? .isSelected : [])

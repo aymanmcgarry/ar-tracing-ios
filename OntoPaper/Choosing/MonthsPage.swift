@@ -3,6 +3,7 @@ import SwiftUI
 /// On the shelf: the newest ten pictures.
 struct MonthCard: View {
     @Environment(Desk.self) private var desk
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         if let newest = Batch.all.last {
@@ -10,10 +11,10 @@ struct MonthCard: View {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("New pictures").font(.strong(15))
-                        Text(newest.theme).font(.title(24)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(newest.theme).font(.title(24)).lineLimit(1).minimumScaleFactor(0.5)
                     }
                     Spacer(minLength: 0)
-                    SmallPictures(pictures: newest.pictures.prefix(2), edge: 62)
+                    SmallPictures(pictures: newest.pictures.prefix(textSize.isAccessibilitySize ? 1 : 2), edge: 62)
                 }
                 .foregroundStyle(Color.ink)
                 .padding(.leading, 20).padding(.trailing, 14).padding(.vertical, 9)
@@ -43,7 +44,7 @@ struct MonthsPage: View {
                 }
                 Text("Every month an app update brings 10 new pictures. They are part of \(Facts.plan).").font(.plain())
                 ForEach(Batch.all.reversed()) { batch in
-                    Text(batch.theme).font(.bold(20)).fixedSize(horizontal: false, vertical: true).padding(.top, 6).accessibilityAddTraits(.isHeader)
+                    Text(batch.theme).font(.bold(20)).lineLimit(1).minimumScaleFactor(0.5).padding(.top, 6).accessibilityAddTraits(.isHeader)
                     PictureGrid(pictures: batch.pictures, choose: desk.chooseAfterClosing)
                 }
             }

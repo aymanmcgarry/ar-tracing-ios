@@ -32,7 +32,10 @@ struct UnlockScreen: View {
             .foregroundStyle(.white)
             .background(Color.leaf)
         } }
-        .background(Color.leaf.ignoresSafeArea())
+        .background {
+            // The colors behind the picture go on behind the clock.
+            ZStack(alignment: .top) { Color.leaf; heroColors.frame(height: 130) }.ignoresSafeArea()
+        }
         .overlay(alignment: .topTrailing) { RoundButton("xmark", "Close", action: close).padding(.trailing, 18).padding(.top, 6) }
         .alert(answer ?? "", isPresented: Binding(get: { answer != nil }, set: { if !$0 { answer = nil } })) { Button("OK") {} }
         .sheet(isPresented: $readsPrivacy) { PrivacyPage() }
@@ -121,9 +124,11 @@ struct UnlockScreen: View {
             }
             .clipped()
         }
-        .background { HStack(spacing: 0) { Color.cream; backdrop }.ignoresSafeArea(edges: .top) }
+        .background(heroColors)
         .accessibilityHidden(true)
     }
+
+    private var heroColors: some View { HStack(spacing: 0) { Color.cream; backdrop } }
 
     /// Red goes well with photos. Many of the built-in pictures are red themselves, and all of them stand out on blue.
     private var backdrop: Color { reason != .settings && desk.work?.isPhoto == true ? .hot : Color(hex: 0x8DB8FF) }

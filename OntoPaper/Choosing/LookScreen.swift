@@ -19,6 +19,7 @@ struct LookScreen: View {
                 .padding(.horizontal, 20).padding(.top, 6)
 
                 preview(work).padding(.horizontal, 22).padding(.vertical, 18).frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .accessibilityElement(children: .ignore).accessibilityLabel(Text(work.title)).accessibilityAddTraits(.isImage)
 
                 Panel {
                     StylePicker(style: $work.look.style)

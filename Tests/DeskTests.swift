@@ -109,6 +109,12 @@ final class DeskTests: XCTestCase {
         XCTAssertEqual(desk.screen, .finished)
     }
 
+    /// From iOS 26.3 on, Apple's test store gives unit tests no prices. The screen tests still pay there.
+    private func skipWithoutAppleStore() throws {
+        try XCTSkipIf(desk.unlock.offer == nil && ProcessInfo.processInfo.isOperatingSystemAtLeast(.init(majorVersion: 26, minorVersion: 3, patchVersion: 0)),
+                      "Apple's test store doesn't answer on this iOS version")
+    }
+
     private func finishADrawing() async throws {
         desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
         try await openCamera()
@@ -130,6 +136,7 @@ final class DeskTests: XCTestCase {
         bank.clearTransactions()
         bank.disableDialogs = true
         await desk.unlock.askPrice()
+        try skipWithoutAppleStore()
         try await finishADrawing()
         XCTAssertFalse(desk.done())
         XCTAssertEqual(desk.lockedBy, .finished)
@@ -166,6 +173,8 @@ final class DeskTests: XCTestCase {
 
         store.removePersistentDomain(forName: "desk")
         desk = freshDesk()
+        await desk.unlock.askPrice()
+        try skipWithoutAppleStore()
         let answer = await desk.unlock.pay()
         XCTAssertEqual(answer, .opened)
         try await finishADrawing()
@@ -230,6 +239,7 @@ final class DeskTests: XCTestCase {
         desk.drawInParts(with: .left)
         XCTAssertNil(desk.parts, "nothing to divide until the picture is locked")
         desk.lock()
+        try await wait("the lines are ready") { desk.work?.guide != nil }
         desk.drawInParts(with: .left)
         XCTAssertEqual(desk.parts?.count, 6)
         desk.liftLock()
