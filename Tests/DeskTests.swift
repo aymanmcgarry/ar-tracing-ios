@@ -1,3 +1,4 @@
+import StoreKitTest
 import XCTest
 @testable import OntoPaper
 
@@ -106,6 +107,70 @@ final class DeskTests: XCTestCase {
         XCTAssertEqual(desk.tracing, .locked)
         await desk.finish()
         XCTAssertEqual(desk.screen, .finished)
+    }
+
+    private func finishADrawing() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        await desk.finish()
+        XCTAssertEqual(desk.screen, .finished)
+        XCTAssertNil(desk.lockedBy, "first they see what they made")
+    }
+
+    private func leaves(_ why: String, line: UInt = #line) {
+        XCTAssertTrue(desk.done(), why, line: line)
+        XCTAssertNil(desk.lockedBy, why, line: line)
+        XCTAssertEqual(desk.screen, .pictures, why, line: line)
+    }
+
+    /// The page with the price comes up by itself a single time, after the first finished drawing.
+    func testThePriceComesUpOnceAfterTheFirstDrawing() async throws {
+        let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.clearTransactions()
+        bank.disableDialogs = true
+        await desk.unlock.askPrice()
+        try await finishADrawing()
+        XCTAssertFalse(desk.done())
+        XCTAssertEqual(desk.lockedBy, .finished)
+        XCTAssertEqual(desk.screen, .finished)
+        desk.unlockClosed()
+        XCTAssertNil(desk.lockedBy)
+        XCTAssertEqual(desk.screen, .finished, "closing leads back to the drawing")
+        XCTAssertNotNil(desk.drawing)
+        leaves("not twice for the same drawing")
+        try await finishADrawing()
+        leaves("not after the second one")
+        desk = freshDesk()
+        await desk.unlock.askPrice()
+        try await finishADrawing()
+        leaves("not after the app was closed and opened again")
+    }
+
+    func testThePriceStaysAwayWhenItHasNoBusinessThere() async throws {
+        let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.clearTransactions()
+        bank.disableDialogs = true
+        try await bank.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        try await finishADrawing()
+        await desk.unlock.askPrice()
+        XCTAssertNil(desk.unlock.offer)
+        leaves("no price, no page")
+        try await bank.setSimulatedError(nil, forAPI: .loadProducts)
+
+        desk = freshDesk()
+        await desk.unlock.askPrice()
+        desk.choices.sawPrice = true
+        try await finishADrawing()
+        leaves("they saw it before, by tapping a locked picture")
+
+        store.removePersistentDomain(forName: "desk")
+        desk = freshDesk()
+        let answer = await desk.unlock.pay()
+        XCTAssertEqual(answer, .opened)
+        try await finishADrawing()
+        leaves("they have the plan")
+        bank.clearTransactions()
     }
 
     func testAPictureFromTheMonthlyPageOpensAfterThePageIsGone() throws {

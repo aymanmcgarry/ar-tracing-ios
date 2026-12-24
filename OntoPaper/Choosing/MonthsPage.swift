@@ -6,11 +6,11 @@ struct MonthCard: View {
 
     var body: some View {
         if let batch = Batch.new(on: desk.today) ?? Batch.coming(after: desk.today).first {
-            let isOut = batch.starts <= desk.today
+            let isOut = batch.starts <= desk.today, theme = String(localized: batch.theme)
             Button { desk.showsMonths = true } label: {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(isOut ? "New this month" : "Coming \(batch.date)").font(.strong(15))
+                        (isOut ? Text("New this month") : Text("Coming \(batch.date)")).font(.strong(15))
                         Text(batch.theme).font(.title(24)).lineLimit(1).minimumScaleFactor(0.7)
                     }
                     Spacer(minLength: 0)
@@ -23,7 +23,7 @@ struct MonthCard: View {
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(isOut ? "New this month: \(batch.theme)" : "Coming \(batch.date): \(batch.theme)")
+            .accessibilityLabel(isOut ? Text("New this month: \(theme)") : Text("Coming \(batch.date): \(theme)"))
             .accessibilityAddTraits(.isButton)
         }
     }
@@ -45,7 +45,7 @@ struct MonthsPage: View {
                 }
                 Text("10 pictures join the shelf on the first of every month. They are part of \(Facts.plan).").font(.plain())
                 if let new {
-                    heading("New this month: \(new.theme)")
+                    heading("New this month: \(String(localized: new.theme))")
                     PictureGrid(pictures: new.pictures, choose: desk.chooseAfterClosing)
                 }
                 if !coming.isEmpty {
@@ -60,7 +60,7 @@ struct MonthsPage: View {
         .background(Color.white.ignoresSafeArea())
     }
 
-    private func heading(_ text: String) -> some View {
+    private func heading(_ text: Words) -> some View {
         Text(text).font(.bold(20)).fixedSize(horizontal: false, vertical: true).padding(.top, 6).accessibilityAddTraits(.isHeader)
     }
 

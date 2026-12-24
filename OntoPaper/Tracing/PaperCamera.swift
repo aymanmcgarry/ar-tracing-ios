@@ -19,6 +19,7 @@ final class PaperCamera {
     @ObservationIgnored private let tap = FrameTap()
     @ObservationIgnored private var lens: Lens?
     @ObservationIgnored private var trouble: NSObjectProtocol?
+    @ObservationIgnored private var strain: [NSObjectProtocol] = []
     #if targetEnvironment(simulator)
     let pretend = PretendPaper()
     #endif
@@ -26,8 +27,19 @@ final class PaperCamera {
     init() {
         tap.onGlance = { [weak self] dim in Task { @MainActor in if self?.isDim != dim { self?.isDim = dim } } }
         trouble = NotificationCenter.default.addObserver(forName: AVCaptureSession.runtimeErrorNotification, object: feed, queue: .main) { [weak self] _ in
-            Task { @MainActor in self?.status = .broken("Something interrupted the camera.") }
+            Task { @MainActor in self?.status = .broken(String(localized: "Something interrupted the camera.")) }
         }
+        strain = [ProcessInfo.thermalStateDidChangeNotification, .NSProcessInfoPowerStateDidChange].map { news in
+            NotificationCenter.default.addObserver(forName: news, object: nil, queue: .main) { [weak self] _ in Task { @MainActor in self?.savePower() } }
+        }
+    }
+
+    /// Someone may draw for an hour, on a warm phone or in Low Power Mode.
+    nonisolated static func shouldRest(heat: ProcessInfo.ThermalState, isLowOnPower: Bool) -> Bool { isLowOnPower || heat == .serious || heat == .critical }
+
+    private func savePower() {
+        let now = ProcessInfo.processInfo, isResting = Self.shouldRest(heat: now.thermalState, isLowOnPower: now.isLowPowerModeEnabled)
+        tap.line.async { [lens] in lens?.rest(isResting) }
     }
 
     /// Asks the first time. Later it only looks up the answer.
@@ -40,7 +52,7 @@ final class PaperCamera {
         guard await Self.mayLook() else { status = .forbidden; return }
         if lens == nil {
             guard let found = Lens.best(), connect(found) else {
-                status = .broken("The camera can’t be used right now. Another app may be using it.")
+                status = .broken(String(localized: "The camera can’t be used right now. Another app may be using it."))
                 return
             }
             lens = found
@@ -50,7 +62,8 @@ final class PaperCamera {
         }
         // Starting takes a moment, so it must not hold up the screen.
         await onLine { [feed] in feed.startRunning() }
-        status = feed.isRunning ? .live : .broken("The camera didn’t start. Close other camera apps and try again.")
+        savePower()
+        status = feed.isRunning ? .live : .broken(String(localized: "The camera didn’t start. Close other camera apps and try again."))
         #endif
     }
 

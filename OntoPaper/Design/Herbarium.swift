@@ -17,7 +17,8 @@ extension Color {
 }
 
 extension Font {
-    static func title(_ size: CGFloat) -> Font { .custom("Gloock-Regular", size: size, relativeTo: .largeTitle) }
+    /// The other letters come from Figtree. Apple fills in Japanese by itself, but only in a plain style, so titles name theirs.
+    static func title(_ size: CGFloat) -> Font { .custom(Facts.language == "ja" ? "HiraMinProN-W6" : "Gloock-Regular", size: size, relativeTo: .largeTitle) }
     static func plain(_ size: CGFloat = 17) -> Font { .custom("Figtree-Medium", size: size, relativeTo: .body) }
     static func strong(_ size: CGFloat = 17) -> Font { .custom("Figtree-SemiBold", size: size, relativeTo: .body) }
     static func bold(_ size: CGFloat = 17) -> Font { .custom("Figtree-Bold", size: size, relativeTo: .body) }
@@ -55,12 +56,12 @@ extension ButtonStyle where Self == PillStyle {
 /// Round icon button, 44 points, with a spoken name.
 struct RoundButton: View {
     let icon: String
-    let name: String
+    let name: Words
     var fill = Color.white
     var tint = Color.ink
     let action: () -> Void
 
-    init(_ icon: String, _ name: String, fill: Color = .white, tint: Color = .ink, action: @escaping () -> Void) {
+    init(_ icon: String, _ name: Words, fill: Color = .white, tint: Color = .ink, action: @escaping () -> Void) {
         (self.icon, self.name, self.fill, self.tint, self.action) = (icon, name, fill, tint, action)
     }
 
@@ -70,12 +71,12 @@ struct RoundButton: View {
                 .frame(width: 44, height: 44).background(fill, in: .circle)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(name)
+        .accessibilityLabel(Text(name))
     }
 }
 
 struct Slide: View {
-    let name: String
+    let name: Words
     @Binding var value: Double
     var range = 0.0...1.0
 
@@ -100,7 +101,7 @@ struct Slide: View {
         }
         .foregroundStyle(.white)
         .accessibilityElement()
-        .accessibilityLabel(name)
+        .accessibilityLabel(Text(name))
         .accessibilityValue("\(Int(((value - range.lowerBound) / (range.upperBound - range.lowerBound) * 100).rounded())) percent")
         .accessibilityAdjustableAction { way in
             let step = (range.upperBound - range.lowerBound) / 10

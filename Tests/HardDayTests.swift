@@ -44,6 +44,22 @@ final class HardDayTests: XCTestCase {
         XCTAssertEqual(work.strength, 0.7)
     }
 
+    /// So that a later version knows what it is reading.
+    func testSavedDrawingsCarryAVersionNumber() throws {
+        let drafts = Drafts(folder: place), work = try amaryllis()
+        XCTAssertTrue(drafts.save(work, preview: nil))
+        let saved = try JSONSerialization.jsonObject(with: Data(contentsOf: drafts.folder(for: work.id).appending(path: "draft.json"))) as? [String: Any]
+        XCTAssertEqual(saved?["version"] as? Int, 1)
+    }
+
+    func testTheCameraTakesItEasyOnAWarmOrTiredPhone() {
+        XCTAssertFalse(PaperCamera.shouldRest(heat: .nominal, isLowOnPower: false))
+        XCTAssertFalse(PaperCamera.shouldRest(heat: .fair, isLowOnPower: false))
+        XCTAssertTrue(PaperCamera.shouldRest(heat: .serious, isLowOnPower: false))
+        XCTAssertTrue(PaperCamera.shouldRest(heat: .critical, isLowOnPower: false))
+        XCTAssertTrue(PaperCamera.shouldRest(heat: .nominal, isLowOnPower: true))
+    }
+
     /// A file stands where the folder should be, so nothing can be written, as on a full phone.
     func testAPhoneWithNoRoomSaysSo() async throws {
         try Data().write(to: place)

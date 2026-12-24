@@ -17,18 +17,21 @@ final class Drafts {
             let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: started), to: calendar.startOfDay(for: now)).day ?? 0
             switch days {
             // Below zero happens after flying west.
-            case ...0: return "Started today"
-            case 1: return "Started yesterday"
+            case ...0: return String(localized: "Started today")
+            case 1: return String(localized: "Started yesterday")
             default:
-                var style = Date.FormatStyle.dateTime.month(.wide).day()
+                var style = Date.FormatStyle.dateTime.month(.wide).day().locale(Facts.locale)
                 style.calendar = calendar
                 style.timeZone = calendar.timeZone
-                return "Started \(started.formatted(style))"
+                return String(localized: "Started \(started.formatted(style))")
             }
         }
     }
 
+    /// How a drawing is written down. When this changes, raise the version, and keep opening the older ones.
     private struct Record: Codable {
+        /// Version 1 began with app 1.0.
+        var version: Int? = 1
         var id: UUID
         var source: Work.Source
         var title: String

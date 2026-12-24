@@ -4,7 +4,7 @@ import SwiftUI
 struct StandScreen: View {
     let action: () -> Void
     var back: (() -> Void)?
-    var button = "Continue"
+    var button: Words = "Continue"
 
     var body: some View {
         FullPage { VStack(spacing: 0) {
@@ -17,7 +17,7 @@ struct StandScreen: View {
                     Text("Rest your phone above the paper").font(.title(36)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                     Text("About 8 inches up, with the camera hanging over the edge. Books, a tall glass or a stand all work. Then both hands are free.")
                         .font(.plain()).foregroundStyle(Color.pale).fixedSize(horizontal: false, vertical: true)
-                    Button(button, action: action).buttonStyle(.pill).padding(.top, 6)
+                    Button(action: action) { Text(button) }.buttonStyle(.pill).padding(.top, 6)
                 }
                 .padding(.top, 8).padding(.horizontal, 4)
             }

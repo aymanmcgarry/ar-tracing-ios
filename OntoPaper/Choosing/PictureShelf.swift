@@ -85,7 +85,7 @@ struct PictureShelf: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Use my photo").font(.title(27))
                 if !desk.unlock.isOpen {
-                    Text(desk.allowance.left > 0 ? "\(desk.allowance.left) left for free" : "Free photos used").font(.strong(16))
+                    (desk.allowance.left > 0 ? Text("\(desk.allowance.left) left for free") : Text("Free photos used")).font(.strong(16))
                 }
             }
             .padding(.leading, 20)
@@ -168,7 +168,7 @@ struct Plate: View {
         VStack(alignment: .leading, spacing: 6) {
             Group { if let image { Image(uiImage: image).resizable().scaledToFit().transition(.opacity) } else { Color.clear } }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-            Text(picture.name).font(.bold(14)).foregroundStyle(Color.ink).lineLimit(2).minimumScaleFactor(0.85)
+            Text(picture.title).font(.bold(14)).foregroundStyle(Color.ink).lineLimit(2).minimumScaleFactor(0.85)
         }
         .padding(.horizontal, 14).padding(.top, 14).padding(.bottom, 10)
         .background(color, in: .rect(cornerRadius: 22))
@@ -181,7 +181,7 @@ struct Plate: View {
         .contentShape(.rect(cornerRadius: 22))
         .task { let made = await PictureLoader.thumbnail(of: picture); withAnimation(.easeOut(duration: 0.2)) { image = made } }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(isLocked ? "\(picture.name), locked" : picture.name)
+        .accessibilityLabel(isLocked ? Text("\(picture.title), locked") : Text(picture.title))
         .accessibilityAddTraits(.isButton)
     }
 }

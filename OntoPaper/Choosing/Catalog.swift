@@ -4,7 +4,7 @@ struct Picture: Codable, Identifiable, Equatable {
     enum Group: String, Codable, CaseIterable, Identifiable {
         case flowers, fruit, birds, sea, butterflies, mushrooms
         var id: Self { self }
-        var name: String {
+        var name: Words {
             switch self {
             case .flowers: "Flowers"
             case .fruit: "Fruit"
@@ -17,12 +17,14 @@ struct Picture: Codable, Identifiable, Equatable {
     }
 
     let id: String
+    /// In English, as in the catalog.
     let name: String
     let group: Group
     let free: Bool
     /// Which monthly batch it belongs to, starting with 1. Nil for the pictures that were there from the start.
     let month: Int?
 
+    var title: String { Bundle.main.localizedString(forKey: name, value: name, table: "Pictures") }
     var file: URL { Bundle.main.bundleURL.appending(path: "Pictures/\(id).webp") }
 }
 
@@ -44,13 +46,13 @@ enum Catalog {
 /// Ten new pictures that come out on the first day of a month.
 struct Batch: Identifiable, Equatable {
     let id: Int
-    let theme: String
+    let theme: Words
     let starts: Date
     let pictures: [Picture]
 
     /// The first month with new pictures. Batches follow one per month, so add new ones before the last is out.
     private static let first = DateComponents(year: 2027, month: 2, day: 1)
-    private static let themes = ["Hummingbirds", "Orchids", "Butterflies", "Parrots", "Sea creatures", "Mushrooms"]
+    private static let themes: [Words] = ["Hummingbirds", "Orchids", "Butterflies", "Parrots", "Sea creatures", "Mushrooms"]
 
     static let all: [Batch] = {
         let calendar = Calendar(identifier: .gregorian)
@@ -70,5 +72,5 @@ struct Batch: Identifiable, Equatable {
     static func coming(after day: Date) -> [Batch] { all.filter { $0.starts > day } }
 
     /// Such as March 1.
-    var date: String { starts.formatted(.dateTime.month(.wide).day().locale(Locale(identifier: "en_US"))) }
+    var date: String { starts.formatted(.dateTime.month(.wide).day().locale(Facts.locale)) }
 }

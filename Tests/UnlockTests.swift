@@ -90,7 +90,7 @@ final class UnlockTests: XCTestCase {
         XCTAssertTrue(words.contains("nothing was charged"))
         XCTAssertFalse(unlock.isOpen)
         XCTAssertTrue(paid.isEmpty)
-        bank.resetToDefaultState()
+        // Resetting the test store here as well once made the next payment hang for an hour.
         try await bank.setSimulatedError(nil, forAPI: .purchase)
         let again = await unlock.pay()
         XCTAssertEqual(again, .opened)

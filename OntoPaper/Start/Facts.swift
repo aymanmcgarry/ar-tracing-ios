@@ -1,14 +1,23 @@
 import Foundation
 
+/// Text that is shown in the language of the app. Plain String is for text that is already translated, or never is.
+typealias Words = LocalizedStringResource
+
 /// Names, addresses and links in one place.
 enum Facts {
     static let name = "Onto Paper"
     /// What the monthly plan is called.
-    static let plan = "Full Shelf"
+    static var plan: String { String(localized: "Full Shelf") }
     static let terms = URL(string: "https://jobcatcherapp.com/terms")!
     static let privacyPage = URL(string: "https://jobcatcherapp.com/privacy/onto-paper")!
     static let helpPage = URL(string: "https://jobcatcherapp.com/support/onto-paper")!
-    static let mail = URL(string: "mailto:inquiries@jobcatcherapp.com?subject=Onto%20Paper")!
+    static let address = "inquiries@jobcatcherapp.com"
+    static let mail = URL(string: "mailto:\(address)?subject=Onto%20Paper")!
+
+    /// The language the app itself is in, which is not always the phone's.
+    static let language = Bundle.main.preferredLocalizations.first ?? "en"
+    /// For dates, so that they match the words around them.
+    static let locale = Locale(identifier: language == "en" ? "en_US" : language)
 
     static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
 

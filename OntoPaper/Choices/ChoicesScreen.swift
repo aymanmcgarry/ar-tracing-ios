@@ -4,6 +4,7 @@ import SwiftUI
 struct ChoicesScreen: View {
     @Environment(Desk.self) private var desk
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var open
     @State private var page: Page?
     @State private var message: String?
     @State private var showsPay = false
@@ -29,7 +30,7 @@ struct ChoicesScreen: View {
                                     .overlay { if item == choices.guideColor { Circle().stroke(Color.ink, lineWidth: 3).padding(-6) } }
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel(item.name)
+                            .accessibilityLabel(Text(item.name))
                             .accessibilityAddTraits(item == choices.guideColor ? .isSelected : [])
                         }
                     }
@@ -44,15 +45,17 @@ struct ChoicesScreen: View {
                         HStack { Text(Facts.plan); Spacer(); Text(standing).foregroundStyle(Color.quiet).multilineTextAlignment(.trailing) }.font(.strong()).frame(minHeight: 62)
                             .accessibilityElement(children: .combine)
                     } else {
-                        row(Facts.plan, detail: desk.unlock.standing == .paymentTrouble ? standing : desk.unlock.offer.map { "\($0.displayPrice) a month" }) { showsPay = true }
+                        row("Full Shelf", detail: desk.unlock.standing == .paymentTrouble ? standing : desk.unlock.offer.map { String(localized: "\($0.displayPrice) a month") }) { showsPay = true }
                     }
                     if desk.unlock.standing != .none { row("Manage subscription") { managesPlan = true } }
-                    row("Restore subscription") { Task { message = await desk.unlock.restore() ? "Everything is open again." : "No running plan was found for this Apple Account." } }
+                    row("Restore subscription") { Task { message = await desk.unlock.restore() ? String(localized: "Everything is open again.") : String(localized: "No running plan was found for this Apple Account.") } }
                     row("Help") { page = .help }
+                    // Without a mail app on the phone, they at least get the address.
+                    row("Send feedback") { open(Facts.mail) { if !$0 { message = Facts.address } } }
                     row("Privacy: nothing leaves your phone") { page = .privacy }
                 }
                 .padding(.horizontal, 20).background(Color.mist, in: .rect(cornerRadius: 24))
-                Text("\(Facts.name) \(Facts.version)").font(.plain(14)).foregroundStyle(Color.quiet).frame(maxWidth: .infinity)
+                Text(verbatim: "\(Facts.name) \(Facts.version)").font(.plain(14)).foregroundStyle(Color.quiet).frame(maxWidth: .infinity)
             }
             .padding(.horizontal, 20).padding(.top, 22).padding(.bottom, 30)
         }
@@ -73,18 +76,18 @@ struct ChoicesScreen: View {
 
     private var standing: String {
         switch desk.unlock.standing {
-        case .none: "Open"
-        case .renews(let day): "Renews \(short(day))"
-        case .ends(let day): "Open until \(short(day))"
-        case .paymentTrouble: "Payment problem"
+        case .none: String(localized: "Open")
+        case .renews(let day): String(localized: "Renews \(short(day))")
+        case .ends(let day): String(localized: "Open until \(short(day))")
+        case .paymentTrouble: String(localized: "Payment problem")
         }
     }
 
-    private func short(_ day: Date) -> String { day.formatted(.dateTime.month(.abbreviated).day().locale(Locale(identifier: "en_US"))) }
+    private func short(_ day: Date) -> String { day.formatted(.dateTime.month(.abbreviated).day().locale(Facts.locale)) }
 
     private var line: some View { Rectangle().fill(Color.ink.opacity(0.1)).frame(height: 1) }
 
-    private func row(_ name: String, detail: String? = nil, action: @escaping () -> Void) -> some View {
+    private func row(_ name: Words, detail: String? = nil, action: @escaping () -> Void) -> some View {
         VStack(spacing: 0) {
             line
             Button(action: action) {
@@ -101,7 +104,7 @@ struct ChoicesScreen: View {
 }
 
 struct HelpPage: View {
-    private let answers = [
+    private let answers: [(question: Words, answer: Words)] = [
         ("My guide won’t stay on the paper", "The guide stays still on your screen, so the phone has to stay still too. Rest it on something steady. If it gets bumped, tap Line up, or drag the picture back."),
         ("I can’t see the whole page", "Raise the phone a little. On some iPhones you can also tap 1× before you lock the picture, to get a wider view."),
         ("The paper looks blurry", "The phone is too close. Raise it an inch or two, and turn on the light if the room is dark."),
@@ -116,7 +119,7 @@ struct HelpPage: View {
 
     var body: some View {
         TextPage(title: "Help") {
-            ForEach(answers, id: \.0) { question, answer in
+            ForEach(answers, id: \.question.key) { question, answer in
                 VStack(alignment: .leading, spacing: 6) {
                     Text(question).font(.bold(18)).accessibilityAddTraits(.isHeader)
                     Text(answer).font(.plain())
@@ -144,7 +147,7 @@ struct PrivacyPage: View {
 
 private struct TextPage<Content: View>: View {
     @Environment(\.dismiss) private var dismiss
-    let title: String
+    let title: Words
     @ViewBuilder let content: Content
 
     var body: some View {

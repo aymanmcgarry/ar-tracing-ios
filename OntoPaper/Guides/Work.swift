@@ -7,7 +7,13 @@ struct Look: Codable, Equatable {
     enum Style: String, Codable, CaseIterable, Identifiable {
         case photo, shading, lines
         var id: Self { self }
-        var name: String { rawValue.capitalized }
+        var name: Words {
+            switch self {
+            case .photo: "Photo"
+            case .shading: "Shading"
+            case .lines: "Lines"
+            }
+        }
     }
 
     var style = Style.lines

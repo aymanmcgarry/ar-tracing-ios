@@ -1,11 +1,13 @@
 #!/bin/bash
 # Builds the app once, then tests it on each device in PLAN. Runs on GitHub's Mac.
 #   PLAN="iPhone 17 @ 26.2; iPad (A16) @ 26.2 : OntoPaperUITests/TracingStoryTests"
+# LanguageTests get their own build, with the translations that aren't released yet. Put them last.
 # Without names after the colon, everything runs except the 15 minutes of random tapping.
 set -uo pipefail
 export DEVELOPER_DIR=$(ls -d /Applications/Xcode_"${XCODE}".app)
 out=$RUNNER_TEMP/report; mkdir -p "$out"
 common=(-project OntoPaper.xcodeproj -scheme OntoPaper -derivedDataPath "$RUNNER_TEMP/made")
+leaveout=(-skip-testing:OntoPaperUITests/RandomTapsTests -skip-testing:OntoPaperUITests/LanguageTests)
 xcrun simctl list runtimes > "$out/simulators.txt"
 xcodegen generate
 if ! xcodebuild build-for-testing "${common[@]}" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO > "$out/build.log" 2>&1; then
@@ -25,9 +27,15 @@ while IFS= read -r line; do
   name=${kind//[^A-Za-z0-9]/}-$ios
   phone=$(xcrun simctl create "$name" "$kind" "com.apple.CoreSimulator.SimRuntime.iOS-${ios//./-}") || { echo "no $kind with iOS $ios"; bad=1; continue; }
   picks=(); for t in $tests; do picks+=("-only-testing:$t"); done
-  [[ -z ${tests// } ]] && picks=(-skip-testing:OntoPaperUITests/RandomTapsTests)
+  [[ -z ${tests// } ]] && picks=("${leaveout[@]}")
   echo "== $kind, iOS $ios"
-  xcodebuild test-without-building "${common[@]}" -destination "id=$phone" "${picks[@]}" -resultBundlePath "$RUNNER_TEMP/$name.xcresult" > "$out/$name.log" 2>&1 || bad=1
+  if [[ $tests == *LanguageTests* && ! -d $RUNNER_TEMP/languages ]]; then
+    xcodegen generate --spec project-languages.yml
+    common=(-project OntoPaper.xcodeproj -scheme OntoPaper -derivedDataPath "$RUNNER_TEMP/languages")
+    xcodebuild build-for-testing "${common[@]}" -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO > "$out/languages.log" 2>&1 \
+      || { grep -E 'error:' "$out/languages.log" | sort -u; exit 1; }
+  fi
+  xcodebuild test-without-building "${common[@]}" -destination "id=$phone" "${picks[@]}" -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 -resultBundlePath "$RUNNER_TEMP/$name.xcresult" > "$out/$name.log" 2>&1 || bad=1
   grep -E ' error: |^Test Case .*(passed|failed|skipped)' "$out/$name.log"
   xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$name.xcresult" --output-path "$RUNNER_TEMP/$name" > /dev/null
   mkdir -p "$out/$name"

@@ -80,17 +80,17 @@ final class Unlock {
 
     func pay() async -> Answer {
         await askPrice()
-        guard let offer else { return .problem("The App Store can’t be reached. Check your connection and try again.") }
+        guard let offer else { return .problem(String(localized: "The App Store can’t be reached. Check your connection and try again.")) }
         let reply: Product.PurchaseResult
         do { reply = try await offer.purchase() } catch StoreKitError.userCancelled { return .changedMind } catch {
-            return .problem("The payment didn’t go through, and nothing was charged. Please try again.")
+            return .problem(String(localized: "The payment didn’t go through, and nothing was charged. Please try again."))
         }
         if case .pending = reply { return .needsApproval }
         guard case .success(let signed) = reply else { return .changedMind }
-        guard let receipt = try? signed.payloadValue else { return .problem("Apple couldn’t confirm the payment yet. Try Restore in a minute.") }
+        guard let receipt = try? signed.payloadValue else { return .problem(String(localized: "Apple couldn’t confirm the payment yet. Try Restore in a minute.")) }
         await receipt.finish()
         await look()
-        return isOpen ? .opened : .problem("Apple is still confirming the payment. Try Restore in a minute.")
+        return isOpen ? .opened : .problem(String(localized: "Apple is still confirming the payment. Try Restore in a minute."))
     }
 
     /// For a new phone, or after deleting the app.

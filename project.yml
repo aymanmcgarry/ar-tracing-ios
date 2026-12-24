@@ -52,7 +52,7 @@ targets:
   OntoPaperUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests, { path: OntoPaper.storekit, buildPhase: resources }]
+    sources: [UITests, { path: Translations, type: folder, buildPhase: resources }, { path: OntoPaper.storekit, buildPhase: resources }]
     dependencies: [{ target: OntoPaper }]
     settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
 schemes:

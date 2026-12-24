@@ -33,10 +33,10 @@ struct TraceScreen: View {
                 if desk.isRecording { filming.padding(.top, 10).transition(.opacity) }
                 Spacer()
                 if isPlacing, desk.camera.seesWider, desk.camera.status == .live {
-                    Button(desk.camera.isWide ? "0.5×" : "1×") { withAnimation { desk.camera.switchView() } }
+                    Button { withAnimation { desk.camera.switchView() } } label: { Text(verbatim: desk.camera.isWide ? "0.5×" : "1×") }
                         .font(.bold(16)).foregroundStyle(.white).frame(width: 52, height: 44).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
                         .buttonStyle(.plain).padding(.bottom, 12)
-                        .accessibilityLabel(desk.camera.isWide ? "Closer view" : "Wider view, shows more paper")
+                        .accessibilityLabel(desk.camera.isWide ? Text("Closer view") : Text("Wider view, shows more paper"))
                 }
                 bottom
             }
@@ -68,7 +68,7 @@ struct TraceScreen: View {
             .position(work.placement.center(in: screen))
             .accessibilityElement()
             .accessibilityLabel("Guide picture, \(work.title)")
-            .accessibilityHint(isPlacing ? "Swipe up or down to resize" : "")
+            .accessibilityHint(isPlacing ? Text("Swipe up or down to resize") : Text(verbatim: ""))
             .accessibilityAdjustableAction { way in
                 if isPlacing { resize(work, to: work.placement.scale * (way == .increment ? 1.1 : 1 / 1.1)) }
             }
@@ -159,8 +159,8 @@ struct TraceScreen: View {
         }
     }
 
-    private func pill(_ icon: String, _ text: String) -> some View {
-        Label(text, systemImage: icon).font(.bold(16)).foregroundStyle(Color.ink).lineLimit(1)
+    private func pill(_ icon: String, _ text: Words) -> some View {
+        Label { Text(text) } icon: { Image(systemName: icon) }.font(.bold(16)).foregroundStyle(Color.ink).lineLimit(1)
             .padding(.leading, 14).padding(.trailing, 18).frame(minHeight: 44).background(.white, in: .capsule)
     }
 
@@ -201,7 +201,7 @@ struct TraceScreen: View {
                     .contentShape(.capsule)
                     .gesture(DragGesture(minimumDistance: 0).onChanged { _ in isPeeking = true }.onEnded { _ in isPeeking = false })
                     .accessibilityElement(children: .ignore)
-                    .accessibilityAddTraits(.isButton).accessibilityLabel(isPeeking ? "Show the guide" : "Hide the guide")
+                    .accessibilityAddTraits(.isButton).accessibilityLabel(isPeeking ? Text("Show the guide") : Text("Hide the guide"))
                     .accessibilityAction { isPeeking.toggle() }
                     .accessibilityIdentifier("peek")
                 Button { Task { await desk.finish() } } label: { if desk.isFinishing { ProgressView().tint(Color.ink) } else { Text("Finish") } }

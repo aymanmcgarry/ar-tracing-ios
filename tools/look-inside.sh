@@ -17,6 +17,8 @@ ok "only Apple's own frameworks: $kits"
 if grep -rniE 'example\.com|lorem|TODO|FIXME' OntoPaper --include='*.swift'; then no "a placeholder is left"; else ok "no placeholders"; fi
 if grep -rnE '\$[0-9]+|4\.99' OntoPaper --include='*.swift' | grep -vE '\$0'; then no "a price is typed into the app"; else ok "no price typed into the app"; fi
 
+python3 tools/words.py || bad=1
+
 app=${1:-}
 if [[ -n $app ]]; then
   for word in freshStart cameraRefused DEMO_PAPER DEMO_PHOTO DEMO_DAY PretendPaper example.com; do
@@ -25,6 +27,8 @@ if [[ -n $app ]]; then
   if find "$app" -name '*.storekit' -o -name 'paper.jpg' -o -name 'cat.png' -o -name '*.xctest' | grep .; then no "test files are in the finished app"; else ok "no test files"; fi
   [[ -d $app/Frameworks ]] && ls "$app/Frameworks" && no "it carries other frameworks"
   [[ -f $app/PrivacyInfo.xcprivacy ]] && ok "privacy file is inside" || no "privacy file is missing"
+  # Translations wait until a fluent reader has checked them and the English page does well.
+  if find "$app" -name '*.lproj' ! -name 'en.lproj' ! -name 'Base.lproj' | grep .; then no "unreleased languages are in the finished app"; else ok "only English"; fi
   # Every link in the app has to open.
   for link in $(grep -oE 'https://[^"]+' OntoPaper/Start/Facts.swift); do
     if curl -sfL -o /dev/null --max-time 30 "$link"; then ok "opens: $link"; else no "doesn't open: $link"; fi

@@ -5,7 +5,10 @@ import XCTest
 /// Uses the app from start to end, the way someone at a kitchen table would, and photographs each step.
 final class TracingStoryTests: HandsOnTests {
     /// A built-in picture from the first open to a saved drawing, stopping halfway to come back later.
-    func testFirstDrawing() {
+    /// The page with the price comes up by itself once: after that first drawing, and never again.
+    func testFirstDrawing() throws {
+        let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.clearTransactions()
         launch()
         XCTAssertTrue(app.buttons["Choose a picture"].waitForExistence(timeout: 12))
         shoot("01-welcome")
@@ -52,8 +55,34 @@ final class TracingStoryTests: HandsOnTests {
         answerApple("Allow")
         XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 12))
         tap("Done")
+        see("What will you trace next?")
+        XCTAssertTrue(app.buttons["Close"].isHittable, "nobody has to look for the way out")
+        shoot("37-price-once")
+        tap("Close")
+        see("You drew that")
+        tap("Done")
         see("Pictures")
         XCTAssertFalse(app.staticTexts["Keep going"].exists, "a finished drawing is no longer waiting")
+        app.terminate()
+        launch(again: true)
+        putOnPaper("Amaryllis")
+        tap("Lock it here")
+        tap("Finish")
+        see("You drew that")
+        tap("Done")
+        see("Pictures")
+        XCTAssertFalse(app.staticTexts["What will you trace next?"].exists)
+    }
+
+    /// Someone new gets a picture onto their paper within two minutes, waiting included.
+    func testAPictureIsOnThePaperWithinTwoMinutes() {
+        let began = Date.now
+        launch()
+        tap("Choose a picture")
+        putOnPaper("Amaryllis")
+        tap("Lock it here")
+        XCTAssertTrue(app.buttons["Finish"].waitForExistence(timeout: 8))
+        XCTAssertLessThan(Date.now.timeIntervalSince(began), 120)
     }
 
     /// The paper is knocked. Line up has to put the guide back over it.
@@ -178,6 +207,7 @@ final class TracingStoryTests: HandsOnTests {
         tap("Settings")
         see("Guide color")
         shoot("21-settings")
+        XCTAssertTrue(app.buttons["Send feedback"].exists)
         tap("Help")
         shoot("22-help")
         tap("Close")

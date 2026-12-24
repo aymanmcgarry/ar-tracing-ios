@@ -7,7 +7,7 @@ import UIKit
 @Observable
 final class Desk {
     enum Screen: Equatable { case welcome, pictures, look, stand, cameraOff, trace, finished }
-    enum LockedBy: Identifiable { case photo, picture, settings; var id: Self { self } }
+    enum LockedBy: Identifiable { case photo, picture, settings, finished; var id: Self { self } }
     enum Tracing: Equatable { case placing, locked, moved, liningUp }
 
     struct Drawing {
@@ -76,7 +76,8 @@ final class Desk {
         }
     }
 
-    func say(_ text: String) {
+    func say(_ words: Words) {
+        let text = String(localized: words)
         noteTimer?.cancel()
         withAnimation { note = text }
         UIAccessibility.post(notification: .announcement, argument: text)
@@ -95,7 +96,7 @@ final class Desk {
 
     func choose(_ picture: Picture) {
         guard let image = PictureLoader.image(at: picture.file) else { say("That picture couldn’t be opened."); return }
-        let work = Work(source: .picture(picture.id), title: picture.name, original: image, cutOut: nil)
+        let work = Work(source: .picture(picture.id), title: picture.title, original: image, cutOut: nil)
         begin(work, isOpen: picture.free || unlock.isOpen, reason: .picture)
     }
 
@@ -124,7 +125,7 @@ final class Desk {
         let cutOut = image.isCutOut ? image : await Subject.cutOut(of: image)
         var look = Look()
         look.removesBackground = cutOut != nil
-        let work = Work(source: .photo(fingerprint: mark), title: "My photo", original: image, cutOut: cutOut, look: look)
+        let work = Work(source: .photo(fingerprint: mark), title: String(localized: "My photo"), original: image, cutOut: cutOut, look: look)
         begin(work, isOpen: unlock.isOpen || allowance.allows(mark), reason: .photo)
     }
 
@@ -160,9 +161,9 @@ final class Desk {
     func unlockClosed() {
         let reason = lockedBy
         lockedBy = nil
-        guard let reason, reason != .settings else { return }
-        guard unlock.isOpen, work != nil else { return }
-        go(.look)
+        guard let reason, reason != .settings, unlock.isOpen, work != nil else { return }
+        // After a finished drawing they stay with it.
+        if reason != .finished { go(.look) }
         say("Everything is open. Thank you.")
     }
 
@@ -266,7 +267,7 @@ final class Desk {
         startRecording()
     }
 
-    func dragInstead(because reason: String? = nil) {
+    func dragInstead(because reason: Words? = nil) {
         liftLock()
         if let reason { say(reason) }
     }
@@ -332,6 +333,8 @@ final class Desk {
         drawing = Drawing(page: UIImage(cgImage: page), film: film, filmSeconds: seconds, minutes: minutes)
         camera.turnOff()
         go(.finished)
+        // So that the price is there when they leave.
+        Task { await unlock.askPrice() }
     }
 
     func keepDrawing() {
@@ -339,9 +342,19 @@ final class Desk {
         openCamera()
     }
 
-    func done() {
+    /// Leaves the finished drawing. The very first time, the page with the price comes up instead, once and never again:
+    /// not for someone who has the plan or saw that page before, and not without a price to show.
+    /// Closing it leads back to the drawing. Returns false then.
+    @discardableResult
+    func done() -> Bool {
+        if !choices.sawPrice, !unlock.isOpen, unlock.offer != nil {
+            choices.sawPrice = true
+            lockedBy = .finished
+            return false
+        }
         if let work { drafts.remove(work.id) }
         backToPictures()
+        return true
     }
 
     func saveDrawing() async throws {

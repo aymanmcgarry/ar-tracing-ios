@@ -29,7 +29,7 @@ final class AppTests: XCTestCase {
     func testTenNewPicturesComeOutOnTheFirstOfEveryMonth() {
         XCTAssertGreaterThanOrEqual(Batch.all.count, 6)
         for batch in Batch.all {
-            XCTAssertEqual(batch.pictures.count, 10, batch.theme)
+            XCTAssertEqual(batch.pictures.count, 10, batch.theme.key)
             XCTAssertEqual(Calendar(identifier: .gregorian).component(.day, from: batch.starts), 1)
             XCTAssertEqual(Catalog.shelf(on: batch.starts).count, 120 + batch.id * 10)
             XCTAssertEqual(Catalog.shelf(on: batch.starts - 1).count, 110 + batch.id * 10, "not a second early")
@@ -44,8 +44,8 @@ final class AppTests: XCTestCase {
     func testTheListSaysWhatIsNewAndWhatComes() {
         XCTAssertNil(Batch.new(on: day("2027-01-15")))
         XCTAssertEqual(Batch.coming(after: day("2027-01-15")).count, Batch.all.count)
-        XCTAssertEqual(Batch.new(on: day("2027-03-01"))?.theme, "Orchids")
-        XCTAssertEqual(Batch.coming(after: day("2027-03-01")).first?.theme, "Butterflies")
+        XCTAssertEqual(Batch.new(on: day("2027-03-01"))?.theme.key, "Orchids")
+        XCTAssertEqual(Batch.coming(after: day("2027-03-01")).first?.theme.key, "Butterflies")
     }
 
     /// Subscribers are promised ten new pictures every month. When this fails, the next update has to bring more.

@@ -35,6 +35,16 @@ struct Lens: @unchecked Sendable {
         }
     }
 
+    /// Fewer pictures a second keep the phone cooler and the battery fuller. The paper lies still, so 15 are enough.
+    func rest(_ isResting: Bool) {
+        adjust { device in
+            let pace = CMTime(value: 1, timescale: 15)
+            let isPossible = device.activeFormat.videoSupportedFrameRateRanges.contains { $0.minFrameRate <= 15 && $0.maxFrameRate >= 15 }
+            device.activeVideoMinFrameDuration = isResting && isPossible ? pace : .invalid
+            device.activeVideoMaxFrameDuration = isResting && isPossible ? pace : .invalid
+        }
+    }
+
     private func adjust(_ change: (AVCaptureDevice) -> Void) {
         do {
             try device.lockForConfiguration()

@@ -7,10 +7,30 @@ class HandsOnTests: XCTestCase {
     /// The app thinks it is this day, so that the pictures of the month don't depend on when the tests run.
     var day = "2027-03-10"
 
+    /// The tests are written in English. In another language they look for the translated words.
+    var language: String?
+    private lazy var words: [String: String] = ["Pictures", "Localizable"].reduce(into: [:]) { all, table in
+        guard let language, let folder = Bundle(for: HandsOnTests.self).url(forResource: "Translations", withExtension: nil),
+              let file = try? String(contentsOf: folder.appending(path: "\(language).lproj/\(table).strings"), encoding: .utf8),
+              let read = file.propertyListFromStringsFileFormat() else { return }
+        all.merge(read) { $1 }
+    }
+
+    func said(_ text: String) -> String {
+        guard language != nil else { return text }
+        if let whole = words[text] { return whole }
+        for verb in ["Continue", "Remove"] where text.hasPrefix(verb + " ") {
+            if let pattern = words[verb + " %@"] { return pattern.replacingOccurrences(of: "%@", with: said(String(text.dropFirst(verb.count + 1)))) }
+        }
+        XCTFail("no \(language ?? "") words for \(text)")
+        return text
+    }
+
     override func setUpWithError() throws { continueAfterFailure = false }
 
     func launch(again: Bool = false) {
         app.launchArguments = again ? switches.filter { $0 != "-freshStart" } : switches
+        if let language { app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")] }
         let given = ProcessInfo.processInfo.environment
         app.launchEnvironment = given.filter { $0.key.hasPrefix("DEMO_") }
         app.launchEnvironment["DEMO_DAY"] = day
@@ -25,14 +45,16 @@ class HandsOnTests: XCTestCase {
         add(picture)
     }
 
-    func tap(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
+    func tap(_ english: String, file: StaticString = #filePath, line: UInt = #line) {
+        let name = said(english)
         XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: 12), "no button called \(name)", file: file, line: line)
         // A page on top of another can have the same button, such as Close.
         let button = app.buttons.matching(identifier: name).allElementsBoundByIndex.last { $0.isHittable }
         (button ?? app.buttons[name].firstMatch).tap()
     }
 
-    func see(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
+    func see(_ english: String, file: StaticString = #filePath, line: UInt = #line) {
+        let text = said(english)
         XCTAssertTrue(app.staticTexts[text].firstMatch.waitForExistence(timeout: 12), "can't see \(text)", file: file, line: line)
     }
 
@@ -42,21 +64,102 @@ class HandsOnTests: XCTestCase {
         if answer.waitForExistence(timeout: 5) { answer.tap() }
     }
 
-    func buttons(starting words: String) -> XCUIElement { app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", words)).firstMatch }
-    var lockedPicture: XCUIElement { app.buttons.matching(NSPredicate(format: "label ENDSWITH ', locked'")).firstMatch }
+    func buttons(starting words: String) -> XCUIElement { app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", said(words))).firstMatch }
+    var lockedPicture: XCUIElement { app.buttons.matching(NSPredicate(format: "label ENDSWITH %@", said("%@, locked").replacingOccurrences(of: "%@", with: ""))).firstMatch }
     var guide: XCUIElement { app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Guide picture'")).firstMatch }
 
     /// From the pictures to the camera, with the guide not locked yet.
     func putOnPaper(_ picture: String) {
         tap(picture)
         tap("Put it on my paper")
-        if app.buttons["Continue"].waitForExistence(timeout: 3) { tap("Continue") }
-        XCTAssertTrue(app.buttons["Lock it here"].waitForExistence(timeout: 8))
+        if app.buttons[said("Continue")].waitForExistence(timeout: 3) { tap("Continue") }
+        XCTAssertTrue(app.buttons[said("Lock it here")].waitForExistence(timeout: 8))
     }
 
     func open() {
         launch()
         tap("Choose a picture")
         see("Pictures")
+    }
+}
+
+extension HandsOnTests {
+    /// Goes past every screen, one after the other.
+    func visitAll(_ look: (String) throws -> Void) rethrows {
+        launch()
+        XCTAssertTrue(app.buttons[said("Choose a picture")].waitForExistence(timeout: 12))
+        try look("welcome")
+        tap("Choose a picture")
+        see("Pictures")
+        sleep(1)
+        try look("pictures")
+        buttons(starting: "New this month").tap()
+        see("New every month")
+        sleep(1)
+        try look("months")
+        tap("Close")
+        for _ in 0..<8 where !(lockedPicture.exists && lockedPicture.isHittable) { app.swipeUp(velocity: .slow) }
+        lockedPicture.tap()
+        see("This one is ready to trace")
+        try look("paid")
+        tap("Not now")
+        for _ in 0..<8 where !app.buttons[said("Settings")].isHittable { app.swipeDown() }
+        tap("Settings")
+        see("Guide color")
+        try look("settings")
+        for (row, page) in [("Help", "help"), ("Privacy: nothing leaves your phone", "privacy")] {
+            reach(row)
+            tap(row)
+            sleep(1)
+            try look(page)
+            tap("Close")
+        }
+        for _ in 0..<4 where !app.buttons[said("Close")].isHittable { app.swipeDown() }
+        tap("Close")
+        reach("Amaryllis")
+        tap("Amaryllis")
+        XCTAssertTrue(app.buttons[said("Put it on my paper")].waitForExistence(timeout: 8))
+        sleep(1)
+        try look("look")
+        tap("Put it on my paper")
+        see("Rest your phone above the paper")
+        try look("stand")
+        tap("Continue")
+        XCTAssertTrue(app.buttons[said("Lock it here")].waitForExistence(timeout: 8))
+        try look("place")
+        tap("Lock it here")
+        sleep(2)
+        try look("locked")
+        tap("Back")
+        see("Keep going")
+        try look("keep-going")
+        tap("Continue Amaryllis")
+        tap("Lock it here")
+        tap("Finish")
+        see("You drew that")
+        try look("finished")
+        app.terminate()
+
+        switches = ["-freshStart", "-bump"]
+        open()
+        reach("Amaryllis")
+        putOnPaper("Amaryllis")
+        tap("Lock it here")
+        see("Your phone moved a little")
+        try look("moved")
+        app.terminate()
+
+        switches = ["-freshStart", "-cameraRefused"]
+        open()
+        reach("Amaryllis")
+        tap("Amaryllis")
+        tap("Put it on my paper")
+        tap("Continue")
+        see("The camera is off")
+        try look("camera-off")
+    }
+
+    private func reach(_ name: String) {
+        for _ in 0..<8 where !(app.buttons[said(name)].firstMatch.exists && app.buttons[said(name)].firstMatch.isHittable) { app.swipeUp(velocity: .slow) }
     }
 }

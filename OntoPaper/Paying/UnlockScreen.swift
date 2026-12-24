@@ -16,11 +16,11 @@ struct UnlockScreen: View {
             hero.frame(minHeight: 120, maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 12) {
                 Text(headline).font(.title(34)).lineSpacing(-3).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-                if reason == .photo { Text("Your 3 free photos are used.").font(.plain()).foregroundStyle(Color.pale) }
+                if let reward { Text(reward).font(.plain()).foregroundStyle(Color.pale).fixedSize(horizontal: false, vertical: true) }
                 plan
                 Button { Task { await buy() } } label: { if let buttonText, !isPaying { Text(buttonText) } else { ProgressView().tint(.white) } }
                     .buttonStyle(.pill).disabled(isPaying).accessibilityIdentifier("buy")
-                Text(desk.unlock.isOutOfReach ? "The App Store can’t be reached. Check your connection." : "Renews every month until you cancel.")
+                (desk.unlock.isOutOfReach ? Text("The App Store can’t be reached. Check your connection.") : Text("Renews every month until you cancel."))
                     .font(.strong(15)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 12) { smallButtons(Spacer(minLength: 0)) }
@@ -37,6 +37,7 @@ struct UnlockScreen: View {
         .alert(answer ?? "", isPresented: Binding(get: { answer != nil }, set: { if !$0 { answer = nil } })) { Button("OK") {} }
         .sheet(isPresented: $readsPrivacy) { PrivacyPage() }
         .task { await desk.unlock.askPrice() }
+        .onChange(of: desk.unlock.offer != nil, initial: true) { _, isKnown in if isKnown { desk.choices.sawPrice = true } }
         // Also when a parent approves it, or it was bought on another phone.
         .onChange(of: desk.unlock.isOpen) { if desk.unlock.isOpen { close() } }
     }
@@ -51,17 +52,35 @@ struct UnlockScreen: View {
         Button { readsPrivacy = true } label: { small("Privacy") }
     }
 
-    private func small(_ name: String) -> some View { Text(name).fixedSize().frame(minWidth: 44, minHeight: 44).contentShape(.rect) }
+    private func small(_ name: Words) -> some View { Text(name).fixedSize().frame(minWidth: 44, minHeight: 44).contentShape(.rect) }
 
-    private var headline: String {
-        reason == .settings ? "Trace anything you like" : "This one is ready to trace"
+    private var headline: Words {
+        switch reason {
+        case .photo, .picture: "This one is ready to trace"
+        case .settings: "Trace anything you like"
+        case .finished: "What will you trace next?"
+        }
+    }
+
+    /// What someone gets out of it, not a list of features.
+    private var reward: Words? {
+        switch reason {
+        case .photo: "Your 3 free photos are used."
+        case .finished: "Any photo you love can become a drawing by your own hand."
+        case .picture, .settings: nil
+        }
+    }
+
+    private var gifts: [String] {
+        [String(localized: "All \(Catalog.shelf(on: desk.today).count) pictures"), String(localized: "10 new pictures every month"),
+         String(localized: "As many of your own photos as you like")]
     }
 
     /// The plan on a label, like the ones in a plant collection: its name, what is in it, and the price.
     private var plan: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(Facts.plan).font(.bold(18)).accessibilityAddTraits(.isHeader)
-            ForEach(["All \(Catalog.shelf(on: desk.today).count) pictures", "10 new pictures every month", "As many of your own photos as you like"], id: \.self) { gift in
+            ForEach(gifts, id: \.self) { gift in
                 HStack(alignment: .firstTextBaseline, spacing: 9) {
                     Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.hot).accessibilityHidden(true)
                     Text(gift).font(.strong(16)).fixedSize(horizontal: false, vertical: true)
@@ -87,7 +106,7 @@ struct UnlockScreen: View {
     }
 
     /// Nil while the price is on its way. Nobody is asked to pay before they have seen it.
-    private var buttonText: String? {
+    private var buttonText: Words? {
         if desk.unlock.offer != nil { return "Subscribe" }
         return desk.unlock.isOutOfReach ? "Try again" : nil
     }
@@ -120,7 +139,7 @@ struct UnlockScreen: View {
         guard desk.unlock.offer != nil else { return await desk.unlock.askPrice() }
         switch await desk.unlock.pay() {
         case .opened, .changedMind: break
-        case .needsApproval: answer = "This plan is waiting for approval. Everything opens by itself once it is approved."
+        case .needsApproval: answer = String(localized: "This plan is waiting for approval. Everything opens by itself once it is approved.")
         case .problem(let reason): answer = reason
         }
     }
@@ -128,6 +147,6 @@ struct UnlockScreen: View {
     private func restore() async {
         isPaying = true
         defer { isPaying = false }
-        if await !desk.unlock.restore() { answer = "No running plan was found for this Apple Account." }
+        if await !desk.unlock.restore() { answer = String(localized: "No running plan was found for this Apple Account.") }
     }
 }

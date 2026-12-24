@@ -7,6 +7,7 @@ struct FinishedScreen: View {
     @Environment(\.requestReview) private var askForStars
     @State private var isSaving = false
     @State private var isSaved = false
+    @State private var sawPriceHere = false
     @State private var film: AVPlayer?
 
     var body: some View {
@@ -40,7 +41,7 @@ struct FinishedScreen: View {
                         if isSaving { ProgressView().tint(Color.ink) } else if isSaved { Label("Saved", systemImage: "checkmark") } else { Text("Save") }
                     }
                     .buttonStyle(.pill(.white, .ink)).disabled(isSaving || isSaved)
-                    ShareLink(items: [ShareItem(image: drawing.page)], preview: { SharePreview("My drawing", image: Image(uiImage: $0.image)) }) { Text("Share") }
+                    ShareLink(items: [ShareItem(image: drawing.page)], preview: { SharePreview(Text("My drawing"), image: Image(uiImage: $0.image)) }) { Text("Share") }
                         .buttonStyle(.pill(.ink, .white))
                 }
                 .padding(.top, 4)
@@ -59,8 +60,8 @@ struct FinishedScreen: View {
             Image(systemName: "play.fill").font(.system(size: 24)).foregroundStyle(Color.hot).frame(width: 58, height: 58).background(.white, in: .rect(cornerRadius: 16))
             VStack(alignment: .leading, spacing: 2) {
                 let seconds = max(1, Int(drawing.filmSeconds.rounded()))
-                Text("Time-lapse, \(seconds) second\(seconds == 1 ? "" : "s")").font(.bold())
-                Text("\(drawing.minutes) minute\(drawing.minutes == 1 ? "" : "s") of drawing").font(.plain(14))
+                (seconds == 1 ? Text("Time-lapse, 1 second") : Text("Time-lapse, \(seconds) seconds")).font(.bold())
+                (drawing.minutes == 1 ? Text("1 minute of drawing") : Text("\(drawing.minutes) minutes of drawing")).font(.plain(14))
             }
             Spacer()
         }
@@ -70,10 +71,11 @@ struct FinishedScreen: View {
     }
 
     /// Someone who just kept a drawing is a good person to ask. Apple shows its own question, three times a year at most.
+    /// Never after the page with the price: one question is enough.
     private func leave() {
-        desk.done()
+        guard desk.done() else { sawPriceHere = true; return }
         #if !targetEnvironment(simulator)
-        if isSaved { askForStars() }
+        if isSaved, !sawPriceHere { askForStars() }
         #endif
     }
 
