@@ -1,0 +1,1097 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OntoPaper.xcodeproj -scheme OntoPaper -derivedDataPath /Users/runner/work/_temp/made -destination id=24F79AEF-CCF4-4B3F-815A-B51EEF2D5F64 -resultBundlePath /Users/runner/work/_temp/iPhone17.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/iPhone17.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:24F79AEF-CCF4-4B3F-815A-B51EEF2D5F64, OS:26.2, name:iPhone17 }
+{ platform:iOS Simulator, arch:x86_64, id:24F79AEF-CCF4-4B3F-815A-B51EEF2D5F64, OS:26.2, name:iPhone17 }
+2026-12-24 10:30:35.618413+0000 OntoPaper[6252:22699] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-24 10:30:35.621000+0000 OntoPaper[6252:22699] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-24 10:30:35.621223+0000 OntoPaper[6252:22699] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-24 10:30:35.621364+0000 OntoPaper[6252:22699] [] (Fig) signalled err=-12710 at <>:601
+2026-12-24 10:30:35.621979+0000 OntoPaper[6252:22699] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-24 10:30:35.622091+0000 OntoPaper[6252:22699] [] (Fig) signalled err=-12710 at <>:601
+2026-12-24 10:30:35.622264+0000 OntoPaper[6252:22699] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-24 10:30:35.622359+0000 OntoPaper[6252:22699] [] (Fig) signalled err=-12710 at <>:601
+2026-12-24 10:30:35.622737+0000 OntoPaper[6252:22699] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-24 10:30:35.623217+0000 OntoPaper[6252:22699] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-24 10:30:35.773534+0000 OntoPaper[6252:23703] [Generic_deprecated] could not read user kCFPreferencesCurrentUser uid/gid
+2026-12-24 10:30:35.776307+0000 OntoPaper[6252:23703] [Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x600000c1a8b0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+Test Suite 'All tests' started at 2026-12-24 10:30:49.196.
+Test Suite 'OntoPaperTests.xctest' started at 2026-12-24 10:30:49.198.
+Test Suite 'AppTests' started at 2026-12-24 10:30:49.198.
+Test Case '-[OntoPaperTests.AppTests testCatalogIsWhatThePaidScreenPromises]' started.
+Test Case '-[OntoPaperTests.AppTests testCatalogIsWhatThePaidScreenPromises]' passed (0.004 seconds).
+Test Case '-[OntoPaperTests.AppTests testDraftComesBackAsItWas]' started.
+Test Case '-[OntoPaperTests.AppTests testDraftComesBackAsItWas]' passed (0.153 seconds).
+Test Case '-[OntoPaperTests.AppTests testEveryPictureOpensAndIsCutOut]' started.
+Test Case '-[OntoPaperTests.AppTests testEveryPictureOpensAndIsCutOut]' passed (3.146 seconds).
+Test Case '-[OntoPaperTests.AppTests testGuidesAreMadeInTime]' started.
+Test Case '-[OntoPaperTests.AppTests testGuidesAreMadeInTime]' passed (0.332 seconds).
+Test Case '-[OntoPaperTests.AppTests testLineUpFindsHowThePaperMoved]' started.
+Test Case '-[OntoPaperTests.AppTests testLineUpFindsHowThePaperMoved]' passed (0.074 seconds).
+Test Case '-[OntoPaperTests.AppTests testLineUpSaysSoWhenItCannotMatch]' started.
+2026-12-24 10:30:53.024630+0000 OntoPaper[6252:23756] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-24 10:30:53.024948+0000 OntoPaper[6252:23756] Errors found! Invalidating cache...
+2026-12-24 10:30:53.468234+0000 OntoPaper[6252:23756] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-24 10:30:53.468436+0000 OntoPaper[6252:23756] Errors found! Invalidating cache...
+Test Case '-[OntoPaperTests.AppTests testLineUpSaysSoWhenItCannotMatch]' passed (6.921 seconds).
+Test Case '-[OntoPaperTests.AppTests testPageIsCutOutOfThePhoto]' started.
+Test Case '-[OntoPaperTests.AppTests testPageIsCutOutOfThePhoto]' passed (1.611 seconds).
+Test Case '-[OntoPaperTests.AppTests testThreePhotosAreFreeAndTheSameOneCountsOnce]' started.
+Test Case '-[OntoPaperTests.AppTests testThreePhotosAreFreeAndTheSameOneCountsOnce]' passed (0.005 seconds).
+Test Case '-[OntoPaperTests.AppTests testTimeLapseKeepsOneFrameEveryTwoSecondsAndJoins]' started.
+2026-12-24 10:31:01.488972+0000 OntoPaper[6252:22699] [] (Fig) signalled err=0 at <>:85
+Test Case '-[OntoPaperTests.AppTests testTimeLapseKeepsOneFrameEveryTwoSecondsAndJoins]' passed (10.932 seconds).
+Test Suite 'AppTests' passed at 2026-12-24 10:31:12.384.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 23.178 (23.186) seconds
+Test Suite 'BumpDetectorTests' started at 2026-12-24 10:31:12.386.
+Test Case '-[OntoPaperTests.BumpDetectorTests testAKnockIsReportedOnceItIsStill]' started.
+Test Case '-[OntoPaperTests.BumpDetectorTests testAKnockIsReportedOnceItIsStill]' passed (0.003 seconds).
+Test Case '-[OntoPaperTests.BumpDetectorTests testASlowSlideIsAlsoReported]' started.
+Test Case '-[OntoPaperTests.BumpDetectorTests testASlowSlideIsAlsoReported]' passed (0.002 seconds).
+Test Case '-[OntoPaperTests.BumpDetectorTests testDrawingAndTappingStayQuiet]' started.
+Test Case '-[OntoPaperTests.BumpDetectorTests testDrawingAndTappingStayQuiet]' passed (0.014 seconds).
+Test Case '-[OntoPaperTests.BumpDetectorTests testNothingWhileItKeepsMoving]' started.
+Test Case '-[OntoPaperTests.BumpDetectorTests testNothingWhileItKeepsMoving]' passed (0.001 seconds).
+Test Suite 'BumpDetectorTests' passed at 2026-12-24 10:31:12.483.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.020 (0.097) seconds
+Test Suite 'LineArtTests' started at 2026-12-24 10:31:12.484.
+Test Case '-[OntoPaperTests.LineArtTests testLinesFollowTheEdgeAndLeaveTheRestEmpty]' started.
+Test Case '-[OntoPaperTests.LineArtTests testLinesFollowTheEdgeAndLeaveTheRestEmpty]' passed (0.037 seconds).
+Test Case '-[OntoPaperTests.LineArtTests testMoreDetailBringsOutFaintMarks]' started.
+Test Case '-[OntoPaperTests.LineArtTests testMoreDetailBringsOutFaintMarks]' passed (0.120 seconds).
+Test Case '-[OntoPaperTests.LineArtTests testTinyAndBlankPicturesDoNotCrash]' started.
+Test Case '-[OntoPaperTests.LineArtTests testTinyAndBlankPicturesDoNotCrash]' passed (0.001 seconds).
+Test Suite 'LineArtTests' passed at 2026-12-24 10:31:12.644.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.158 (0.161) seconds
+Test Suite 'PlacementTests' started at 2026-12-24 10:31:12.644.
+Test Case '-[OntoPaperTests.PlacementTests testFittingFindsAMoveTurnAndResize]' started.
+Test Case '-[OntoPaperTests.PlacementTests testFittingFindsAMoveTurnAndResize]' passed (0.001 seconds).
+Test Case '-[OntoPaperTests.PlacementTests testFittingNeedsDifferentPoints]' started.
+Test Case '-[OntoPaperTests.PlacementTests testFittingNeedsDifferentPoints]' passed (0.002 seconds).
+Test Case '-[OntoPaperTests.PlacementTests testGuideFollowsThePaper]' started.
+Test Case '-[OntoPaperTests.PlacementTests testGuideFollowsThePaper]' passed (0.002 seconds).
+Test Case '-[OntoPaperTests.PlacementTests testPictureKeepsItsShapeAndFits]' started.
+Test Case '-[OntoPaperTests.PlacementTests testPictureKeepsItsShapeAndFits]' passed (0.002 seconds).
+Test Suite 'PlacementTests' passed at 2026-12-24 10:31:12.849.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.007 (0.205) seconds
+Test Suite 'UnlockTests' started at 2026-12-24 10:31:12.850.
+Test Case '-[OntoPaperTests.UnlockTests testOnePaymentOpensEverythingUntilRefunded]' started.
+Test Case '-[OntoPaperTests.UnlockTests testOnePaymentOpensEverythingUntilRefunded]' passed (2.033 seconds).
+Test Suite 'UnlockTests' passed at 2026-12-24 10:31:14.883.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.033 (2.033) seconds
+Test Suite 'OntoPaperTests.xctest' passed at 2026-12-24 10:31:14.883.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 25.396 (25.686) seconds
+Test Suite 'All tests' passed at 2026-12-24 10:31:14.884.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 25.396 (25.687) seconds
+2026-12-24 10:31:48.353259+0000 OntoPaperUITests-Runner[6873:25374] [Default] Running tests...
+2026-12-24 10:31:48.578789+0000 OntoPaperUITests-Runner[6873:25495] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-24 10:31:48.619570+0000 OntoPaperUITests-Runner[6873:25496] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-24 10:32:09.125.
+Test Suite 'OntoPaperUITests.xctest' started at 2026-12-24 10:32:09.127.
+Test Suite 'TracingStoryTests' started at 2026-12-24 10:32:09.128.
+Test Case '-[OntoPaperUITests.TracingStoryTests testBump]' started.
+    t =     0.00s Start Test at 2026-12-24 10:32:09.128
+    t =     1.06s Set Up
+    t =     1.06s Open app.ontopaper.trace
+    t =     1.07s     Launch app.ontopaper.trace
+    t =    11.98s         Setting up automation session
+    t =    13.66s         Wait for app.ontopaper.trace to idle
+    t =    15.42s Waiting 12.0s for "Choose a picture" Button to exist
+    t =    16.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose a picture" Button`
+    t =    16.47s         Checking existence of `"Choose a picture" Button`
+    t =    16.71s Get all elements bound by index for: Elements matching predicate '"Choose a picture" IN identifiers'
+    t =    16.77s Find the "Choose a picture" Button
+    t =    16.93s Tap "Choose a picture" Button
+    t =    16.93s     Wait for app.ontopaper.trace to idle
+    t =    16.94s     Find the "Choose a picture" Button
+    t =    16.97s     Check for interrupting elements affecting "Choose a picture" Button
+    t =    17.03s     Synthesize event
+    t =    17.82s     Wait for app.ontopaper.trace to idle
+    t =    17.85s Waiting 12.0s for "Pictures" StaticText to exist
+    t =    18.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Pictures" StaticText`
+    t =    18.89s         Checking existence of `"Pictures" StaticText`
+    t =    18.94s Waiting 12.0s for "Amaryllis" Button to exist
+    t =    20.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Amaryllis" Button`
+    t =    20.00s         Checking existence of `"Amaryllis" Button`
+    t =    20.05s Get all elements bound by index for: Elements matching predicate '"Amaryllis" IN identifiers'
+    t =    20.12s Find the "Amaryllis" Button
+    t =    20.18s Tap "Amaryllis" Button
+    t =    20.18s     Wait for app.ontopaper.trace to idle
+    t =    20.19s     Find the "Amaryllis" Button
+    t =    20.25s     Check for interrupting elements affecting "Amaryllis" Button
+    t =    20.30s     Synthesize event
+    t =    21.25s     Wait for app.ontopaper.trace to idle
+    t =    21.50s Waiting 12.0s for "Put it on my paper" Button to exist
+    t =    22.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    22.51s         Checking existence of `"Put it on my paper" Button`
+    t =    22.57s Get all elements bound by index for: Elements matching predicate '"Put it on my paper" IN identifiers'
+    t =    22.60s Find the "Put it on my paper" Button
+    t =    22.64s Tap "Put it on my paper" Button
+    t =    22.64s     Wait for app.ontopaper.trace to idle
+    t =    22.65s     Find the "Put it on my paper" Button
+    t =    22.67s     Check for interrupting elements affecting "Put it on my paper" Button
+    t =    22.71s     Synthesize event
+    t =    23.03s     Wait for app.ontopaper.trace to idle
+    t =    23.20s Waiting 12.0s for "Open the camera" Button to exist
+    t =    24.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Open the camera" Button`
+    t =    24.20s         Checking existence of `"Open the camera" Button`
+    t =    24.25s Get all elements bound by index for: Elements matching predicate '"Open the camera" IN identifiers'
+    t =    24.41s Find the "Open the camera" Button
+    t =    24.50s Tap "Open the camera" Button
+    t =    24.50s     Wait for app.ontopaper.trace to idle
+    t =    24.53s     Find the "Open the camera" Button
+    t =    24.57s     Check for interrupting elements affecting "Open the camera" Button
+    t =    24.62s     Synthesize event
+    t =    24.94s     Wait for app.ontopaper.trace to idle
+    t =    25.59s Waiting 8.0s for "Lock it here" Button to exist
+    t =    26.68s     Checking `Expect predicate `existsNoRetry == 1` for object "Lock it here" Button`
+    t =    26.68s         Checking existence of `"Lock it here" Button`
+    t =    26.73s Waiting 12.0s for "Lock it here" Button to exist
+    t =    27.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Lock it here" Button`
+    t =    27.78s         Checking existence of `"Lock it here" Button`
+    t =    27.84s Get all elements bound by index for: Elements matching predicate '"Lock it here" IN identifiers'
+    t =    27.86s Find the "Lock it here" Button
+    t =    28.11s Tap "Lock it here" Button
+    t =    28.11s     Wait for app.ontopaper.trace to idle
+    t =    28.11s     Find the "Lock it here" Button
+    t =    28.50s     Check for interrupting elements affecting "Lock it here" Button
+    t =    28.60s     Synthesize event
+    t =    28.91s     Wait for app.ontopaper.trace to idle
+    t =    28.91s Waiting 12.0s for "Your phone moved a little" StaticText to exist
+    t =    29.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Your phone moved a little" StaticText`
+    t =    29.97s         Checking existence of `"Your phone moved a little" StaticText`
+    t =    30.01s         Capturing element debug description
+    t =    30.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Your phone moved a little" StaticText`
+    t =    30.94s         Checking existence of `"Your phone moved a little" StaticText`
+    t =    31.15s         Capturing element debug description
+    t =    31.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Your phone moved a little" StaticText`
+    t =    31.94s         Checking existence of `"Your phone moved a little" StaticText`
+    t =    31.96s         Capturing element debug description
+    t =    32.91s     Checking `Expect predicate `existsNoRetry == 1` for object "Your phone moved a little" StaticText`
+    t =    32.91s         Checking existence of `"Your phone moved a little" StaticText`
+    t =    32.99s         Capturing element debug description
+    t =    33.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Your phone moved a little" StaticText`
+    t =    33.94s         Checking existence of `"Your phone moved a little" StaticText`
+    t =    34.21s         Capturing element debug description
+    t =    34.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Your phone moved a little" StaticText`
+    t =    34.93s         Checking existence of `"Your phone moved a little" StaticText`
+    t =    34.99s         Capturing element debug description
+    t =    35.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Your phone moved a little" StaticText`
+    t =    35.94s         Checking existence of `"Your phone moved a little" StaticText`
+    t =    36.14s         Capturing element debug description
+    t =    36.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Your phone moved a little" StaticText`
+    t =    36.94s         Checking existence of `"Your phone moved a little" StaticText`
+    t =    37.97s Checking existence of `Window (First Match)`
+    t =    38.56s Find the Window (First Match)
+    t =    39.04s Added attachment named 'step-13-bump'
+    t =    39.05s Waiting 12.0s for "Line up" Button to exist
+    t =    40.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Line up" Button`
+    t =    40.07s         Checking existence of `"Line up" Button`
+    t =    40.18s Get all elements bound by index for: Elements matching predicate '"Line up" IN identifiers'
+    t =    40.25s Find the "Line up" Button
+    t =    40.41s Tap "Line up" Button
+    t =    40.41s     Wait for app.ontopaper.trace to idle
+    t =    40.44s     Find the "Line up" Button
+    t =    40.51s     Check for interrupting elements affecting "Line up" Button
+    t =    40.60s     Synthesize event
+    t =    40.95s     Wait for app.ontopaper.trace to idle
+    t =    40.95s Waiting 12.0s for "Finish" Button to exist
+    t =    42.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Finish" Button`
+    t =    42.00s         Checking existence of `"Finish" Button`
+    t =    42.08s         Capturing element debug description
+    t =    43.03s     Checking `Expect predicate `existsNoRetry == 1` for object "Finish" Button`
+    t =    43.03s         Checking existence of `"Finish" Button`
+    t =    44.18s Checking existence of `Window (First Match)`
+    t =    44.20s Find the Window (First Match)
+    t =    44.59s Added attachment named 'step-14-lined-up'
+    t =    44.60s Tear Down
+Test Case '-[OntoPaperUITests.TracingStoryTests testBump]' passed (45.419 seconds).
+Test Case '-[OntoPaperUITests.TracingStoryTests testFirstDrawing]' started.
+    t =     0.00s Start Test at 2026-12-24 10:32:54.548
+    t =     0.08s Set Up
+    t =     0.08s Open app.ontopaper.trace
+    t =     0.08s     Launch app.ontopaper.trace
+    t =     0.08s         Terminate app.ontopaper.trace:7556
+    t =     3.35s         Setting up automation session
+    t =     4.98s         Wait for app.ontopaper.trace to idle
+    t =     6.58s Waiting 12.0s for "Choose a picture" Button to exist
+    t =     7.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose a picture" Button`
+    t =     7.58s         Checking existence of `"Choose a picture" Button`
+    t =     8.64s Checking existence of `Window (First Match)`
+    t =     8.65s Find the Window (First Match)
+    t =     8.84s Added attachment named 'step-01-welcome'
+    t =     8.85s Tap "Choose a picture" Button
+    t =     8.85s     Wait for app.ontopaper.trace to idle
+    t =     8.85s     Find the "Choose a picture" Button
+    t =     8.89s     Check for interrupting elements affecting "Choose a picture" Button
+    t =     8.92s     Synthesize event
+    t =     9.54s     Wait for app.ontopaper.trace to idle
+    t =     9.55s Waiting 12.0s for "Pictures" StaticText to exist
+    t =    10.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Pictures" StaticText`
+    t =    10.60s         Checking existence of `"Pictures" StaticText`
+    t =    11.62s Checking existence of `Window (First Match)`
+    t =    11.63s Find the Window (First Match)
+    t =    11.89s Added attachment named 'step-02-pictures'
+    t =    11.89s Waiting 12.0s for "Amaryllis" Button to exist
+    t =    12.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Amaryllis" Button`
+    t =    12.92s         Checking existence of `"Amaryllis" Button`
+    t =    12.99s Get all elements bound by index for: Elements matching predicate '"Amaryllis" IN identifiers'
+    t =    13.04s Find the "Amaryllis" Button
+    t =    13.09s Tap "Amaryllis" Button
+    t =    13.09s     Wait for app.ontopaper.trace to idle
+    t =    13.09s     Find the "Amaryllis" Button
+    t =    13.14s     Check for interrupting elements affecting "Amaryllis" Button
+    t =    13.21s     Synthesize event
+    t =    13.60s     Wait for app.ontopaper.trace to idle
+    t =    13.62s Waiting 8.0s for "Put it on my paper" Button to exist
+    t =    14.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    14.65s         Checking existence of `"Put it on my paper" Button`
+    t =    15.68s Checking existence of `Window (First Match)`
+    t =    15.69s Find the Window (First Match)
+    t =    15.87s Added attachment named 'step-03-look-lines'
+    t =    15.87s Waiting 12.0s for "Shading" Button to exist
+    t =    16.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Shading" Button`
+    t =    16.92s         Checking existence of `"Shading" Button`
+    t =    16.95s Get all elements bound by index for: Elements matching predicate '"Shading" IN identifiers'
+    t =    16.97s Find the "Shading" Button
+    t =    17.04s Tap "Shading" Button
+    t =    17.04s     Wait for app.ontopaper.trace to idle
+    t =    17.04s     Find the "Shading" Button
+    t =    17.06s     Check for interrupting elements affecting "Shading" Button
+    t =    17.10s     Synthesize event
+    t =    17.41s     Wait for app.ontopaper.trace to idle
+    t =    18.42s Checking existence of `Window (First Match)`
+    t =    18.43s Find the Window (First Match)
+    t =    18.65s Added attachment named 'step-04-look-shading'
+    t =    18.65s Waiting 12.0s for "Photo" Button to exist
+    t =    19.68s     Checking `Expect predicate `existsNoRetry == 1` for object "Photo" Button`
+    t =    19.68s         Checking existence of `"Photo" Button`
+    t =    19.74s Get all elements bound by index for: Elements matching predicate '"Photo" IN identifiers'
+    t =    19.78s Find the "Photo" Button
+    t =    19.84s Tap "Photo" Button
+    t =    19.84s     Wait for app.ontopaper.trace to idle
+    t =    19.85s     Find the "Photo" Button
+    t =    19.88s     Check for interrupting elements affecting "Photo" Button
+    t =    19.90s     Synthesize event
+    t =    20.32s     Wait for app.ontopaper.trace to idle
+    t =    21.34s Checking existence of `Window (First Match)`
+    t =    21.35s Find the Window (First Match)
+    t =    21.51s Added attachment named 'step-05-look-photo'
+    t =    21.51s Waiting 12.0s for "Lines" Button to exist
+    t =    22.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Lines" Button`
+    t =    22.55s         Checking existence of `"Lines" Button`
+    t =    22.64s Get all elements bound by index for: Elements matching predicate '"Lines" IN identifiers'
+    t =    22.67s Find the "Lines" Button
+    t =    22.72s Tap "Lines" Button
+    t =    22.72s     Wait for app.ontopaper.trace to idle
+    t =    22.72s     Find the "Lines" Button
+    t =    22.76s     Check for interrupting elements affecting "Lines" Button
+    t =    22.80s     Synthesize event
+    t =    23.11s     Wait for app.ontopaper.trace to idle
+    t =    24.13s Waiting 12.0s for "Put it on my paper" Button to exist
+    t =    25.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    25.15s         Checking existence of `"Put it on my paper" Button`
+    t =    25.23s Get all elements bound by index for: Elements matching predicate '"Put it on my paper" IN identifiers'
+    t =    25.25s Find the "Put it on my paper" Button
+    t =    25.31s Tap "Put it on my paper" Button
+    t =    25.31s     Wait for app.ontopaper.trace to idle
+    t =    25.31s     Find the "Put it on my paper" Button
+    t =    25.34s     Check for interrupting elements affecting "Put it on my paper" Button
+    t =    25.38s     Synthesize event
+    t =    25.71s     Wait for app.ontopaper.trace to idle
+    t =    25.71s Waiting 12.0s for "Rest your phone above the paper" StaticText to exist
+    t =    26.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Rest your phone above the paper" StaticText`
+    t =    26.75s         Checking existence of `"Rest your phone above the paper" StaticText`
+    t =    27.80s Checking existence of `Window (First Match)`
+    t =    27.82s Find the Window (First Match)
+    t =    28.01s Added attachment named 'step-06-stand'
+    t =    28.02s Waiting 12.0s for "Open the camera" Button to exist
+    t =    29.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Open the camera" Button`
+    t =    29.05s         Checking existence of `"Open the camera" Button`
+    t =    29.07s Get all elements bound by index for: Elements matching predicate '"Open the camera" IN identifiers'
+    t =    29.08s Find the "Open the camera" Button
+    t =    29.11s Tap "Open the camera" Button
+    t =    29.11s     Wait for app.ontopaper.trace to idle
+    t =    29.11s     Find the "Open the camera" Button
+    t =    29.13s     Check for interrupting elements affecting "Open the camera" Button
+    t =    29.17s     Synthesize event
+    t =    29.52s     Wait for app.ontopaper.trace to idle
+    t =    29.53s Waiting 8.0s for "Lock it here" Button to exist
+    t =    30.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Lock it here" Button`
+    t =    30.58s         Checking existence of `"Lock it here" Button`
+    t =    31.61s Checking existence of `Window (First Match)`
+    t =    31.62s Find the Window (First Match)
+    t =    31.86s Added attachment named 'step-07-place'
+    t =    31.86s Swipe left Target Application 'app.ontopaper.trace'
+    t =    31.86s     Wait for app.ontopaper.trace to idle
+    t =    31.87s     Find the Target Application 'app.ontopaper.trace'
+    t =    31.89s     Check for interrupting elements affecting "Onto Paper" Application
+    t =    31.91s     Synthesize event
+    t =    32.41s     Wait for app.ontopaper.trace to idle
+    t =    32.42s Pinch with scale 1.4, velocity 1 in Target Application 'app.ontopaper.trace'
+    t =    32.42s     Wait for app.ontopaper.trace to idle
+    t =    32.42s     Find the Target Application 'app.ontopaper.trace'
+    t =    32.44s     Check for interrupting elements affecting "Onto Paper" Application
+    t =    32.46s     Synthesize event
+    t =    32.46s         Pinching with rect {{50, 50}, {302, 774}}
+    t =    34.21s     Wait for app.ontopaper.trace to idle
+    t =    35.24s Checking existence of `Window (First Match)`
+    t =    35.25s Find the Window (First Match)
+    t =    35.44s Added attachment named 'step-08-moved-by-hand'
+    t =    35.44s Waiting 12.0s for "Reset" Button to exist
+    t =    36.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Reset" Button`
+    t =    36.47s         Checking existence of `"Reset" Button`
+    t =    36.49s Get all elements bound by index for: Elements matching predicate '"Reset" IN identifiers'
+    t =    36.52s Find the "Reset" Button
+    t =    36.56s Tap "Reset" Button
+    t =    36.56s     Wait for app.ontopaper.trace to idle
+    t =    36.56s     Find the "Reset" Button
+    t =    36.58s     Check for interrupting elements affecting "Reset" Button
+    t =    36.64s     Synthesize event
+    t =    36.95s     Wait for app.ontopaper.trace to idle
+    t =    36.96s Waiting 12.0s for "Lock it here" Button to exist
+    t =    37.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Lock it here" Button`
+    t =    37.98s         Checking existence of `"Lock it here" Button`
+    t =    38.00s Get all elements bound by index for: Elements matching predicate '"Lock it here" IN identifiers'
+    t =    38.02s Find the "Lock it here" Button
+    t =    38.07s Tap "Lock it here" Button
+    t =    38.07s     Wait for app.ontopaper.trace to idle
+    t =    38.07s     Find the "Lock it here" Button
+    t =    38.09s     Check for interrupting elements affecting "Lock it here" Button
+    t =    38.11s     Synthesize event
+    t =    38.42s     Wait for app.ontopaper.trace to idle
+    t =    39.43s Checking existence of `Window (First Match)`
+    t =    39.43s Find the Window (First Match)
+    t =    39.61s Added attachment named 'step-09-locked'
+    t =    41.62s Checking existence of `Window (First Match)`
+    t =    41.63s Find the Window (First Match)
+    t =    41.82s Added attachment named 'step-10-tracing'
+    t =    41.83s Press "peek" Any for 1.0 seconds
+    t =    41.83s     Wait for app.ontopaper.trace to idle
+    t =    41.83s     Find the "peek" Any
+    t =    41.87s     Check for interrupting elements affecting "peek" Button
+    t =    41.91s     Synthesize event
+    t =    43.16s     Wait for app.ontopaper.trace to idle
+    t =    43.17s Waiting 12.0s for "Back" Button to exist
+    t =    44.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Back" Button`
+    t =    44.19s         Checking existence of `"Back" Button`
+    t =    44.24s Get all elements bound by index for: Elements matching predicate '"Back" IN identifiers'
+    t =    44.26s Find the "Back" Button
+    t =    44.31s Tap "chevron.left" Button
+    t =    44.31s     Wait for app.ontopaper.trace to idle
+    t =    44.32s     Find the "chevron.left" Button
+    t =    44.35s     Check for interrupting elements affecting "chevron.left" Button
+    t =    44.41s     Synthesize event
+    t =    44.72s     Wait for app.ontopaper.trace to idle
+    t =    44.76s Waiting 12.0s for "Keep going" StaticText to exist
+    t =    45.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Keep going" StaticText`
+    t =    45.80s         Checking existence of `"Keep going" StaticText`
+    t =    46.83s Checking existence of `Window (First Match)`
+    t =    46.84s Find the Window (First Match)
+    t =    47.04s Added attachment named 'step-11-keep-going'
+    t =    47.05s Waiting 12.0s for "Continue Amaryllis" Button to exist
+    t =    48.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Continue Amaryllis" Button`
+    t =    48.07s         Checking existence of `"Continue Amaryllis" Button`
+    t =    48.12s Get all elements bound by index for: Elements matching predicate '"Continue Amaryllis" IN identifiers'
+    t =    48.17s Find the "Continue Amaryllis" Button
+    t =    48.28s Tap "Continue Amaryllis" Button
+    t =    48.28s     Wait for app.ontopaper.trace to idle
+    t =    48.28s     Find the "Continue Amaryllis" Button
+    t =    48.32s     Check for interrupting elements affecting "Continue Amaryllis" Button
+    t =    48.36s     Synthesize event
+    t =    48.67s     Wait for app.ontopaper.trace to idle
+    t =    48.68s Waiting 12.0s for "Lock it here" Button to exist
+    t =    49.72s     Checking `Expect predicate `existsNoRetry == 1` for object "Lock it here" Button`
+    t =    49.72s         Checking existence of `"Lock it here" Button`
+    t =    49.74s Get all elements bound by index for: Elements matching predicate '"Lock it here" IN identifiers'
+    t =    49.77s Find the "Lock it here" Button
+    t =    49.83s Tap "Lock it here" Button
+    t =    49.83s     Wait for app.ontopaper.trace to idle
+    t =    49.83s     Find the "Lock it here" Button
+    t =    49.85s     Check for interrupting elements affecting "Lock it here" Button
+    t =    49.89s     Synthesize event
+    t =    50.19s     Wait for app.ontopaper.trace to idle
+    t =    50.20s Waiting 12.0s for "Finish" Button to exist
+    t =    51.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Finish" Button`
+    t =    51.25s         Checking existence of `"Finish" Button`
+    t =    51.32s Get all elements bound by index for: Elements matching predicate '"Finish" IN identifiers'
+    t =    51.42s Find the "Finish" Button
+    t =    51.48s Tap "Finish" Button
+    t =    51.48s     Wait for app.ontopaper.trace to idle
+    t =    51.48s     Find the "Finish" Button
+    t =    51.51s     Check for interrupting elements affecting "Finish" Button
+    t =    51.55s     Synthesize event
+    t =    51.89s     Wait for app.ontopaper.trace to idle
+    t =    51.90s Waiting 12.0s for "You drew that" StaticText to exist
+    t =    52.96s     Checking `Expect predicate `existsNoRetry == 1` for object "You drew that" StaticText`
+    t =    52.97s         Checking existence of `"You drew that" StaticText`
+    t =    53.73s         Capturing element debug description
+    t =    53.94s     Checking `Expect predicate `existsNoRetry == 1` for object "You drew that" StaticText`
+    t =    53.94s         Checking existence of `"You drew that" StaticText`
+    t =    55.09s Checking existence of `Window (First Match)`
+    t =    55.09s Find the Window (First Match)
+    t =    55.27s Added attachment named 'step-12-finished'
+    t =    55.27s Waiting 12.0s for "Save" Button to exist
+    t =    56.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =    56.32s         Checking existence of `"Save" Button`
+    t =    56.54s Get all elements bound by index for: Elements matching predicate '"Save" IN identifiers'
+    t =    56.57s Find the "Save" Button
+    t =    56.63s Tap "Save" Button
+    t =    56.63s     Wait for app.ontopaper.trace to idle
+    t =    56.66s     Find the "Save" Button
+    t =    56.69s     Check for interrupting elements affecting "Save" Button
+    t =    56.72s     Synthesize event
+    t =    57.05s     Wait for app.ontopaper.trace to idle
+    t =    57.07s Waiting 5.0s for "Allow" Button to exist
+    t =    58.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    58.07s         Checking existence of `"Allow" Button`
+    t =    59.03s         Capturing element debug description
+    t =    59.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    59.16s         Checking existence of `"Allow" Button`
+    t =    59.26s Tap "Allow" Button
+    t =    59.26s     Wait for com.apple.springboard to idle
+    t =    59.44s     Find the "Allow" Button
+    t =    59.53s     Check for interrupting elements affecting "Allow" Button
+    t =    59.61s     Synthesize event
+    t =    59.96s     Wait for com.apple.springboard to idle
+    t =    60.35s Waiting 12.0s for "Saved" Button to exist
+    t =    61.38s     Checking `Expect predicate `existsNoRetry == 1` for object "Saved" Button`
+    t =    61.38s         Checking existence of `"Saved" Button`
+    t =    61.48s Waiting 12.0s for "Done" Button to exist
+    t =    62.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    62.52s         Checking existence of `"Done" Button`
+    t =    62.68s Get all elements bound by index for: Elements matching predicate '"Done" IN identifiers'
+    t =    62.74s Find the "Done" Button
+    t =    62.98s Tap "Done" Button
+    t =    62.98s     Wait for app.ontopaper.trace to idle
+    t =    62.98s     Find the "Done" Button
+    t =    63.14s     Check for interrupting elements affecting "Done" Button
+    t =    63.30s     Synthesize event
+    t =    63.65s     Wait for app.ontopaper.trace to idle
+    t =    63.66s Waiting 12.0s for "Pictures" StaticText to exist
+    t =    64.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Pictures" StaticText`
+    t =    64.70s         Checking existence of `"Pictures" StaticText`
+    t =    64.85s Checking existence of `"Keep going" StaticText`
+    t =    64.95s Tear Down
+Test Case '-[OntoPaperUITests.TracingStoryTests testFirstDrawing]' passed (65.961 seconds).
+Test Case '-[OntoPaperUITests.TracingStoryTests testOwnPhotosAndPaying]' started.
+    t =     0.00s Start Test at 2026-12-24 10:34:00.510
+    t =     0.15s Set Up
+    t =     0.36s Open app.ontopaper.trace
+    t =     0.36s     Launch app.ontopaper.trace
+    t =     0.36s         Terminate app.ontopaper.trace:8801
+    t =     6.20s         Setting up automation session
+    t =     9.18s         Wait for app.ontopaper.trace to idle
+    t =    11.06s Waiting 12.0s for "Choose a picture" Button to exist
+    t =    12.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose a picture" Button`
+    t =    12.13s         Checking existence of `"Choose a picture" Button`
+    t =    12.19s Get all elements bound by index for: Elements matching predicate '"Choose a picture" IN identifiers'
+    t =    12.28s Find the "Choose a picture" Button
+    t =    12.35s Tap "Choose a picture" Button
+    t =    12.35s     Wait for app.ontopaper.trace to idle
+    t =    12.36s     Find the "Choose a picture" Button
+    t =    12.38s     Check for interrupting elements affecting "Choose a picture" Button
+    t =    12.44s     Synthesize event
+    t =    12.85s     Wait for app.ontopaper.trace to idle
+    t =    12.97s Waiting 12.0s for "Pictures" StaticText to exist
+    t =    14.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Pictures" StaticText`
+    t =    14.02s         Checking existence of `"Pictures" StaticText`
+    t =    14.04s Tap "myPhoto" Button
+    t =    14.04s     Wait for app.ontopaper.trace to idle
+    t =    14.05s     Find the "myPhoto" Button
+    t =    14.10s     Check for interrupting elements affecting "myPhoto" Button
+    t =    14.13s     Synthesize event
+    t =    14.44s     Wait for app.ontopaper.trace to idle
+    t =    14.46s Waiting 15.0s for "Put it on my paper" Button to exist
+    t =    15.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    15.50s         Checking existence of `"Put it on my paper" Button`
+    t =    16.54s Checking existence of `Window (First Match)`
+    t =    16.55s Find the Window (First Match)
+    t =    16.71s Added attachment named 'step-15-my-photo'
+    t =    16.71s Waiting 12.0s for "Put it on my paper" Button to exist
+    t =    17.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    17.75s         Checking existence of `"Put it on my paper" Button`
+    t =    17.82s Get all elements bound by index for: Elements matching predicate '"Put it on my paper" IN identifiers'
+    t =    17.83s Find the "Put it on my paper" Button
+    t =    17.88s Tap "Put it on my paper" Button
+    t =    17.89s     Wait for app.ontopaper.trace to idle
+    t =    17.89s     Find the "Put it on my paper" Button
+    t =    17.92s     Check for interrupting elements affecting "Put it on my paper" Button
+    t =    17.97s     Synthesize event
+    t =    18.28s     Wait for app.ontopaper.trace to idle
+    t =    18.30s Waiting 12.0s for "Open the camera" Button to exist
+    t =    19.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Open the camera" Button`
+    t =    19.35s         Checking existence of `"Open the camera" Button`
+    t =    19.38s Get all elements bound by index for: Elements matching predicate '"Open the camera" IN identifiers'
+    t =    19.42s Find the "Open the camera" Button
+    t =    19.45s Tap "Open the camera" Button
+    t =    19.45s     Wait for app.ontopaper.trace to idle
+    t =    19.45s     Find the "Open the camera" Button
+    t =    19.48s     Check for interrupting elements affecting "Open the camera" Button
+    t =    19.51s     Synthesize event
+    t =    19.81s     Wait for app.ontopaper.trace to idle
+    t =    19.82s Waiting 12.0s for "Lock it here" Button to exist
+    t =    20.82s     Checking `Expect predicate `existsNoRetry == 1` for object "Lock it here" Button`
+    t =    20.82s         Checking existence of `"Lock it here" Button`
+    t =    20.85s Get all elements bound by index for: Elements matching predicate '"Lock it here" IN identifiers'
+    t =    20.87s Find the "Lock it here" Button
+    t =    20.92s Tap "Lock it here" Button
+    t =    20.92s     Wait for app.ontopaper.trace to idle
+    t =    20.92s     Find the "Lock it here" Button
+    t =    20.94s     Check for interrupting elements affecting "Lock it here" Button
+    t =    20.97s     Synthesize event
+    t =    21.27s     Wait for app.ontopaper.trace to idle
+    t =    21.28s Waiting 5.0s for "Finish" Button to exist
+    t =    22.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Finish" Button`
+    t =    22.29s         Checking existence of `"Finish" Button`
+    t =    23.37s Checking existence of `Window (First Match)`
+    t =    23.37s Find the Window (First Match)
+    t =    23.53s Added attachment named 'step-16-my-photo-tracing'
+    t =    23.54s Waiting 12.0s for "Back" Button to exist
+    t =    24.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Back" Button`
+    t =    24.55s         Checking existence of `"Back" Button`
+    t =    24.58s Get all elements bound by index for: Elements matching predicate '"Back" IN identifiers'
+    t =    24.60s Find the "Back" Button
+    t =    24.63s Tap "chevron.left" Button
+    t =    24.63s     Wait for app.ontopaper.trace to idle
+    t =    24.63s     Find the "chevron.left" Button
+    t =    24.65s     Check for interrupting elements affecting "chevron.left" Button
+    t =    24.69s     Synthesize event
+    t =    24.99s     Wait for app.ontopaper.trace to idle
+    t =    24.99s Waiting 12.0s for "Pictures" StaticText to exist
+    t =    26.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Pictures" StaticText`
+    t =    26.02s         Checking existence of `"Pictures" StaticText`
+    t =    26.04s Tap "myPhoto" Button
+    t =    26.04s     Wait for app.ontopaper.trace to idle
+    t =    26.04s     Find the "myPhoto" Button
+    t =    26.11s     Check for interrupting elements affecting "myPhoto" Button
+    t =    26.15s     Synthesize event
+    t =    26.46s     Wait for app.ontopaper.trace to idle
+    t =    26.46s Waiting 15.0s for "Put it on my paper" Button to exist
+    t =    27.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    27.49s         Checking existence of `"Put it on my paper" Button`
+    t =    27.54s Waiting 12.0s for "Put it on my paper" Button to exist
+    t =    28.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    28.55s         Checking existence of `"Put it on my paper" Button`
+    t =    28.59s Get all elements bound by index for: Elements matching predicate '"Put it on my paper" IN identifiers'
+    t =    28.61s Find the "Put it on my paper" Button
+    t =    28.64s Tap "Put it on my paper" Button
+    t =    28.64s     Wait for app.ontopaper.trace to idle
+    t =    28.65s     Find the "Put it on my paper" Button
+    t =    28.67s     Check for interrupting elements affecting "Put it on my paper" Button
+    t =    28.69s     Synthesize event
+    t =    29.02s     Wait for app.ontopaper.trace to idle
+    t =    29.02s Waiting 12.0s for "Lock it here" Button to exist
+    t =    30.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Lock it here" Button`
+    t =    30.05s         Checking existence of `"Lock it here" Button`
+    t =    30.08s Get all elements bound by index for: Elements matching predicate '"Lock it here" IN identifiers'
+    t =    30.09s Find the "Lock it here" Button
+    t =    30.12s Tap "Lock it here" Button
+    t =    30.12s     Wait for app.ontopaper.trace to idle
+    t =    30.12s     Find the "Lock it here" Button
+    t =    30.14s     Check for interrupting elements affecting "Lock it here" Button
+    t =    30.18s     Synthesize event
+    t =    30.47s     Wait for app.ontopaper.trace to idle
+    t =    30.48s Waiting 5.0s for "Finish" Button to exist
+    t =    31.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Finish" Button`
+    t =    31.51s         Checking existence of `"Finish" Button`
+    t =    31.55s Waiting 12.0s for "Back" Button to exist
+    t =    32.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Back" Button`
+    t =    32.56s         Checking existence of `"Back" Button`
+    t =    32.60s Get all elements bound by index for: Elements matching predicate '"Back" IN identifiers'
+    t =    32.65s Find the "Back" Button
+    t =    32.68s Tap "chevron.left" Button
+    t =    32.68s     Wait for app.ontopaper.trace to idle
+    t =    32.69s     Find the "chevron.left" Button
+    t =    32.70s     Check for interrupting elements affecting "chevron.left" Button
+    t =    32.72s     Synthesize event
+    t =    33.02s     Wait for app.ontopaper.trace to idle
+    t =    33.04s Waiting 12.0s for "Pictures" StaticText to exist
+    t =    34.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Pictures" StaticText`
+    t =    34.09s         Checking existence of `"Pictures" StaticText`
+    t =    34.12s Tap "myPhoto" Button
+    t =    34.12s     Wait for app.ontopaper.trace to idle
+    t =    34.12s     Find the "myPhoto" Button
+    t =    34.18s     Check for interrupting elements affecting "myPhoto" Button
+    t =    34.23s     Synthesize event
+    t =    34.53s     Wait for app.ontopaper.trace to idle
+    t =    34.54s Waiting 15.0s for "Put it on my paper" Button to exist
+    t =    35.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    35.55s         Checking existence of `"Put it on my paper" Button`
+    t =    35.60s Waiting 12.0s for "Put it on my paper" Button to exist
+    t =    36.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    36.64s         Checking existence of `"Put it on my paper" Button`
+    t =    36.67s Get all elements bound by index for: Elements matching predicate '"Put it on my paper" IN identifiers'
+    t =    36.69s Find the "Put it on my paper" Button
+    t =    36.72s Tap "Put it on my paper" Button
+    t =    36.72s     Wait for app.ontopaper.trace to idle
+    t =    36.72s     Find the "Put it on my paper" Button
+    t =    36.75s     Check for interrupting elements affecting "Put it on my paper" Button
+    t =    36.78s     Synthesize event
+    t =    37.08s     Wait for app.ontopaper.trace to idle
+    t =    37.08s Waiting 12.0s for "Lock it here" Button to exist
+    t =    38.10s     Checking `Expect predicate `existsNoRetry == 1` for object "Lock it here" Button`
+    t =    38.10s         Checking existence of `"Lock it here" Button`
+    t =    38.15s Get all elements bound by index for: Elements matching predicate '"Lock it here" IN identifiers'
+    t =    38.17s Find the "Lock it here" Button
+    t =    38.21s Tap "Lock it here" Button
+    t =    38.21s     Wait for app.ontopaper.trace to idle
+    t =    38.22s     Find the "Lock it here" Button
+    t =    38.24s     Check for interrupting elements affecting "Lock it here" Button
+    t =    38.28s     Synthesize event
+    t =    38.60s     Wait for app.ontopaper.trace to idle
+    t =    38.60s Waiting 5.0s for "Finish" Button to exist
+    t =    39.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Finish" Button`
+    t =    39.62s         Checking existence of `"Finish" Button`
+    t =    39.65s Waiting 12.0s for "Back" Button to exist
+    t =    40.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Back" Button`
+    t =    40.69s         Checking existence of `"Back" Button`
+    t =    40.71s Get all elements bound by index for: Elements matching predicate '"Back" IN identifiers'
+    t =    40.73s Find the "Back" Button
+    t =    40.76s Tap "chevron.left" Button
+    t =    40.76s     Wait for app.ontopaper.trace to idle
+    t =    40.76s     Find the "chevron.left" Button
+    t =    40.81s     Check for interrupting elements affecting "chevron.left" Button
+    t =    40.84s     Synthesize event
+    t =    41.14s     Wait for app.ontopaper.trace to idle
+    t =    41.14s Waiting 12.0s for "Pictures" StaticText to exist
+    t =    42.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Pictures" StaticText`
+    t =    42.15s         Checking existence of `"Pictures" StaticText`
+    t =    42.17s Tap "myPhoto" Button
+    t =    42.17s     Wait for app.ontopaper.trace to idle
+    t =    42.18s     Find the "myPhoto" Button
+    t =    42.22s     Check for interrupting elements affecting "myPhoto" Button
+    t =    42.27s     Synthesize event
+    t =    42.59s     Wait for app.ontopaper.trace to idle
+    t =    43.10s Waiting 12.0s for "This one is ready to trace" StaticText to exist
+    t =    44.12s     Checking `Expect predicate `existsNoRetry == 1` for object "This one is ready to trace" StaticText`
+    t =    44.12s         Checking existence of `"This one is ready to trace" StaticText`
+    t =    45.18s Checking existence of `Window (First Match)`
+    t =    45.19s Find the Window (First Match)
+    t =    45.38s Added attachment named 'step-17-paid-screen'
+    t =    45.39s Waiting 12.0s for "Not now" Button to exist
+    t =    46.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    46.39s         Checking existence of `"Not now" Button`
+    t =    46.42s Get all elements bound by index for: Elements matching predicate '"Not now" IN identifiers'
+    t =    46.54s Find the "Not now" Button
+    t =    46.61s Tap "Not now" Button
+    t =    46.62s     Wait for app.ontopaper.trace to idle
+    t =    46.62s     Find the "Not now" Button
+    t =    46.67s     Check for interrupting elements affecting "Not now" Button
+    t =    46.74s     Synthesize event
+    t =    47.04s     Wait for app.ontopaper.trace to idle
+    t =    47.38s Tap "myPhoto" Button
+    t =    47.38s     Wait for app.ontopaper.trace to idle
+    t =    47.39s     Find the "myPhoto" Button
+    t =    47.45s     Check for interrupting elements affecting "myPhoto" Button
+    t =    47.52s     Synthesize event
+    t =    47.84s     Wait for app.ontopaper.trace to idle
+    t =    48.24s Waiting 12.0s for "This one is ready to trace" StaticText to exist
+    t =    49.29s     Checking `Expect predicate `existsNoRetry == 1` for object "This one is ready to trace" StaticText`
+    t =    49.29s         Checking existence of `"This one is ready to trace" StaticText`
+    t =    49.32s Tap "buy" Button
+    t =    49.32s     Wait for app.ontopaper.trace to idle
+    t =    49.32s     Find the "buy" Button
+    t =    49.37s     Check for interrupting elements affecting "buy" Button
+    t =    49.41s     Synthesize event
+    t =    49.71s     Wait for app.ontopaper.trace to idle
+    t =    49.72s Waiting 20.0s for "Put it on my paper" Button to exist
+    t =    50.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    50.83s         Checking existence of `"Put it on my paper" Button`
+    t =    50.99s Waiting 12.0s for "Back to pictures" Button to exist
+    t =    52.04s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to pictures" Button`
+    t =    52.04s         Checking existence of `"Back to pictures" Button`
+    t =    52.06s Get all elements bound by index for: Elements matching predicate '"Back to pictures" IN identifiers'
+    t =    52.07s Find the "Back to pictures" Button
+    t =    52.11s Tap "chevron.left" Button
+    t =    52.12s     Wait for app.ontopaper.trace to idle
+    t =    52.12s     Find the "chevron.left" Button
+    t =    52.16s     Check for interrupting elements affecting "chevron.left" Button
+    t =    52.20s     Synthesize event
+    t =    52.51s     Wait for app.ontopaper.trace to idle
+    t =    53.54s Checking existence of `Window (First Match)`
+    t =    53.54s Find the Window (First Match)
+    t =    53.74s Added attachment named 'step-18-pictures-paid'
+    t =    53.76s Tear Down
+Test Case '-[OntoPaperUITests.TracingStoryTests testOwnPhotosAndPaying]' passed (54.220 seconds).
+Test Case '-[OntoPaperUITests.TracingStoryTests testSettingsAndLockedPicture]' started.
+    t =     0.00s Start Test at 2026-12-24 10:34:54.730
+    t =     0.09s Set Up
+    t =     0.09s Open app.ontopaper.trace
+    t =     0.09s     Launch app.ontopaper.trace
+    t =     0.09s         Terminate app.ontopaper.trace:10836
+    t =     2.48s         Setting up automation session
+    t =     6.98s         Wait for app.ontopaper.trace to idle
+    t =     8.94s Waiting 12.0s for "Choose a picture" Button to exist
+    t =     9.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose a picture" Button`
+    t =     9.95s         Checking existence of `"Choose a picture" Button`
+    t =    10.00s Get all elements bound by index for: Elements matching predicate '"Choose a picture" IN identifiers'
+    t =    10.05s Find the "Choose a picture" Button
+    t =    10.12s Tap "Choose a picture" Button
+    t =    10.12s     Wait for app.ontopaper.trace to idle
+    t =    10.12s     Find the "Choose a picture" Button
+    t =    10.15s     Check for interrupting elements affecting "Choose a picture" Button
+    t =    10.18s     Synthesize event
+    t =    10.63s     Wait for app.ontopaper.trace to idle
+    t =    10.71s Waiting 12.0s for "Pictures" StaticText to exist
+    t =    11.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Pictures" StaticText`
+    t =    11.75s         Checking existence of `"Pictures" StaticText`
+    t =    11.78s Waiting 12.0s for "Fruit" Button to exist
+    t =    12.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Fruit" Button`
+    t =    12.80s         Checking existence of `"Fruit" Button`
+    t =    12.89s Get all elements bound by index for: Elements matching predicate '"Fruit" IN identifiers'
+    t =    12.95s Find the "Fruit" Button
+    t =    13.04s Tap "Fruit" Button
+    t =    13.04s     Wait for app.ontopaper.trace to idle
+    t =    13.05s     Find the "Fruit" Button
+    t =    13.16s     Check for interrupting elements affecting "Fruit" Button
+    t =    13.24s     Synthesize event
+    t =    13.79s     Wait for app.ontopaper.trace to idle
+    t =    14.82s Checking existence of `Window (First Match)`
+    t =    14.83s Find the Window (First Match)
+    t =    15.05s Added attachment named 'step-20-pictures-fruit'
+    t =    15.05s Waiting 12.0s for "Birds" Button to exist
+    t =    16.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Birds" Button`
+    t =    16.07s         Checking existence of `"Birds" Button`
+    t =    16.21s Get all elements bound by index for: Elements matching predicate '"Birds" IN identifiers'
+    t =    16.25s Find the "Birds" Button
+    t =    16.31s Tap "Birds" Button
+    t =    16.31s     Wait for app.ontopaper.trace to idle
+    t =    16.32s     Find the "Birds" Button
+    t =    16.36s     Check for interrupting elements affecting "Birds" Button
+    t =    16.42s     Synthesize event
+    t =    16.77s     Wait for app.ontopaper.trace to idle
+    t =    17.79s Checking existence of `Window (First Match)`
+    t =    17.80s Find the Window (First Match)
+    t =    18.01s Added attachment named 'step-20-pictures-birds'
+    t =    18.01s Waiting 12.0s for "Sea life" Button to exist
+    t =    19.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Sea life" Button`
+    t =    19.02s         Checking existence of `"Sea life" Button`
+    t =    19.10s Get all elements bound by index for: Elements matching predicate '"Sea life" IN identifiers'
+    t =    19.14s Find the "Sea life" Button
+    t =    19.20s Tap "Sea life" Button
+    t =    19.20s     Wait for app.ontopaper.trace to idle
+    t =    19.21s     Find the "Sea life" Button
+    t =    19.25s     Check for interrupting elements affecting "Sea life" Button
+    t =    19.31s     Synthesize event
+    t =    19.62s     Wait for app.ontopaper.trace to idle
+    t =    20.63s Checking existence of `Window (First Match)`
+    t =    20.65s Find the Window (First Match)
+    t =    20.88s Added attachment named 'step-20-pictures-sea-life'
+    t =    20.88s Tap Button (First Match)
+    t =    20.89s     Wait for app.ontopaper.trace to idle
+    t =    20.89s     Find the Button (First Match)
+    t =    20.94s     Check for interrupting elements affecting "Sea star, locked" Button
+    t =    20.97s     Synthesize event
+    t =    20.98s         Scroll element to visible
+    t =    21.00s         Find the "Sea star, locked" Button
+    t =    21.15s         Computed hit point {108.33333333333333, 613} after scrolling to visible
+    t =    21.45s     Wait for app.ontopaper.trace to idle
+    t =    21.90s Waiting 12.0s for "This one is ready to trace" StaticText to exist
+    t =    22.93s     Checking `Expect predicate `existsNoRetry == 1` for object "This one is ready to trace" StaticText`
+    t =    22.93s         Checking existence of `"This one is ready to trace" StaticText`
+    t =    23.99s Checking existence of `Window (First Match)`
+    t =    23.99s Find the Window (First Match)
+    t =    24.22s Added attachment named 'step-25-paid-for-a-picture'
+    t =    24.23s Waiting 12.0s for "Not now" Button to exist
+    t =    25.24s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    25.24s         Checking existence of `"Not now" Button`
+    t =    25.28s Get all elements bound by index for: Elements matching predicate '"Not now" IN identifiers'
+    t =    25.35s Find the "Not now" Button
+    t =    25.41s Tap "Not now" Button
+    t =    25.41s     Wait for app.ontopaper.trace to idle
+    t =    25.42s     Find the "Not now" Button
+    t =    25.48s     Check for interrupting elements affecting "Not now" Button
+    t =    25.52s     Synthesize event
+    t =    25.83s     Wait for app.ontopaper.trace to idle
+    t =    26.16s Waiting 12.0s for "Settings" Button to exist
+    t =    27.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    27.20s         Checking existence of `"Settings" Button`
+    t =    27.23s Get all elements bound by index for: Elements matching predicate '"Settings" IN identifiers'
+    t =    27.26s Find the "Settings" Button
+    t =    27.30s Tap "Settings" Button
+    t =    27.30s     Wait for app.ontopaper.trace to idle
+    t =    27.30s     Find the "Settings" Button
+    t =    27.32s     Check for interrupting elements affecting "slider.horizontal.3" Button
+    t =    27.38s     Synthesize event
+    t =    27.38s         Scroll element to visible
+    t =    27.38s         Find the "slider.horizontal.3" Button
+    t =    27.42s         Computed hit point {360, 92.833333333333329} after scrolling to visible
+    t =    27.72s     Wait for app.ontopaper.trace to idle
+    t =    27.80s Waiting 12.0s for "Guide color" StaticText to exist
+    t =    28.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Guide color" StaticText`
+    t =    28.84s         Checking existence of `"Guide color" StaticText`
+    t =    30.00s Checking existence of `Window (First Match)`
+    t =    30.01s Find the Window (First Match)
+    t =    30.25s Added attachment named 'step-21-settings'
+    t =    30.25s Waiting 12.0s for "Help" Button to exist
+    t =    31.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Help" Button`
+    t =    31.29s         Checking existence of `"Help" Button`
+    t =    31.43s Get all elements bound by index for: Elements matching predicate '"Help" IN identifiers'
+    t =    31.48s Find the "Help" Button
+    t =    31.55s Tap "Help" Button
+    t =    31.55s     Wait for app.ontopaper.trace to idle
+    t =    31.55s     Find the "Help" Button
+    t =    31.61s     Check for interrupting elements affecting "Help" Button
+    t =    31.65s     Synthesize event
+    t =    32.03s     Wait for app.ontopaper.trace to idle
+    t =    33.43s Checking existence of `Window (First Match)`
+    t =    33.44s Find the Window (First Match)
+    t =    33.64s Added attachment named 'step-22-help'
+    t =    33.64s Waiting 12.0s for "Close" Button to exist
+    t =    34.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    34.67s         Checking existence of `"Close" Button`
+    t =    34.81s Get all elements bound by index for: Elements matching predicate '"Close" IN identifiers'
+    t =    34.96s Find the "Close" Button
+    t =    35.08s Tap "xmark" Button
+    t =    35.08s     Wait for app.ontopaper.trace to idle
+    t =    35.08s     Find the "xmark" Button
+    t =    35.14s     Check for interrupting elements affecting "xmark" Button
+    t =    35.20s     Synthesize event
+    t =    35.52s     Wait for app.ontopaper.trace to idle
+    t =    35.88s Tap Button (First Match)
+    t =    35.88s     Wait for app.ontopaper.trace to idle
+    t =    35.89s     Find the Button (First Match)
+    t =    36.06s     Check for interrupting elements affecting "Unlock everything, $19.99 once" Button
+    t =    36.11s     Synthesize event
+    t =    36.45s     Wait for app.ontopaper.trace to idle
+    t =    36.79s Waiting 12.0s for "Trace anything you like" StaticText to exist
+    t =    37.82s     Checking `Expect predicate `existsNoRetry == 1` for object "Trace anything you like" StaticText`
+    t =    37.82s         Checking existence of `"Trace anything you like" StaticText`
+    t =    38.87s Checking existence of `Window (First Match)`
+    t =    38.88s Find the Window (First Match)
+    t =    39.07s Added attachment named 'step-23-paid-from-settings'
+    t =    39.07s Waiting 12.0s for "Not now" Button to exist
+    t =    40.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    40.08s         Checking existence of `"Not now" Button`
+    t =    40.15s Get all elements bound by index for: Elements matching predicate '"Not now" IN identifiers'
+    t =    40.22s Find the "Not now" Button
+    t =    40.29s Tap "Not now" Button
+    t =    40.29s     Wait for app.ontopaper.trace to idle
+    t =    40.29s     Find the "Not now" Button
+    t =    40.35s     Check for interrupting elements affecting "Not now" Button
+    t =    40.41s     Synthesize event
+    t =    40.70s     Wait for app.ontopaper.trace to idle
+    t =    41.06s Tear Down
+Test Case '-[OntoPaperUITests.TracingStoryTests testSettingsAndLockedPicture]' passed (41.515 seconds).
+Test Case '-[OntoPaperUITests.TracingStoryTests testTimeLapse]' started.
+    t =     0.00s Start Test at 2026-12-24 10:35:36.246
+    t =     0.09s Set Up
+    t =     0.09s Open app.ontopaper.trace
+    t =     0.09s     Launch app.ontopaper.trace
+    t =     0.09s         Terminate app.ontopaper.trace:13043
+    t =    32.04s         Setting up automation session
+    t =    36.02s         Wait for app.ontopaper.trace to idle
+    t =    37.83s Waiting 12.0s for "Choose a picture" Button to exist
+    t =    38.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose a picture" Button`
+    t =    38.89s         Checking existence of `"Choose a picture" Button`
+    t =    38.94s Get all elements bound by index for: Elements matching predicate '"Choose a picture" IN identifiers'
+    t =    38.97s Find the "Choose a picture" Button
+    t =    39.04s Tap "Choose a picture" Button
+    t =    39.04s     Wait for app.ontopaper.trace to idle
+    t =    39.04s     Find the "Choose a picture" Button
+    t =    39.06s     Check for interrupting elements affecting "Choose a picture" Button
+    t =    39.12s     Synthesize event
+    t =    39.49s     Wait for app.ontopaper.trace to idle
+    t =    39.57s Waiting 12.0s for "Pictures" StaticText to exist
+    t =    40.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Pictures" StaticText`
+    t =    40.61s         Checking existence of `"Pictures" StaticText`
+    t =    40.63s Waiting 12.0s for "Settings" Button to exist
+    t =    41.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    41.63s         Checking existence of `"Settings" Button`
+    t =    41.66s Get all elements bound by index for: Elements matching predicate '"Settings" IN identifiers'
+    t =    41.70s Find the "Settings" Button
+    t =    41.79s Tap "slider.horizontal.3" Button
+    t =    41.80s     Wait for app.ontopaper.trace to idle
+    t =    41.81s     Find the "slider.horizontal.3" Button
+    t =    41.86s     Check for interrupting elements affecting "slider.horizontal.3" Button
+    t =    41.91s     Synthesize event
+    t =    42.22s     Wait for app.ontopaper.trace to idle
+    t =    42.73s Waiting 5.0s for "Make a time-lapse" Switch to exist
+    t =    43.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Make a time-lapse" Switch`
+    t =    43.77s         Checking existence of `"Make a time-lapse" Switch`
+    t =    43.87s Tap "Make a time-lapse" Switch[0.93, 0.50]
+    t =    43.88s     Wait for app.ontopaper.trace to idle
+    t =    43.88s     Find the "Make a time-lapse" Switch
+    t =    43.98s     Check for interrupting elements affecting "Make a time-lapse" Switch
+    t =    44.06s     Synthesize event
+    t =    44.06s         Find the "Make a time-lapse" Switch
+    t =    44.20s         Find the "Make a time-lapse" Switch
+    t =    44.31s         Find the "Make a time-lapse" Switch
+    t =    44.70s     Wait for app.ontopaper.trace to idle
+    t =    46.01s Find the "Make a time-lapse" Switch
+    t =    46.07s Waiting 12.0s for "Close" Button to exist
+    t =    47.10s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    47.10s         Checking existence of `"Close" Button`
+    t =    47.46s Get all elements bound by index for: Elements matching predicate '"Close" IN identifiers'
+    t =    47.50s Find the "Close" Button
+    t =    47.65s Tap "xmark" Button
+    t =    47.65s     Wait for app.ontopaper.trace to idle
+    t =    47.66s     Find the "xmark" Button
+    t =    47.71s     Check for interrupting elements affecting "xmark" Button
+    t =    47.75s     Synthesize event
+    t =    48.07s     Wait for app.ontopaper.trace to idle
+    t =    48.45s Waiting 12.0s for "Amaryllis" Button to exist
+    t =    49.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Amaryllis" Button`
+    t =    49.46s         Checking existence of `"Amaryllis" Button`
+    t =    49.52s Get all elements bound by index for: Elements matching predicate '"Amaryllis" IN identifiers'
+    t =    49.58s Find the "Amaryllis" Button
+    t =    49.64s Tap "Amaryllis" Button
+    t =    49.64s     Wait for app.ontopaper.trace to idle
+    t =    49.65s     Find the "Amaryllis" Button
+    t =    49.68s     Check for interrupting elements affecting "Amaryllis" Button
+    t =    49.71s     Synthesize event
+    t =    50.04s     Wait for app.ontopaper.trace to idle
+    t =    50.08s Waiting 12.0s for "Put it on my paper" Button to exist
+    t =    51.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    51.08s         Checking existence of `"Put it on my paper" Button`
+    t =    51.15s Get all elements bound by index for: Elements matching predicate '"Put it on my paper" IN identifiers'
+    t =    51.16s Find the "Put it on my paper" Button
+    t =    51.23s Tap "Put it on my paper" Button
+    t =    51.23s     Wait for app.ontopaper.trace to idle
+    t =    51.23s     Find the "Put it on my paper" Button
+    t =    51.25s     Check for interrupting elements affecting "Put it on my paper" Button
+    t =    51.30s     Synthesize event
+    t =    51.62s     Wait for app.ontopaper.trace to idle
+    t =    51.63s Waiting 12.0s for "Open the camera" Button to exist
+    t =    52.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Open the camera" Button`
+    t =    52.66s         Checking existence of `"Open the camera" Button`
+    t =    52.74s Get all elements bound by index for: Elements matching predicate '"Open the camera" IN identifiers'
+    t =    52.80s Find the "Open the camera" Button
+    t =    52.91s Tap "Open the camera" Button
+    t =    52.91s     Wait for app.ontopaper.trace to idle
+    t =    52.91s     Find the "Open the camera" Button
+    t =    52.96s     Check for interrupting elements affecting "Open the camera" Button
+    t =    53.02s     Synthesize event
+    t =    53.35s     Wait for app.ontopaper.trace to idle
+    t =    53.35s Waiting 12.0s for "Lock it here" Button to exist
+    t =    54.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Lock it here" Button`
+    t =    54.40s         Checking existence of `"Lock it here" Button`
+    t =    54.42s Get all elements bound by index for: Elements matching predicate '"Lock it here" IN identifiers'
+    t =    54.44s Find the "Lock it here" Button
+    t =    54.49s Tap "Lock it here" Button
+    t =    54.49s     Wait for app.ontopaper.trace to idle
+    t =    54.50s     Find the "Lock it here" Button
+    t =    54.53s     Check for interrupting elements affecting "Lock it here" Button
+    t =    54.56s     Synthesize event
+    t =    54.88s     Wait for app.ontopaper.trace to idle
+    t =    61.90s Waiting 12.0s for "Finish" Button to exist
+    t =    62.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Finish" Button`
+    t =    62.95s         Checking existence of `"Finish" Button`
+    t =    63.01s Get all elements bound by index for: Elements matching predicate '"Finish" IN identifiers'
+    t =    63.04s Find the "Finish" Button
+    t =    63.24s Tap "Finish" Button
+    t =    63.24s     Wait for app.ontopaper.trace to idle
+    t =    63.25s     Find the "Finish" Button
+    t =    63.30s     Check for interrupting elements affecting "Finish" Button
+    t =    63.48s     Synthesize event
+    t =    63.81s     Wait for app.ontopaper.trace to idle
+    t =    63.82s Waiting 12.0s for "You drew that" StaticText to exist
+    t =    64.88s     Checking `Expect predicate `existsNoRetry == 1` for object "You drew that" StaticText`
+    t =    64.88s         Checking existence of `"You drew that" StaticText`
+    t =    65.08s Waiting 5.0s for Button (First Match) to exist
+    t =    66.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    66.09s         Checking existence of `Button (First Match)`
+    t =    67.15s Checking existence of `Window (First Match)`
+    t =    67.16s Find the Window (First Match)
+    t =    67.41s Added attachment named 'step-19-finished-time-lapse'
+    t =    67.41s Tear Down
+Test Case '-[OntoPaperUITests.TracingStoryTests testTimeLapse]' passed (67.767 seconds).
+Test Case '-[OntoPaperUITests.TracingStoryTests testWithoutTheCamera]' started.
+    t =     0.00s Start Test at 2026-12-24 10:36:44.014
+    t =     0.05s Set Up
+    t =     0.05s Open app.ontopaper.trace
+    t =     0.05s     Launch app.ontopaper.trace
+    t =     0.05s         Terminate app.ontopaper.trace:15304
+    t =    11.45s         Setting up automation session
+    t =    13.89s         Wait for app.ontopaper.trace to idle
+    t =    15.47s Waiting 12.0s for "Choose a picture" Button to exist
+    t =    16.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose a picture" Button`
+    t =    16.52s         Checking existence of `"Choose a picture" Button`
+    t =    16.61s Get all elements bound by index for: Elements matching predicate '"Choose a picture" IN identifiers'
+    t =    16.65s Find the "Choose a picture" Button
+    t =    16.72s Tap "Choose a picture" Button
+    t =    16.72s     Wait for app.ontopaper.trace to idle
+    t =    16.73s     Find the "Choose a picture" Button
+    t =    16.76s     Check for interrupting elements affecting "Choose a picture" Button
+    t =    16.80s     Synthesize event
+    t =    17.13s     Wait for app.ontopaper.trace to idle
+    t =    17.24s Waiting 12.0s for "Pictures" StaticText to exist
+    t =    18.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Pictures" StaticText`
+    t =    18.27s         Checking existence of `"Pictures" StaticText`
+    t =    18.31s Waiting 12.0s for "Amaryllis" Button to exist
+    t =    19.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Amaryllis" Button`
+    t =    19.33s         Checking existence of `"Amaryllis" Button`
+    t =    19.41s Get all elements bound by index for: Elements matching predicate '"Amaryllis" IN identifiers'
+    t =    19.49s Find the "Amaryllis" Button
+    t =    19.59s Tap "Amaryllis" Button
+    t =    19.59s     Wait for app.ontopaper.trace to idle
+    t =    19.59s     Find the "Amaryllis" Button
+    t =    19.69s     Check for interrupting elements affecting "Amaryllis" Button
+    t =    19.74s     Synthesize event
+    t =    20.06s     Wait for app.ontopaper.trace to idle
+    t =    20.17s Waiting 12.0s for "Put it on my paper" Button to exist
+    t =    21.18s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my paper" Button`
+    t =    21.18s         Checking existence of `"Put it on my paper" Button`
+    t =    21.27s Get all elements bound by index for: Elements matching predicate '"Put it on my paper" IN identifiers'
+    t =    21.31s Find the "Put it on my paper" Button
+    t =    21.35s Tap "Put it on my paper" Button
+    t =    21.35s     Wait for app.ontopaper.trace to idle
+    t =    21.35s     Find the "Put it on my paper" Button
+    t =    21.36s     Check for interrupting elements affecting "Put it on my paper" Button
+    t =    21.39s     Synthesize event
+    t =    21.69s     Wait for app.ontopaper.trace to idle
+    t =    21.70s Waiting 12.0s for "Open the camera" Button to exist
+    t =    22.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Open the camera" Button`
+    t =    22.74s         Checking existence of `"Open the camera" Button`
+    t =    22.85s Get all elements bound by index for: Elements matching predicate '"Open the camera" IN identifiers'
+    t =    22.94s Find the "Open the camera" Button
+    t =    23.00s Tap "Open the camera" Button
+    t =    23.00s     Wait for app.ontopaper.trace to idle
+    t =    23.00s     Find the "Open the camera" Button
+    t =    23.02s     Check for interrupting elements affecting "Open the camera" Button
+    t =    23.08s     Synthesize event
+    t =    23.40s     Wait for app.ontopaper.trace to idle
+    t =    23.41s Waiting 12.0s for "The camera is off" StaticText to exist
+    t =    24.42s     Checking `Expect predicate `existsNoRetry == 1` for object "The camera is off" StaticText`
+    t =    24.42s         Checking existence of `"The camera is off" StaticText`
+    t =    25.49s Checking existence of `Window (First Match)`
+    t =    25.50s Find the Window (First Match)
+    t =    25.79s Added attachment named 'step-24-camera-off'
+    t =    25.79s Waiting 12.0s for "Back to pictures" Button to exist
+    t =    26.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Back to pictures" Button`
+    t =    26.85s         Checking existence of `"Back to pictures" Button`
+    t =    26.90s Get all elements bound by index for: Elements matching predicate '"Back to pictures" IN identifiers'
+    t =    26.93s Find the "Back to pictures" Button
+    t =    26.97s Tap "Back to pictures" Button
+    t =    26.97s     Wait for app.ontopaper.trace to idle
+    t =    26.98s     Find the "Back to pictures" Button
+    t =    27.01s     Check for interrupting elements affecting "Back to pictures" Button
+    t =    27.06s     Synthesize event
+    t =    27.41s     Wait for app.ontopaper.trace to idle
+    t =    27.43s Waiting 12.0s for "Pictures" StaticText to exist
+    t =    28.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Pictures" StaticText`
+    t =    28.48s         Checking existence of `"Pictures" StaticText`
+    t =    28.56s Tear Down
+Test Case '-[OntoPaperUITests.TracingStoryTests testWithoutTheCamera]' passed (28.848 seconds).
+Test Suite 'TracingStoryTests' passed at 2026-12-24 10:37:12.865.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 303.730 (303.737) seconds
+Test Suite 'OntoPaperUITests.xctest' passed at 2026-12-24 10:37:12.885.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 303.730 (303.758) seconds
+Test Suite 'All tests' passed at 2026-12-24 10:37:12.886.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 303.730 (303.761) seconds
+2026-12-24 10:37:16.904 xcodebuild[4667:16332] [MT] IDETestOperationsObserverDebug: 548.768 elapsed -- Testing started completed.
+2026-12-24 10:37:16.906 xcodebuild[4667:16332] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 10:37:16.906 xcodebuild[4667:16332] [MT] IDETestOperationsObserverDebug: 548.768 sec, +548.768 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/iPhone17.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
