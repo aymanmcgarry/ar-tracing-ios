@@ -5,7 +5,7 @@ import Observation
 /// and the same photo never counts twice.
 @MainActor
 @Observable
-final class FreePhotos {
+final class PhotoAllowance {
     static let limit = 3
     private static let key = "freePhotosUsed"
 

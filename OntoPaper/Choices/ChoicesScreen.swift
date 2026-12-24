@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct SettingsScreen: View {
-    @Environment(AppModel.self) private var model
+struct ChoicesScreen: View {
+    @Environment(Desk.self) private var desk
     @Environment(\.dismiss) private var dismiss
     @State private var page: Page?
     @State private var message: String?
@@ -10,7 +10,7 @@ struct SettingsScreen: View {
     enum Page: String, Identifiable { case stand, help, privacy; var id: Self { self } }
 
     var body: some View {
-        @Bindable var preferences = model.preferences
+        @Bindable var choices = desk.choices
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
@@ -22,33 +22,33 @@ struct SettingsScreen: View {
                     Text("Guide color").font(.bold())
                     HStack(spacing: 14) {
                         ForEach(GuideColor.allCases) { item in
-                            Button { preferences.guideColor = item } label: {
+                            Button { choices.guideColor = item } label: {
                                 Circle().fill(item.color).frame(width: 44, height: 44)
-                                    .overlay { if item == preferences.guideColor { Circle().stroke(Color.ink, lineWidth: 3).padding(-6) } }
+                                    .overlay { if item == choices.guideColor { Circle().stroke(Color.ink, lineWidth: 3).padding(-6) } }
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(item.name)
-                            .accessibilityAddTraits(item == preferences.guideColor ? .isSelected : [])
+                            .accessibilityAddTraits(item == choices.guideColor ? .isSelected : [])
                         }
                     }
                 }
                 .padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.mist, in: .rect(cornerRadius: 24))
 
                 VStack(spacing: 0) {
-                    Toggle(isOn: $preferences.makesTimeLapse) { Text("Make a time-lapse").font(.strong()) }.tint(.hot).frame(minHeight: 62)
+                    Toggle(isOn: $choices.makesTimeLapse) { Text("Make a time-lapse").font(.strong()) }.tint(.hot).frame(minHeight: 62)
                     row("How to rest your phone") { page = .stand }
-                    if model.purchases.isPaid {
+                    if desk.unlock.isOpen {
                         line
                         HStack { Text("Everything is open"); Spacer(); Image(systemName: "checkmark").foregroundStyle(Color.leaf) }.font(.strong()).frame(minHeight: 62)
                     } else {
-                        row("Unlock everything", detail: model.purchases.product.map { "\($0.displayPrice) once" }) { showsPay = true }
+                        row("Unlock everything", detail: desk.unlock.offer.map { "\($0.displayPrice) once" }) { showsPay = true }
                     }
-                    row("Restore purchase") { Task { message = await model.purchases.restore() ? "Everything is open again." : "No earlier purchase was found for this Apple Account." } }
+                    row("Restore purchase") { Task { message = await desk.unlock.restore() ? "Everything is open again." : "No earlier purchase was found for this Apple Account." } }
                     row("Help") { page = .help }
                     row("Privacy: nothing leaves your phone") { page = .privacy }
                 }
                 .padding(.horizontal, 20).background(Color.mist, in: .rect(cornerRadius: 24))
-                Text("\(AppInfo.name) \(AppInfo.version)").font(.plain(14)).foregroundStyle(Color.quiet).frame(maxWidth: .infinity)
+                Text("\(Facts.name) \(Facts.version)").font(.plain(14)).foregroundStyle(Color.quiet).frame(maxWidth: .infinity)
             }
             .padding(.horizontal, 20).padding(.top, 22).padding(.bottom, 30)
         }
@@ -58,11 +58,11 @@ struct SettingsScreen: View {
         .sheet(item: $page) { page in
             switch page {
             case .stand: StandScreen(action: { self.page = nil }, button: "Got it")
-            case .help: HelpScreen()
-            case .privacy: PrivacyScreen()
+            case .help: HelpPage()
+            case .privacy: PrivacyPage()
             }
         }
-        .fullScreenCover(isPresented: $showsPay) { PayScreen(reason: .settings) { showsPay = false } }
+        .fullScreenCover(isPresented: $showsPay) { UnlockScreen(reason: .settings) { showsPay = false } }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
     }
 
@@ -84,7 +84,7 @@ struct SettingsScreen: View {
     }
 }
 
-struct HelpScreen: View {
+struct HelpPage: View {
     private let answers = [
         ("My guide won’t stay on the paper", "The guide stays still on your screen, so the phone has to stay still too. Rest it on something steady. If it gets bumped, tap Line up, or drag the picture back."),
         ("I can’t see the whole page", "Raise the phone a little. On some iPhones you can also tap 1× before you lock the picture, to get a wider view."),
@@ -102,20 +102,21 @@ struct HelpScreen: View {
                     Text(answer).font(.plain())
                 }
             }
-            if let email = AppInfo.contactEmail, let link = URL(string: "mailto:\(email)") { Link("Write to us", destination: link).font(.bold()).tint(.hot) }
+            if let link = Facts.contactLink { Link("Write to us", destination: link).font(.bold()).tint(.hot) }
         }
     }
 }
 
-struct PrivacyScreen: View {
+struct PrivacyPage: View {
     var body: some View {
         TextPage(title: "Privacy") {
             Text("Nothing leaves your phone").font(.bold(18))
-            Text("\(AppInfo.name) has no account, no ads and no tracking. It does not send your photos, your drawings or anything about you to anyone.")
+            Text("\(Facts.name) has no account, no ads and no tracking. It does not send your photos, your drawings or anything about you to anyone.")
             Text("The camera is only used to show your paper. Nothing is recorded unless you turn on time-lapse, and that video stays on your phone.")
             Text("When you pick a photo, the app sees only that one photo. When you save a drawing, the app can add it to Photos but cannot look at what is there.")
             Text("Unfinished drawings are kept on your phone until you finish or remove them. Deleting the app deletes them.")
             Text("Apple handles payments. The app only learns whether everything is unlocked.")
+            if let link = Facts.privacyLink { Link("Read this on the web", destination: link).font(.bold()).tint(.hot) }
         }
     }
 }

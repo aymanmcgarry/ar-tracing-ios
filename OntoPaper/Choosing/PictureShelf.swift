@@ -1,8 +1,8 @@
 import PhotosUI
 import SwiftUI
 
-struct PicturesScreen: View {
-    @Environment(AppModel.self) private var model
+struct PictureShelf: View {
+    @Environment(Desk.self) private var desk
     @State private var group = Picture.Group.flowers
     @State private var picked: PhotosPickerItem?
 
@@ -12,9 +12,9 @@ struct PicturesScreen: View {
                 HStack {
                     Text("Pictures").font(.title(38)).accessibilityAddTraits(.isHeader)
                     Spacer()
-                    RoundButton("slider.horizontal.3", "Settings", fill: .mist, tint: .leaf) { model.showsSettings = true }
+                    RoundButton("slider.horizontal.3", "Settings", fill: .mist, tint: .leaf) { desk.showsChoices = true }
                 }
-                if !model.drafts.cards.isEmpty { keepGoing }
+                if !desk.drafts.cards.isEmpty { keepGoing }
                 myPhoto
                 tabs
                 grid
@@ -24,11 +24,11 @@ struct PicturesScreen: View {
         .scrollIndicators(.hidden)
         .foregroundStyle(Color.ink)
         .background(Color.white.ignoresSafeArea())
-        .overlay { if model.isLoadingPhoto { LoadingPhoto() } }
+        .overlay { if desk.isLoadingPhoto { LoadingPhoto() } }
         .onChange(of: picked) { _, item in
             guard let item else { return }
             picked = nil
-            Task { await model.choose(photo: try? await item.loadTransferable(type: Data.self)) }
+            Task { await desk.choose(photo: try? await item.loadTransferable(type: Data.self)) }
         }
     }
 
@@ -39,7 +39,7 @@ struct PicturesScreen: View {
             Text("Keep going").font(.bold(18)).accessibilityAddTraits(.isHeader)
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
-                    ForEach(model.drafts.cards) { card in DraftCard(card: card).containerRelativeFrame(.horizontal) }
+                    ForEach(desk.drafts.cards) { card in DraftCard(card: card).containerRelativeFrame(.horizontal) }
                 }
                 .scrollTargetLayout()
             }
@@ -54,7 +54,7 @@ struct PicturesScreen: View {
     @ViewBuilder private var myPhoto: some View {
         #if targetEnvironment(simulator)
         if let path = ProcessInfo.processInfo.environment["DEMO_PHOTO"], !path.isEmpty {
-            Button { Task { await model.choose(photo: demoData(path)) } } label: { photoCard }.buttonStyle(.plain).accessibilityIdentifier("myPhoto")
+            Button { Task { await desk.choose(photo: demoData(path)) } } label: { photoCard }.buttonStyle(.plain).accessibilityIdentifier("myPhoto")
         } else { photoPicker }
         #else
         photoPicker
@@ -82,8 +82,8 @@ struct PicturesScreen: View {
                 .frame(height: 112).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 6) {
                 Text("Use my photo").font(.title(27))
-                if !model.purchases.isPaid {
-                    Text(model.freePhotos.left > 0 ? "\(model.freePhotos.left) left for free" : "Free photos used").font(.strong(16))
+                if !desk.unlock.isOpen {
+                    Text(desk.allowance.left > 0 ? "\(desk.allowance.left) left for free" : "Free photos used").font(.strong(16))
                 }
             }
             .padding(.leading, 20)
@@ -122,8 +122,8 @@ struct PicturesScreen: View {
             ForEach(0..<2, id: \.self) { side in
                 LazyVStack(spacing: 9) {
                     ForEach(pictures.filter { $0.offset % 2 == side }, id: \.element.id) { spot, picture in
-                        Button { model.choose(picture) } label: {
-                            Plate(picture: picture, color: Color.plates[(spot + spot / 6) % Color.plates.count], isLocked: !picture.free && !model.purchases.isPaid)
+                        Button { desk.choose(picture) } label: {
+                            Plate(picture: picture, color: Color.plates[(spot + spot / 6) % Color.plates.count], isLocked: !picture.free && !desk.unlock.isOpen)
                                 .frame(height: spot == 1 ? 180 : 214)
                         }
                         .buttonStyle(.plain)
@@ -167,7 +167,7 @@ struct Plate: View {
 }
 
 private struct DraftCard: View {
-    @Environment(AppModel.self) private var model
+    @Environment(Desk.self) private var desk
     let card: Drafts.Card
     @State private var asksToRemove = false
 
@@ -178,7 +178,7 @@ private struct DraftCard: View {
     }
 
     var body: some View {
-        Button { model.resume(card.id) } label: {
+        Button { desk.resume(card.id) } label: {
             HStack(alignment: .top, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(card.title).font(.title(27)).lineLimit(2).minimumScaleFactor(0.7)
@@ -209,7 +209,7 @@ private struct DraftCard: View {
             .buttonStyle(.plain).accessibilityLabel("Remove \(card.title)").padding(12)
         }
         .confirmationDialog("Remove this unfinished drawing? Your paper drawing is not affected.", isPresented: $asksToRemove, titleVisibility: .visible) {
-            Button("Remove", role: .destructive) { model.drafts.remove(card.id) }
+            Button("Remove", role: .destructive) { desk.drafts.remove(card.id) }
         }
     }
 }

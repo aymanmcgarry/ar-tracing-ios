@@ -1,0 +1,32 @@
+name: Try on a Mac
+# Only ever started by hand. The free Mac minutes are shared with other projects.
+on:
+  workflow_dispatch:
+    inputs:
+      phone: { default: "iPhone 17", description: "Kind of iPhone" }
+      ipad: { default: "", description: "Kind of iPad to try as well, like iPad (A16)" }
+      tests: { default: "", description: "Single tests, like OntoPaperUITests/TracingStoryTests/testBump" }
+permissions:
+  contents: write
+jobs:
+  try:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      TESTS: ${{ inputs.tests }}
+      PHONE: ${{ inputs.phone }}
+      IPAD: ${{ inputs.ipad }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen
+      - run: tools/on-mac.sh "$PHONE" ${IPAD:+"$IPAD"}
+      - name: Keep the logs and pictures on their own branch
+        if: always()
+        working-directory: ${{ runner.temp }}/report
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b check-results
+          git add .
+          git -c user.name=mac -c user.email=mac@users.noreply.github.com commit -q -m "Tried ${GITHUB_SHA:0:7}"
+          git push -q --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" check-results

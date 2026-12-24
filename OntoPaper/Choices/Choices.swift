@@ -18,7 +18,7 @@ enum GuideColor: String, CaseIterable, Identifiable {
 
 @MainActor
 @Observable
-final class Preferences {
+final class Choices {
     var guideColor: GuideColor { didSet { store.set(guideColor.rawValue, forKey: "guideColor") } }
     var makesTimeLapse: Bool { didSet { store.set(makesTimeLapse, forKey: "timeLapse") } }
     var sawWelcome: Bool { didSet { store.set(sawWelcome, forKey: "sawWelcome") } }

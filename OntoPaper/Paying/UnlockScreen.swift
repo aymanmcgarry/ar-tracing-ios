@@ -1,14 +1,14 @@
 import SwiftUI
 
 /// Shows the very picture they picked, already half turned into lines.
-struct PayScreen: View {
-    @Environment(AppModel.self) private var model
+struct UnlockScreen: View {
+    @Environment(Desk.self) private var desk
     @Environment(\.openURL) private var open
-    let reason: AppModel.PayReason
+    let reason: Desk.LockedBy
     let close: () -> Void
-    @State private var isBusy = false
-    @State private var message: String?
-    @State private var showsPrivacy = false
+    @State private var isPaying = false
+    @State private var answer: String?
+    @State private var readsPrivacy = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -16,17 +16,17 @@ struct PayScreen: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(headline).font(.title(38)).lineSpacing(-3).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                 Text(explanation).font(.plain()).foregroundStyle(Color.pale).fixedSize(horizontal: false, vertical: true)
-                Button { Task { await buy() } } label: { if isBusy { ProgressView().tint(.white) } else { Text(buttonText) } }
-                    .buttonStyle(.pill).disabled(isBusy).padding(.top, 6).accessibilityIdentifier("buy")
+                Button { Task { await buy() } } label: { if isPaying { ProgressView().tint(.white) } else { Text(buttonText) } }
+                    .buttonStyle(.pill).disabled(isPaying).padding(.top, 6).accessibilityIdentifier("buy")
                 Text("One payment. Never a subscription.").font(.strong(15)).frame(maxWidth: .infinity)
                 HStack {
                     Button("Not now", action: close)
                     Spacer()
-                    Button("Restore") { Task { await restore() } }.disabled(isBusy)
+                    Button("Restore") { Task { await restore() } }.disabled(isPaying)
                     Spacer()
-                    Button("Terms") { open(AppInfo.appleTerms) }
+                    Button("Terms") { open(Facts.appleTerms) }
                     Spacer()
-                    Button("Privacy") { showsPrivacy = true }
+                    Button("Privacy") { readsPrivacy = true }
                 }
                 .font(.strong(14)).foregroundStyle(Color.pale).buttonStyle(.plain).frame(minHeight: 44)
             }
@@ -36,9 +36,9 @@ struct PayScreen: View {
         }
         .background(Color.leaf.ignoresSafeArea())
         .overlay(alignment: .topTrailing) { RoundButton("xmark", "Close", action: close).padding(.trailing, 18).padding(.top, 6) }
-        .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
-        .sheet(isPresented: $showsPrivacy) { PrivacyScreen() }
-        .task { if model.purchases.shelf == .failed { await model.purchases.load() } }
+        .alert(answer ?? "", isPresented: Binding(get: { answer != nil }, set: { if !$0 { answer = nil } })) { Button("OK") {} }
+        .sheet(isPresented: $readsPrivacy) { PrivacyPage() }
+        .task { await desk.unlock.askPrice() }
     }
 
     private var headline: String {
@@ -52,7 +52,7 @@ struct PayScreen: View {
         }
     }
 
-    private var buttonText: String { model.purchases.product.map { "Unlock for \($0.displayPrice)" } ?? "Unlock everything" }
+    private var buttonText: String { desk.unlock.offer.map { "Unlock for \($0.displayPrice)" } ?? "Unlock everything" }
 
     private var hero: some View {
         GeometryReader { space in
@@ -69,28 +69,27 @@ struct PayScreen: View {
     }
 
     /// Red goes well with photos. Many of the built-in pictures are red themselves, and all of them stand out on blue.
-    private var backdrop: Color { reason != .settings && model.work?.isPhoto == true ? .hot : Color(hex: 0x8DB8FF) }
+    private var backdrop: Color { reason != .settings && desk.work?.isPhoto == true ? .hot : Color(hex: 0x8DB8FF) }
 
     private var heroPicture: (lines: Image, whole: Image) {
-        guard reason != .settings, let work = model.work, let guide = work.guide else { return (Art.amaryllisLines, Art.amaryllis) }
+        guard reason != .settings, let work = desk.work, let guide = work.guide else { return (Art.amaryllisLines, Art.amaryllis) }
         return (Image(uiImage: guide.image), Image(uiImage: UIImage(cgImage: work.base)))
     }
 
     private func buy() async {
-        isBusy = true
-        defer { isBusy = false }
-        if model.purchases.product == nil { await model.purchases.load() }
-        switch await model.purchases.buy() {
-        case .bought: close()
-        case .cancelled: break
-        case .waiting: message = "This purchase is waiting for approval. Everything opens by itself once it is approved."
-        case .failed(let reason): message = reason
+        isPaying = true
+        defer { isPaying = false }
+        switch await desk.unlock.pay() {
+        case .opened: close()
+        case .changedMind: break
+        case .needsApproval: answer = "This purchase is waiting for approval. Everything opens by itself once it is approved."
+        case .problem(let reason): answer = reason
         }
     }
 
     private func restore() async {
-        isBusy = true
-        defer { isBusy = false }
-        if await model.purchases.restore() { close() } else { message = "No earlier purchase was found for this Apple Account." }
+        isPaying = true
+        defer { isPaying = false }
+        if await desk.unlock.restore() { close() } else { answer = "No earlier purchase was found for this Apple Account." }
     }
 }

@@ -29,21 +29,21 @@ struct StandScreen: View {
     }
 }
 
-struct CameraOffScreen: View {
-    @Environment(AppModel.self) private var model
+struct NoCameraScreen: View {
+    @Environment(Desk.self) private var desk
     @Environment(\.openURL) private var open
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Group {
-                if let guide = model.work?.guide { GuideView(guide: guide, color: .white, isFlipped: model.work?.look.isFlipped ?? false).opacity(0.35) } else { Color.clear }
+                if let guide = desk.work?.guide { GuideView(guide: guide, color: .white, isFlipped: desk.work?.look.isFlipped ?? false).opacity(0.35) } else { Color.clear }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity).padding(.vertical, 24).accessibilityHidden(true)
             Text("The camera is off").font(.title(38)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-            Text("\(AppInfo.name) needs it to show your sheet of paper. Your picture is waiting.").font(.plain()).foregroundStyle(Color.pale)
+            Text("\(Facts.name) needs it to show your sheet of paper. Your picture is waiting.").font(.plain()).foregroundStyle(Color.pale)
                 .fixedSize(horizontal: false, vertical: true)
             Button("Open iPhone Settings") { if let settings = URL(string: UIApplication.openSettingsURLString) { open(settings) } }.buttonStyle(.pill).padding(.top, 12)
-            Button("Back to pictures", action: model.backToPictures).font(.bold()).frame(maxWidth: .infinity, minHeight: 52)
+            Button("Back to pictures", action: desk.backToPictures).font(.bold()).frame(maxWidth: .infinity, minHeight: 52)
         }
         .padding(.horizontal, 28).padding(.bottom, 12)
         .foregroundStyle(.white)

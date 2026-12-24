@@ -29,7 +29,7 @@ final class AppTests: XCTestCase {
     }
 
     func testThreePhotosAreFreeAndTheSameOneCountsOnce() throws {
-        let store = try shelf(), photos = FreePhotos(store: store)
+        let store = try shelf(), photos = PhotoAllowance(store: store)
         photos.count("a")
         photos.count("a")
         XCTAssertEqual(photos.left, 2)
@@ -37,7 +37,7 @@ final class AppTests: XCTestCase {
         photos.count("c")
         XCTAssertFalse(photos.allows("d"))
         XCTAssertTrue(photos.allows("a"))
-        XCTAssertEqual(FreePhotos(store: store).left, 0, "still counted after the app is opened again")
+        XCTAssertEqual(PhotoAllowance(store: store).left, 0, "still counted after the app is opened again")
     }
 
     func testGuidesAreMadeInTime() async throws {

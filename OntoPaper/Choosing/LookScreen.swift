@@ -2,15 +2,15 @@ import SwiftUI
 
 /// Photo, Shading or Lines, and how much detail.
 struct LookScreen: View {
-    @Environment(AppModel.self) private var model
+    @Environment(Desk.self) private var desk
     @State private var cut: Double?
 
     var body: some View {
-        if let work = model.work {
+        if let work = desk.work {
             @Bindable var work = work
             VStack(spacing: 0) {
                 HStack {
-                    RoundButton("chevron.left", "Back to pictures", action: model.backToPictures)
+                    RoundButton("chevron.left", "Back to pictures", action: desk.backToPictures)
                     Spacer()
                     Text(work.title).font(.bold()).foregroundStyle(Color.ink).lineLimit(1).accessibilityAddTraits(.isHeader)
                     Spacer()
@@ -26,7 +26,7 @@ struct LookScreen: View {
                     if work.cutOut != nil {
                         Toggle(isOn: $work.look.removesBackground) { Text("Remove background").font(.bold()) }.tint(.hot).frame(minHeight: 44)
                     }
-                    Button("Put it on my paper", action: model.putOnPaper).buttonStyle(.pill).disabled(work.guide == nil).padding(.top, 2)
+                    Button("Put it on my paper", action: desk.putOnPaper).buttonStyle(.pill).disabled(work.guide == nil).padding(.top, 2)
                 }
                 .animation(.snappy, value: work.look.style)
             }

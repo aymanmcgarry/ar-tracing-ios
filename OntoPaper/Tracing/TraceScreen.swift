@@ -2,25 +2,25 @@ import SwiftUI
 
 /// The camera with the guide on top. Place it, lock it, draw.
 struct TraceScreen: View {
-    @Environment(AppModel.self) private var model
+    @Environment(Desk.self) private var desk
     @State private var isPeeking = false
     @State private var showsLock = false
     @State private var before: Placement?
 
-    private var isPlacing: Bool { model.tracing == .placing }
+    private var isPlacing: Bool { desk.tracing == .placing }
 
     var body: some View {
         ZStack {
             GeometryReader { space in
                 ZStack {
                     Color.black
-                    CameraPicture(camera: model.camera)
-                    if let work = model.work, let guide = work.guide { picture(work, guide, in: space.size) }
+                    PaperView(camera: desk.camera)
+                    if let work = desk.work, let guide = work.guide { picture(work, guide, in: space.size) }
                 }
                 .contentShape(.rect)
                 .gesture(moves(in: space.size), including: isPlacing ? .all : .subviews)
-                .onAppear { model.onScreen(space.size) }
-                .onChange(of: space.size) { _, size in model.onScreen(size) }
+                .onAppear { desk.onScreen(space.size) }
+                .onChange(of: space.size) { _, size in desk.onScreen(size) }
             }
             .ignoresSafeArea()
             if showsLock {
@@ -31,18 +31,18 @@ struct TraceScreen: View {
             VStack(spacing: 0) {
                 topRow.padding(.horizontal, 20).padding(.top, 6)
                 Spacer()
-                if isPlacing, model.camera.canGoWider, model.camera.state == .running {
-                    Button(model.camera.isWide ? "0.5×" : "1×") { withAnimation { model.camera.toggleWide() } }
+                if isPlacing, desk.camera.seesWider, desk.camera.status == .live {
+                    Button(desk.camera.isWide ? "0.5×" : "1×") { withAnimation { desk.camera.switchView() } }
                         .font(.bold(16)).foregroundStyle(.white).frame(width: 52, height: 44).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
                         .buttonStyle(.plain).padding(.bottom, 12)
-                        .accessibilityLabel(model.camera.isWide ? "Closer view" : "Wider view, shows more paper")
+                        .accessibilityLabel(desk.camera.isWide ? "Closer view" : "Wider view, shows more paper")
                 }
                 bottom
             }
-            if case .failed(let reason) = model.camera.state { failed(reason) }
+            if case .broken(let reason) = desk.camera.status { failed(reason) }
         }
         .statusBarHidden(false)
-        .onChange(of: model.tracing) { old, new in
+        .onChange(of: desk.tracing) { old, new in
             guard new == .locked, old == .placing else { return }
             withAnimation(.bouncy) { showsLock = true }
             Task {
@@ -56,7 +56,7 @@ struct TraceScreen: View {
 
     private func picture(_ work: Work, _ guide: Guide, in screen: CGSize) -> some View {
         let size = work.placement.size(of: guide.size, in: screen)
-        return GuideView(guide: guide, color: model.preferences.guideColor.color, isFlipped: work.look.isFlipped)
+        return GuideView(guide: guide, color: desk.choices.guideColor.color, isFlipped: work.look.isFlipped)
             .opacity(isPeeking ? 0 : work.strength)
             .animation(.easeOut(duration: 0.12), value: isPeeking)
             .overlay { if isPlacing { handles(work, in: screen) } }
@@ -114,7 +114,7 @@ struct TraceScreen: View {
     }
 
     private func change(_ edit: (Work, Placement) -> Void) {
-        guard isPlacing, let work = model.work else { return }
+        guard isPlacing, let work = desk.work else { return }
         let start = before ?? work.placement
         before = start
         edit(work, start)
@@ -124,25 +124,25 @@ struct TraceScreen: View {
 
     private var topRow: some View {
         HStack {
-            RoundButton("chevron.left", "Back", fill: Color(hex: 0x0A2F22).opacity(0.8), tint: .white, action: model.leaveTrace)
+            RoundButton("chevron.left", "Back", fill: Color(hex: 0x0A2F22).opacity(0.8), tint: .white, action: desk.leaveTrace)
             Spacer()
             status
             Spacer()
-            if model.camera.hasLight {
-                RoundButton(model.camera.isLightOn ? "flashlight.on.fill" : "flashlight.off.fill", model.camera.isLightOn ? "Turn the light off" : "Turn the light on",
-                            fill: model.camera.isLightOn ? Color(hex: 0xFFD23F) : Color(hex: 0x0A2F22).opacity(0.8), tint: model.camera.isLightOn ? .ink : .white) { model.camera.toggleLight() }
+            if desk.camera.hasLamp {
+                RoundButton(desk.camera.isLampOn ? "flashlight.on.fill" : "flashlight.off.fill", desk.camera.isLampOn ? "Turn the light off" : "Turn the light on",
+                            fill: desk.camera.isLampOn ? Color(hex: 0xFFD23F) : Color(hex: 0x0A2F22).opacity(0.8), tint: desk.camera.isLampOn ? .ink : .white) { desk.camera.switchLamp() }
             } else { Color.clear.frame(width: 44, height: 44) }
         }
     }
 
     @ViewBuilder private var status: some View {
-        switch model.tracing {
+        switch desk.tracing {
         case .placing:
-            Button { withAnimation(.snappy) { model.work?.placement = Placement() } } label: { pill("arrow.counterclockwise", "Reset") }.buttonStyle(.plain)
+            Button { withAnimation(.snappy) { desk.work?.placement = Placement() } } label: { pill("arrow.counterclockwise", "Reset") }.buttonStyle(.plain)
         case .locked:
             if isPeeking { pill("eye", "Guide hidden") }
-            else if model.camera.isDark, !model.camera.isLightOn { pill("flashlight.on.fill", "Dark? Use the light") }
-            else { Button(action: model.unlock) { pill("lock", "Locked in place") }.buttonStyle(.plain).accessibilityHint("Unlocks the picture") }
+            else if desk.camera.isDim, !desk.camera.isLampOn { pill("flashlight.on.fill", "Dark? Use the light") }
+            else { Button(action: desk.unlock) { pill("lock", "Locked in place") }.buttonStyle(.plain).accessibilityHint("Unlocks the picture") }
         case .moved, .liningUp: pill("arrow.triangle.2.circlepath", "Phone moved")
         }
     }
@@ -153,12 +153,12 @@ struct TraceScreen: View {
     }
 
     @ViewBuilder private var bottom: some View {
-        switch model.tracing {
+        switch desk.tracing {
         case .placing:
             Panel {
                 Text("Move it where you want the drawing").font(.strong(16))
-                Button(action: model.lock) { Label("Lock it here", systemImage: "lock") }.buttonStyle(.pill)
-                    .disabled(model.camera.state != .running || model.work?.guide == nil)
+                Button(action: desk.lock) { Label("Lock it here", systemImage: "lock") }.buttonStyle(.pill)
+                    .disabled(desk.camera.status != .live || desk.work?.guide == nil)
             }
         case .locked: tracingPanel
         case .moved, .liningUp:
@@ -169,17 +169,17 @@ struct TraceScreen: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(spacing: 10) {
-                    Button { Task { await model.lineUp() } } label: { if model.tracing == .liningUp { ProgressView().tint(.white) } else { Text("Line up") } }.buttonStyle(.pill)
-                    Button("I’ll drag it") { model.dragInstead() }.buttonStyle(.pill(.white.opacity(0.12), .white))
+                    Button { Task { await desk.lineUp() } } label: { if desk.tracing == .liningUp { ProgressView().tint(.white) } else { Text("Line up") } }.buttonStyle(.pill)
+                    Button("I’ll drag it") { desk.dragInstead() }.buttonStyle(.pill(.white.opacity(0.12), .white))
                 }
-                .disabled(model.tracing == .liningUp)
+                .disabled(desk.tracing == .liningUp)
             }
         }
     }
 
     private var tracingPanel: some View {
         Panel {
-            if let work = model.work {
+            if let work = desk.work {
                 @Bindable var work = work
                 Slide(name: "Fade", value: $work.strength, range: 0.05...1).opacity(isPeeking ? 0.5 : 1)
             }
@@ -192,8 +192,8 @@ struct TraceScreen: View {
                     .accessibilityAddTraits(.isButton).accessibilityLabel(isPeeking ? "Show the guide" : "Hide the guide")
                     .accessibilityAction { isPeeking.toggle() }
                     .accessibilityIdentifier("peek")
-                Button { Task { await model.finish() } } label: { if model.isFinishing { ProgressView().tint(Color.ink) } else { Text("Finish") } }
-                    .buttonStyle(.pill(.white, .ink, height: 54)).frame(width: 118).disabled(model.isFinishing)
+                Button { Task { await desk.finish() } } label: { if desk.isFinishing { ProgressView().tint(Color.ink) } else { Text("Finish") } }
+                    .buttonStyle(.pill(.white, .ink, height: 54)).frame(width: 118).disabled(desk.isFinishing)
             }
         }
     }
@@ -201,7 +201,7 @@ struct TraceScreen: View {
     private func failed(_ reason: String) -> some View {
         VStack(spacing: 16) {
             Text(reason).font(.strong()).multilineTextAlignment(.center)
-            Button("Try again", action: model.openCamera).buttonStyle(.pill)
+            Button("Try again", action: desk.openCamera).buttonStyle(.pill)
         }
         .foregroundStyle(Color.ink).padding(24).background(.white, in: .rect(cornerRadius: 28)).padding(36)
     }

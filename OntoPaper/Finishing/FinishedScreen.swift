@@ -2,21 +2,21 @@ import AVKit
 import SwiftUI
 
 struct FinishedScreen: View {
-    @Environment(AppModel.self) private var model
+    @Environment(Desk.self) private var desk
     @State private var isSaving = false
     @State private var isSaved = false
     @State private var film: AVPlayer?
 
     var body: some View {
-        @Bindable var preferences = model.preferences
+        @Bindable var choices = desk.choices
         VStack(spacing: 14) {
             HStack {
-                RoundButton("chevron.left", "Keep drawing", fill: .black.opacity(0.14), tint: .white, action: model.keepDrawing)
+                RoundButton("chevron.left", "Keep drawing", fill: .black.opacity(0.14), tint: .white, action: desk.keepDrawing)
                 Spacer()
-                Button("Done", action: model.done).font(.bold()).frame(minWidth: 60, minHeight: 44).contentShape(.rect)
+                Button("Done", action: desk.done).font(.bold()).frame(minWidth: 60, minHeight: 44).contentShape(.rect)
             }
             Text("You drew that").font(.title(46)).minimumScaleFactor(0.7).lineLimit(1).accessibilityAddTraits(.isHeader)
-            if let drawing = model.drawing {
+            if let drawing = desk.drawing {
                 Image(uiImage: drawing.page).resizable().scaledToFit().clipShape(.rect(cornerRadius: 6))
                     .rotationEffect(.degrees(-2.5)).shadow(color: Color(hex: 0x6B0F0A).opacity(0.5), radius: 16, y: 14)
                     .padding(.horizontal, 22).padding(.vertical, 10)
@@ -25,7 +25,7 @@ struct FinishedScreen: View {
                 if let url = drawing.film {
                     Button { film = AVPlayer(url: url) } label: { filmRow(drawing) }.buttonStyle(.plain)
                 } else {
-                    Toggle(isOn: $preferences.makesTimeLapse) {
+                    Toggle(isOn: $choices.makesTimeLapse) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Time-lapse next time").font(.bold())
                             Text("A short video of your drawing").font(.plain(14))
@@ -52,7 +52,7 @@ struct FinishedScreen: View {
         }
     }
 
-    private func filmRow(_ drawing: AppModel.Drawing) -> some View {
+    private func filmRow(_ drawing: Desk.Drawing) -> some View {
         HStack(spacing: 14) {
             Image(systemName: "play.fill").font(.system(size: 24)).foregroundStyle(Color.hot).frame(width: 58, height: 58).background(.white, in: .rect(cornerRadius: 16))
             VStack(alignment: .leading, spacing: 2) {
@@ -70,10 +70,13 @@ struct FinishedScreen: View {
     private func save() async {
         isSaving = true
         defer { isSaving = false }
-        switch await model.saveDrawing() {
-        case .saved: withAnimation { isSaved = true }
-        case .refused: model.say("Saving is turned off for \(AppInfo.name). You can allow it in iPhone Settings, under Photos, or use Share.")
-        case .failed: model.say("It couldn’t be saved. Check that your iPhone has room, then try again.")
+        do {
+            try await desk.saveDrawing()
+            withAnimation { isSaved = true }
+        } catch DrawingSaver.Problem.notAllowed {
+            desk.say("Saving is turned off for \(Facts.name). You can allow it in iPhone Settings, under Photos, or use Share.")
+        } catch {
+            desk.say("It couldn’t be saved. Check that your iPhone has room, then try again.")
         }
     }
 }

@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct WelcomeScreen: View {
-    @Environment(AppModel.self) private var model
+struct FirstLook: View {
+    @Environment(Desk.self) private var desk
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -14,7 +14,7 @@ struct WelcomeScreen: View {
                     .accessibilityAddTraits(.isHeader)
                 Text("Pick a picture, look through your phone and follow the lines. No account.").font(.plain()).foregroundStyle(Color.pale)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Choose a picture", action: model.leaveWelcome).buttonStyle(.pill).padding(.top, 8)
+                Button("Choose a picture", action: desk.leaveWelcome).buttonStyle(.pill).padding(.top, 8)
             }
             .padding(.horizontal, 28).padding(.bottom, 16)
         }
