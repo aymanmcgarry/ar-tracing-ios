@@ -21,7 +21,7 @@ The search words were chosen by searching each country's own App Store on Decemb
 - **Subtitle (27 of 30):** Calca dibujos con la cámara
 - **Keywords (100 of 100):** calco,dibujar,plantilla,lápiz,línea,boceto,arte,flor,ave,imagen,copiar,contorno,hoja,trazar,mariposa
 - **Captions:** 1 Pasa cualquier foto al papel. 2 Apoya tu iPhone y sigue las líneas. 3 ¿Se movió? Alinéalo otra vez. 4 Tus fotos, hechas líneas. 5 10 imágenes nuevas cada mes
-- **Plan:** Colección completa. Todas las imágenes y todas tus fotos (42 of 45)
+- **Plan:** Colección completa. Todo, 10 imágenes nuevas al mes y tus fotos (44 of 45)
 - **Description:**
 
   Elige una imagen, apoya tu iPhone sobre una hoja de papel y sigue las líneas que ves en la pantalla.
