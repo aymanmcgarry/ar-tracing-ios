@@ -8,6 +8,7 @@ struct TraceScreen: View {
     @State private var before: Placement?
     @State private var asksHand = false
 
+    private var isHidden: Bool { isPeeking || desk.isLooking }
     private var isPlacing: Bool { desk.tracing == .placing }
 
     var body: some View {
@@ -39,7 +40,7 @@ struct TraceScreen: View {
                         .buttonStyle(.plain).padding(.bottom, 12)
                         .accessibilityLabel(desk.camera.isWide ? Text("Closer view") : Text("Wider view, shows more paper"))
                 }
-                if desk.tracing == .locked, desk.work?.guide != nil { partByPart.padding(.bottom, 12) }
+                if desk.tracing == .locked, desk.work?.guide != nil { helpers.padding(.horizontal, 20).padding(.bottom, 12) }
                 bottom
             }
             if case .broken(let reason) = desk.camera.status { failed(reason) }
@@ -63,8 +64,9 @@ struct TraceScreen: View {
         let size = work.placement.size(of: guide.size, in: screen)
         // The other parts stay faintly visible, so it is clear where the lines go on.
         return GuideView(guide: guide, color: desk.choices.guideColor.color, isFlipped: work.look.isFlipped)
-            .opacity(isPeeking ? 0 : work.strength * (desk.parts == nil ? 1 : 0.18))
+            .opacity(isHidden ? 0 : work.strength * (desk.parts == nil ? 1 : 0.18))
             .animation(.easeOut(duration: 0.12), value: isPeeking)
+            .animation(.easeInOut(duration: 0.35), value: desk.isLooking)
             .overlay { if isPlacing { handles(work, in: screen) } }
             .frame(width: size.width, height: size.height)
             .rotationEffect(.radians(work.placement.angle))
@@ -75,7 +77,7 @@ struct TraceScreen: View {
             .accessibilityAdjustableAction { way in
                 if isPlacing { resize(work, to: work.placement.scale * (way == .increment ? 1.1 : 1 / 1.1)) }
             }
-            .overlay { if let parts = desk.parts, !isPeeking { onePart(parts, work, guide, in: screen) } }
+            .overlay { if let parts = desk.parts, !isHidden { onePart(parts, work, guide, in: screen) } }
     }
 
     private func onePart(_ parts: Parts, _ work: Work, _ guide: Guide, in screen: CGSize) -> some View {
@@ -168,7 +170,7 @@ struct TraceScreen: View {
         case .placing:
             Button { withAnimation(.snappy) { desk.work?.placement = Placement() } } label: { pill("arrow.counterclockwise", "Reset") }.buttonStyle(.plain)
         case .locked:
-            if isPeeking { pill("eye", "Guide hidden") }
+            if isHidden { pill("eye", "Guide hidden") }
             else if desk.camera.isDim, !desk.camera.isLampOn { pill("flashlight.on.fill", "Dark? Use the light") }
             else { Button(action: desk.liftLock) { pill("lock", "Locked in place") }.buttonStyle(.plain).accessibilityHint("Unlocks the picture") }
         case .moved, .liningUp: pill("arrow.triangle.2.circlepath", "Phone moved")
@@ -226,6 +228,32 @@ struct TraceScreen: View {
         }
     }
 
+    @ViewBuilder private var helpers: some View {
+        if desk.parts == nil {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { partByPart; liftToLook(isShort: false) }
+                HStack(spacing: 10) { partByPart; liftToLook(isShort: true) }
+            }
+        } else { partByPart }
+    }
+
+    /// White while it is on.
+    private func liftToLook(isShort: Bool) -> some View {
+        let isOn = desk.choices.liftsToLook
+        return Button { withAnimation(.snappy) { desk.switchLiftToLook(!isOn) } } label: {
+            HStack(spacing: 8) {
+                Image(systemName: isOn ? "hand.raised.fill" : "hand.raised.slash")
+                if !isShort { Text("Lift to look").fixedSize() }
+            }
+            .font(.bold(16)).foregroundStyle(isOn ? Color.ink : .white)
+            .padding(.horizontal, isShort ? 0 : 16).frame(minWidth: 52, minHeight: 44).background(isOn ? .white : Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("Lift to look"))
+        .accessibilityHint(Text("Hides the guide for a moment when your hand leaves the paper"))
+        .accessibilityAddTraits(isOn ? [.isToggle, .isSelected] : .isToggle)
+    }
+
     /// Draws one part at a time, in an order that keeps the hand off finished pencil lines.
     @ViewBuilder private var partByPart: some View {
         if let parts = desk.parts {
@@ -238,7 +266,7 @@ struct TraceScreen: View {
             .foregroundStyle(.white).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
         } else {
             Button { asksHand = true } label: {
-                Label("Part by part", systemImage: "square.grid.2x2").font(.bold(16)).foregroundStyle(.white)
+                Label("Part by part", systemImage: "square.grid.2x2").fixedSize().font(.bold(16)).foregroundStyle(.white)
                     .padding(.horizontal, 18).frame(minHeight: 44).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
             }
             .buttonStyle(.plain)

@@ -198,6 +198,31 @@ final class DeskTests: XCTestCase {
         XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
     }
 
+    /// The hand leaves: the guide steps aside for a moment. The hand is back, or time is up: it returns.
+    func testTheGuideStepsAsideWhenTheHandLeaves() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.hand(.left)
+        XCTAssertFalse(desk.isLooking, "never before the picture is locked")
+        desk.lock()
+        desk.hand(.left)
+        XCTAssertTrue(desk.isLooking)
+        XCTAssertNotNil(desk.note, "says once what happens")
+        desk.hand(.cameBack)
+        XCTAssertFalse(desk.isLooking)
+        desk.hand(.left)
+        try await wait("it comes back by itself") { !desk.isLooking }
+        desk.hand(.left)
+        desk.liftLock()
+        XCTAssertFalse(desk.isLooking, "nobody can place a picture they don't see")
+        desk.lock()
+        desk.switchLiftToLook(false)
+        desk.hand(.left)
+        XCTAssertFalse(desk.isLooking, "switched off")
+        XCTAssertFalse(freshDesk().choices.liftsToLook, "and it stays off")
+        desk.leaveTrace()
+    }
+
     /// The parts belong to a locked picture. Moving it or opening it again starts with the whole one.
     func testPartsGoAwayWhenThePictureMoves() async throws {
         desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))

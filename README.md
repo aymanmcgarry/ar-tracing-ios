@@ -7,6 +7,7 @@ Working name. Not in the App Store yet.
 - 130 built-in pictures from old natural history books, 10 new ones with every monthly update, or your own photo with the background removed.
 - Turns any picture into lines or shading, with a Detail slider.
 - Lays it over the live camera. Move, turn and resize it, then lock it.
+- Lift to look: the guide fades for three seconds when the drawing hand leaves the paper, without touching the phone.
 - Part by part: splits any picture into six parts with about the same amount of lines, in an order that keeps the drawing hand off finished lines.
 - Notices when the phone was bumped, and lines the guide up with the page again.
 - Takes a clean picture of the finished page, and a time-lapse if you turn it on.
@@ -20,7 +21,7 @@ Free: 24 pictures, 3 of your own photos, every tool. The Full Shelf plan, $4.99 
 | `OntoPaper/Start` | Opening the app, and `Desk`: what is on screen and what happens next |
 | `OntoPaper/Choosing` | Built-in pictures, own photos, unfinished drawings, how the picture should look |
 | `OntoPaper/Guides` | Cutting out a subject, lines and shading |
-| `OntoPaper/Tracing` | The camera, placing and locking, part by part, time-lapse, bumps and Line up |
+| `OntoPaper/Tracing` | The camera, placing and locking, part by part, the hand watcher, time-lapse, bumps and Line up |
 | `OntoPaper/Finishing` | The finished page, saving and sharing |
 | `OntoPaper/Paying` | The monthly plan |
 | `OntoPaper/Choices` | Settings, help and privacy |

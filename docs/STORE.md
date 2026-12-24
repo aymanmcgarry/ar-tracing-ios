@@ -8,10 +8,10 @@ Nothing here has been sent to Apple. Every line has to match a promise that a te
 - **Keywords (96 of 100):** drawing,sketch,camera,picture,stencil,art,outline,pencil,lines,copy,flowers,birds,beginner,craft
   Left out: lucida (a rival's name) and learn (there are no lessons). Check the searches again when gate 3 has passed.
   Searches to aim for: tracing paper (6 of the first 10 apps are small), trace photo (5 of 9). Not ar drawing, tracing app or camera lucida, which are full of big apps.
-- **Screenshots and captions:** the result, how it works, then the rest. The first one changes when the feature that sets us apart is settled. Bold text, with the key word larger.
-  1. An own photo with one part lit up over a half-drawn page: Trace any photo, **part by part**
-  2. A flower half drawn: Rest your phone, **follow the lines**
-  3. The fifth part, with the rest drawn: Keep your hand **off your lines**
+- **Screenshots and captions:** what sets it apart, how it works, then the rest. Picture 1 has to come from a real iPhone. If Lift to look fails on real paper, it goes, and picture 2 comes first. Bold text, with the key word larger.
+  1. A half-drawn flower with the hand away and no guide on it: Lift your hand, **see your drawing**
+  2. The same flower with the guide and the hand: Rest your phone, **follow the lines**
+  3. An own photo with one part lit up: One step at a time, **part by part**
   4. An own photo as lines: Your photos, **turned into lines**
   5. The Line up panel: Bumped the phone? **Line it up**
   6. The page New every month: Every month **10 new pictures**
@@ -22,6 +22,8 @@ Nothing here has been sent to Apple. Every line has to match a promise that a te
   Pick a picture, rest your iPhone above a sheet of paper, and follow the lines you see on the screen.
 
   Start with one of the old flower, fruit, bird and sea life plates, or with your own photo. Onto Paper removes the background and turns it into clean lines or shading. Lay it over your page, lock it and draw. If the phone gets bumped, tap Line up and the picture goes back over your page. At the end you get a clean picture of your drawing, and a time-lapse if you turned it on.
+
+  Lift to look: take your hand off the paper and the guide fades for a moment, so you see only your own lines. Your phone stays untouched on its stand. Switch it off whenever you like.
 
   Draw part by part: choose your drawing hand, and Onto Paper splits the picture into six parts, in an order that keeps your hand off finished lines.
 
@@ -58,6 +60,7 @@ One unfinished drawing waits at the top of the Pictures screen, exactly where it
 ## Notes for the reviewer
 - The app lays a picture over the live camera, so it needs a real iPhone, resting about 8 inches above a sheet of paper. A recording from a real iPhone goes with the submission.
 - To try it for free: Choose a picture, Amaryllis, Put it on my paper, Continue, Lock it here, Finish.
+- **What sets it apart, Lift to look:** after Lock it here, move a hand over the paper for a few seconds and take it away. The guide fades for three seconds, so the person sees only their own lines, and comes back by itself. The button Lift to look switches it off. The app compares very small copies of the camera frames in memory. It doesn't look for a person and keeps nothing. None of the apps we compared on December 24, 2026 states this.
 - **Part by part:** after Lock it here, tap Part by part above the panel, choose Right hand or Left hand, then Next part. It works with every picture and every photo, and it is free.
 - To see the plan: tap any picture with a lock, or Settings, Full Shelf. The camera, the tracing and every tool are free. The plan is for pictures and for more of your own photos.
 - **The page with the price comes up by itself once.** That is after someone's first finished drawing, when they tap Done. It can be closed at once, and closing leads back to the drawing. It never comes up by itself again, and not at all for someone who has the plan, has seen the page before, or while the price can't be loaded. It also opens when someone taps a locked picture or Full Shelf in Settings.

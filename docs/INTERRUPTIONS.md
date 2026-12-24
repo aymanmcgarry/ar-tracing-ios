@@ -13,6 +13,6 @@ Nothing someone made may be lost. Each case has an automatic test where a simula
 | A saved drawing is damaged | The others still open | `testADamagedDrawingDoesNotTakeTheOthersWithIt` |
 | An update changes how drawings are saved | Each one carries a version number, and the oldest still opens | `testSavedDrawingsCarryAVersionNumber`, `testADrawingFromVersionOneStillOpens` |
 | The plan ends in the middle of a drawing | The drawing can be finished, saved and shared | `testAStartedDrawingCanBeFinishedWithoutThePlan` |
-| The phone gets warm, or Low Power Mode is on | The camera shows 15 pictures a second instead of 30. The time-lapse goes by the clock, so it stays right | `testTheCameraTakesItEasyOnAWarmOrTiredPhone`, an hour of drawing on a real iPhone |
+| The phone gets warm, or Low Power Mode is on | The camera shows 15 pictures a second instead of 30, and Lift to look checks for the hand half as often. The time-lapse goes by the clock, so it stays right | `testTheCameraTakesItEasyOnAWarmOrTiredPhone`, an hour of drawing on a real iPhone |
 
 People own what they make: Save and Share are free for every drawing and time-lapse, and every unfinished drawing can be removed in the app.

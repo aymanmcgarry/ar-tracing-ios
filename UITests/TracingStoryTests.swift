@@ -158,6 +158,24 @@ final class TracingStoryTests: HandsOnTests {
         tap("Not now")
     }
 
+    /// A hand draws and leaves. The guide steps aside without a touch, comes back, and can be told to stay.
+    func testLiftToLook() {
+        switches.append("-hand")
+        open()
+        putOnPaper("Amaryllis")
+        XCTAssertFalse(app.buttons["Lift to look"].exists, "only once the picture is locked")
+        tap("Lock it here")
+        shoot("41-lift-to-look")
+        XCTAssertTrue(app.staticTexts["Guide hidden"].waitForExistence(timeout: 30), "the hand left")
+        shoot("42-hand-away")
+        XCTAssertTrue(app.staticTexts["Guide hidden"].waitForNonExistence(timeout: 8), "and the guide is back")
+        tap("Lift to look")
+        XCTAssertFalse(app.staticTexts["Guide hidden"].waitForExistence(timeout: 16), "switched off, it stays")
+        shoot("43-lift-to-look-off")
+        tap("Finish")
+        see("You drew that")
+    }
+
     /// Drawing part by part, with either hand, from the first part to the last.
     func testPartByPart() {
         open()

@@ -15,9 +15,7 @@ final class StorePicturesTests: HandsOnTests {
         XCTAssertTrue(app.buttons["Right hand"].waitForExistence(timeout: 5))
         tap("Right hand")
         tap("Next part")
-        shoot("store-1-parts")
-        for _ in 0..<3 { tap("Next part") }
-        shoot("store-3-hand")
+        shoot("store-3-parts")
         tap("Back")
         see("Pictures")
         buttons(starting: "New pictures: Hummingbirds").tap()
@@ -31,6 +29,16 @@ final class StorePicturesTests: HandsOnTests {
         XCTAssertTrue(app.buttons["Finish"].waitForExistence(timeout: 5))
         sleep(1)
         shoot("store-2-tracing")
+    }
+
+    /// Only for the layout. The real one is taken on an iPhone above real paper.
+    func testHandAwayForTheStore() {
+        switches.append("-hand")
+        open()
+        putOnPaper("Amaryllis")
+        tap("Lock it here")
+        XCTAssertTrue(app.staticTexts["Guide hidden"].waitForExistence(timeout: 30))
+        shoot("store-1-lift")
     }
 
     func testBumpForTheStore() {

@@ -29,6 +29,9 @@ enum GuideColor: String, CaseIterable, Identifiable {
 final class Choices {
     var guideColor: GuideColor { didSet { store.set(guideColor.rawValue, forKey: "guideColor") } }
     var makesTimeLapse: Bool { didSet { store.set(makesTimeLapse, forKey: "timeLapse") } }
+    /// The guide fades while the drawing hand is away. On until someone switches it off.
+    var liftsToLook: Bool { didSet { store.set(liftsToLook, forKey: "liftToLook") } }
+    var sawLift: Bool { didSet { store.set(sawLift, forKey: "sawLift") } }
     var sawWelcome: Bool { didSet { store.set(sawWelcome, forKey: "sawWelcome") } }
     /// The page with the price was shown, by itself or because they asked. It never comes up by itself again.
     var sawPrice: Bool { didSet { store.set(sawPrice, forKey: "sawPrice") } }
@@ -40,6 +43,8 @@ final class Choices {
         self.store = store
         guideColor = GuideColor(rawValue: store.string(forKey: "guideColor") ?? "") ?? .red
         makesTimeLapse = store.bool(forKey: "timeLapse")
+        liftsToLook = store.object(forKey: "liftToLook") as? Bool ?? true
+        sawLift = store.bool(forKey: "sawLift")
         sawWelcome = store.bool(forKey: "sawWelcome")
         sawPrice = store.bool(forKey: "sawPrice")
         sawStand = store.bool(forKey: "sawStand")

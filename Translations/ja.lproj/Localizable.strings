@@ -181,3 +181,6 @@
 "The parts come in an order that keeps your hand off finished lines." = "描き終えた線に手が触れにくい順番で進みます。";
 "Right hand" = "右手";
 "Left hand" = "左手";
+"Lift to look" = "手を離して見る";
+"Hides the guide for a moment when your hand leaves the paper" = "紙から手を離すと、ガイドがしばらく消えます";
+"Your hand is away, so the guide steps aside. It comes back by itself." = "手が離れたので、ガイドがしばらく消えます。自動で戻ります。";

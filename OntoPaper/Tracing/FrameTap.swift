@@ -11,6 +11,9 @@ final class FrameTap: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @u
     /// Called about once a second with whether the paper is badly lit.
     var onGlance: (@Sendable (Bool) -> Void)?
     private var film: TimeLapse?
+    private var hand: HandWatcher?
+    private var onHand: (@Sendable (HandWatcher.News) -> Void)?
+    private var untilLook = 0
     private var requests: [(CGImage?) -> Void] = []
     private var untilGlance = 0
     private let painter = CIContext(options: [.cacheIntermediates: false])
@@ -22,10 +25,19 @@ final class FrameTap: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @u
     func take(_ frame: CVPixelBuffer) {
         film?.add(frame)
         answer(with: frame)
+        lookForHand(in: frame)
         untilGlance -= 1
         guard untilGlance < 0 else { return }
         untilGlance = 30
         onGlance?(lens?.isStraining ?? false)
+    }
+
+    private func lookForHand(in frame: CVPixelBuffer) {
+        guard hand != nil else { return }
+        untilLook -= 1
+        guard untilLook < 0, let cells = HandWatcher.cells(of: frame) else { return }
+        untilLook = HandWatcher.every - 1
+        if let news = hand?.look(at: cells) { onHand?(news) }
     }
 
     private func answer(with frame: CVPixelBuffer?) {
@@ -50,6 +62,11 @@ final class FrameTap: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @u
     func dryUp() { line.async { self.answer(with: nil) } }
 
     func roll(_ film: TimeLapse) { line.async { self.film = film } }
+
+    /// Starts from an empty paper every time. Nil stops it.
+    func watchHand(_ news: (@Sendable (HandWatcher.News) -> Void)?) {
+        line.async { (self.onHand, self.hand, self.untilLook) = (news, news == nil ? nil : HandWatcher(), 0) }
+    }
 
     func cut() async -> URL? {
         let done: TimeLapse? = await withCheckedContinuation { reply in

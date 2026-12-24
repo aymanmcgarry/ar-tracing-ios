@@ -181,3 +181,6 @@
 "The parts come in an order that keeps your hand off finished lines." = "El orden de las partes evita que apoyes la mano en las líneas que ya dibujaste.";
 "Right hand" = "Mano derecha";
 "Left hand" = "Mano izquierda";
+"Lift to look" = "Levanta y mira";
+"Hides the guide for a moment when your hand leaves the paper" = "Oculta la guía por un momento cuando tu mano sale del papel";
+"Your hand is away, so the guide steps aside. It comes back by itself." = "Quitaste la mano, así que la guía se oculta un momento. Vuelve sola.";

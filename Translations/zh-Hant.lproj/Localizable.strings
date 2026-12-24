@@ -181,3 +181,6 @@
 "The parts come in an order that keeps your hand off finished lines." = "各區的順序會讓手避開已經畫好的線條。";
 "Right hand" = "右手";
 "Left hand" = "左手";
+"Lift to look" = "移開手看畫";
+"Hides the guide for a moment when your hand leaves the paper" = "手離開紙張時，暫時隱藏參考圖";
+"Your hand is away, so the guide steps aside. It comes back by itself." = "你的手移開了，參考圖會暫時消失，之後會自動回來。";

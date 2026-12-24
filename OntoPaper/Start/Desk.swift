@@ -31,6 +31,8 @@ final class Desk {
     private(set) var tracing = Tracing.placing
     /// Set while they draw the picture part by part.
     var parts: Parts?
+    /// The drawing hand is away, so the guide steps aside for a moment.
+    private(set) var isLooking = false
     private(set) var isLoadingPhoto = false
     private(set) var isFinishing = false
     /// A time-lapse is being filmed. The screen has to say so.
@@ -42,6 +44,7 @@ final class Desk {
     @ObservationIgnored private let motion = MotionWatcher()
     @ObservationIgnored private var lastGoodFrame: CGImage?
     @ObservationIgnored private var frameKeeper: Task<Void, Never>?
+    @ObservationIgnored private var lookTimer: Task<Void, Never>?
     @ObservationIgnored private var noteTimer: Task<Void, Never>?
     @ObservationIgnored private var screenSize = CGSize(width: 393, height: 852)
     /// True once this drawing has been locked, so going back must not lose it.
@@ -204,6 +207,7 @@ final class Desk {
                 await checkForMove(turned: 2)
             }
         }
+        if Facts.isTest("-hand") { camera.pretend.draw() }
         #endif
     }
 
@@ -224,6 +228,7 @@ final class Desk {
         UIApplication.shared.isIdleTimerDisabled = true
         camera.freeze(true)
         lastGoodFrame = nil
+        watchHand()
         motion.start { [weak self] turned in Task { await self?.checkForMove(turned: turned) } }
         frameKeeper?.cancel()
         frameKeeper = Task { [weak self] in
@@ -244,6 +249,43 @@ final class Desk {
         motion.stop()
         frameKeeper?.cancel()
         frameKeeper = nil
+        camera.watchHand(nil)
+        endLook()
+    }
+
+    // MARK: Looking at the drawing
+
+    static let lookSeconds = 3.0
+
+    func switchLiftToLook(_ isOn: Bool) {
+        choices.liftsToLook = isOn
+        watchHand()
+    }
+
+    private func watchHand() {
+        endLook()
+        guard choices.liftsToLook, tracing == .locked else { return camera.watchHand(nil) }
+        camera.watchHand { [weak self] news in self?.hand(news) }
+    }
+
+    /// Off the paper: the guide fades, so they see only their own lines. It comes back after a moment, or at once with the hand.
+    func hand(_ news: HandWatcher.News) {
+        guard news == .left, tracing == .locked, choices.liftsToLook, !isFinishing else { return endLook() }
+        isLooking = true
+        if !choices.sawLift {
+            choices.sawLift = true
+            say("Your hand is away, so the guide steps aside. It comes back by itself.")
+        }
+        lookTimer?.cancel()
+        lookTimer = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(Self.lookSeconds))
+            if !Task.isCancelled { self?.isLooking = false }
+        }
+    }
+
+    private func endLook() {
+        lookTimer?.cancel()
+        isLooking = false
     }
 
     /// The phone was knocked. Only speak up when the page really looks different.
@@ -254,6 +296,8 @@ final class Desk {
         guard tracing == .locked else { return }
         let hasMoved = change.map { $0.shift(in: CGSize(width: old.width, height: old.height)) > 0.008 || abs($0.angle) > 0.008 }
         if hasMoved ?? (turned > 1) {
+            camera.watchHand(nil)
+            endLook()
             withAnimation(.snappy) { tracing = .moved }
             UINotificationFeedbackGenerator().notificationOccurred(.warning)
         } else { watch() }

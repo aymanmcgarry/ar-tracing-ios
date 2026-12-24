@@ -117,6 +117,12 @@ final class PaperCamera {
     /// A small copy of what the camera sees now. Nil while it is off.
     func glimpse() async -> CGImage? { status == .live ? await tap.next() : nil }
 
+    /// Tells when the drawing hand leaves the paper and when it is back.
+    func watchHand(_ news: (@MainActor @Sendable (HandWatcher.News) -> Void)?) {
+        guard let news else { return tap.watchHand(nil) }
+        tap.watchHand { what in Task { @MainActor in news(what) } }
+    }
+
     func film(with film: TimeLapse) { tap.roll(film) }
 
     /// Ends this stretch of the time-lapse and waits until the file is complete.

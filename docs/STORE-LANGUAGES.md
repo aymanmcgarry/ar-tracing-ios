@@ -1,5 +1,7 @@
 # Store pages in nine more languages
 
+The captions and descriptions don't mention Lift to look yet. That is added once it works on a real iPhone.
+
 Drafts. They go live together with the translated app, in two steps, see `LANGUAGES.md`: first Spanish (Mexico), Portuguese (Brazil), Japanese and German, one update later French (France and Canada), Spanish (Spain), Italian, Korean and Chinese (Traditional). A fluent reader has to check the paragraph about the plan first.
 
 The search words were chosen by searching each country's own App Store on December 24, 2026, not by translating the English ones. "Small" means fewer than 1,000 ratings. Check again before release.

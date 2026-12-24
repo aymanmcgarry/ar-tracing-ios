@@ -181,3 +181,6 @@
 "The parts come in an order that keeps your hand off finished lines." = "다 그린 선에 손이 닿지 않는 순서로 진행됩니다.";
 "Right hand" = "오른손";
 "Left hand" = "왼손";
+"Lift to look" = "손 떼고 보기";
+"Hides the guide for a moment when your hand leaves the paper" = "손이 종이에서 떨어지면 가이드를 잠시 숨깁니다";
+"Your hand is away, so the guide steps aside. It comes back by itself." = "손을 떼어 가이드가 잠시 사라집니다. 저절로 다시 나타납니다.";
