@@ -9,14 +9,14 @@ final class FrameTap: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @u
     let line = DispatchQueue(label: "paper.frames", qos: .userInitiated)
     var lens: Lens?
     /// Called about once a second with whether the paper is badly lit.
-    var onGlance: ((Bool) -> Void)?
+    var onGlance: (@Sendable (Bool) -> Void)?
     private var film: TimeLapse?
     private var requests: [(CGImage?) -> Void] = []
     private var untilGlance = 0
     private let painter = CIContext(options: [.cacheIntermediates: false])
 
     func captureOutput(_: AVCaptureOutput, didOutput sample: CMSampleBuffer, from _: AVCaptureConnection) {
-        sample.imageBuffer.map(take)
+        if let frame = sample.imageBuffer { take(frame) }
     }
 
     func take(_ frame: CVPixelBuffer) {

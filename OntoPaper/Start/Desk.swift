@@ -173,7 +173,7 @@ final class Desk {
         #endif
     }
 
-    func unlock() {
+    func liftLock() {
         stopWatching()
         withAnimation(.snappy) { tracing = .placing }
         pauseRecording()
@@ -235,7 +235,7 @@ final class Desk {
     }
 
     func dragInstead(because reason: String? = nil) {
-        unlock()
+        liftLock()
         if let reason { say(reason) }
     }
 

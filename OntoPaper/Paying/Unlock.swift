@@ -1,5 +1,5 @@
+import Observation
 import StoreKit
-import SwiftUI
 
 /// Everything opens with one payment, so there is one thing to sell and one thing to know: is it open?
 @MainActor

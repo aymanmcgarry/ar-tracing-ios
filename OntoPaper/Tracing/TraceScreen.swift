@@ -142,7 +142,7 @@ struct TraceScreen: View {
         case .locked:
             if isPeeking { pill("eye", "Guide hidden") }
             else if desk.camera.isDim, !desk.camera.isLampOn { pill("flashlight.on.fill", "Dark? Use the light") }
-            else { Button(action: desk.unlock) { pill("lock", "Locked in place") }.buttonStyle(.plain).accessibilityHint("Unlocks the picture") }
+            else { Button(action: desk.liftLock) { pill("lock", "Locked in place") }.buttonStyle(.plain).accessibilityHint("Unlocks the picture") }
         case .moved, .liningUp: pill("arrow.triangle.2.circlepath", "Phone moved")
         }
     }

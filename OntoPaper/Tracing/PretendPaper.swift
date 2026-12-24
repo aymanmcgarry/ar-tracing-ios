@@ -39,7 +39,7 @@ final class PretendPaper {
         var buffer: CVPixelBuffer?
         let wish = [kCVPixelBufferIOSurfacePropertiesKey: [String: String]()] as CFDictionary
         CVPixelBufferCreate(kCFAllocatorDefault, picture.width / 2 * 2, picture.height / 2 * 2, kCVPixelFormatType_32BGRA, wish, &buffer)
-        buffer.map { CIContext().render(CIImage(cgImage: picture), to: $0) }
+        if let buffer { CIContext().render(CIImage(cgImage: picture), to: buffer) }
         return buffer
     }
 }

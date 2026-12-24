@@ -26,7 +26,7 @@ final class PaperCamera {
     init() {
         tap.onGlance = { [weak self] dim in Task { @MainActor in if self?.isDim != dim { self?.isDim = dim } } }
         trouble = NotificationCenter.default.addObserver(forName: AVCaptureSession.runtimeErrorNotification, object: feed, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.status = .broken("Something interrupted the camera.") }
+            Task { @MainActor in self?.status = .broken("Something interrupted the camera.") }
         }
     }
 
