@@ -12,7 +12,7 @@ struct PayScreen: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            hero.frame(minHeight: 120, maxHeight: .infinity).clipped()
+            hero.frame(minHeight: 120, maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 12) {
                 Text(headline).font(.title(38)).lineSpacing(-3).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                 Text(explanation).font(.plain()).foregroundStyle(Color.pale).fixedSize(horizontal: false, vertical: true)
@@ -56,18 +56,20 @@ struct PayScreen: View {
 
     private var hero: some View {
         GeometryReader { space in
-            let picture = heroPicture, middle = space.size.width / 2
+            let picture = heroPicture
             ZStack {
-                HStack(spacing: 0) { Color.cream; Color.hot }
                 HalfAndHalf(lines: picture.lines, picture: picture.whole, color: .ink)
-                    .padding(.top, 62).padding(.horizontal, 10)
+                    .padding(.top, 8).padding(.horizontal, 10)
                     .frame(width: space.size.width, height: space.size.height, alignment: .bottom)
             }
-            .frame(width: middle * 2)
+            .clipped()
         }
-        .ignoresSafeArea(edges: .top)
+        .background { HStack(spacing: 0) { Color.cream; backdrop }.ignoresSafeArea(edges: .top) }
         .accessibilityHidden(true)
     }
+
+    /// Red goes well with photos. Many of the built-in pictures are red themselves, and all of them stand out on blue.
+    private var backdrop: Color { reason != .settings && model.work?.isPhoto == true ? .hot : Color(hex: 0x8DB8FF) }
 
     private var heroPicture: (lines: Image, whole: Image) {
         guard reason != .settings, let work = model.work, let guide = work.guide else { return (Art.amaryllisLines, Art.amaryllis) }

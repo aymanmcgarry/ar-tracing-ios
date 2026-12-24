@@ -28,7 +28,7 @@ jobs:
         env: { DEVICE: "${{ inputs.device }}" }
         run: |
           xcodebuild -version
-          if [ -n "$DEVICE" ]; then echo "SIM=$(xcrun simctl create test "$DEVICE")" >> "$GITHUB_ENV"; exit; fi
+          if [ -n "$DEVICE" ]; then echo "SIM=$(xcrun simctl create test "$DEVICE" com.apple.CoreSimulator.SimRuntime.iOS-26-2 || xcrun simctl create test "$DEVICE")" >> "$GITHUB_ENV"; exit; fi
           # Test purchases are broken in the 26.3 to 26.5 simulators, so 26.2 comes first.
           echo "SIM=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for r in sorted(d, key=lambda r: (r.endswith('iOS-26-2'), r)) if 'iOS' in r for x in d[r] if x['name'] in ('iPhone 16','iPhone 17')][-1])")" >> "$GITHUB_ENV"
       - name: Build

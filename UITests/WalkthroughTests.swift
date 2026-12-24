@@ -165,6 +165,10 @@ final class WalkthroughTests: XCTestCase {
             tap(name)
             keep("20-pictures-\(name.lowercased().replacingOccurrences(of: " ", with: "-"))")
         }
+        app.buttons.matching(NSPredicate(format: "label ENDSWITH ', locked'")).firstMatch.tap()
+        see("This one is ready to trace")
+        keep("25-paid-for-a-picture")
+        tap("Not now")
         tap("Settings")
         see("Guide color")
         keep("21-settings")
