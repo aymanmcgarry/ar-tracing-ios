@@ -98,14 +98,19 @@ final class UnlockTests: XCTestCase {
     }
 
     func testAPaymentThatFailsChargesNothingAndCanBeTriedAgain() async throws {
-        // The older switch, because on iOS 26.2 a simulated purchase error never goes away again.
         bank.failTransactionsEnabled = true
         guard case .problem(let words) = await unlock.pay() else { return XCTFail("it has to say what happened") }
         XCTAssertTrue(words.contains("nothing was charged"))
         XCTAssertFalse(unlock.isOpen)
         XCTAssertTrue(paid.isEmpty)
-        // Resetting the test store here as well once made the next payment hang for an hour.
-        bank.failTransactionsEnabled = false
+        // Once a payment has failed, this test store refuses every later one, whatever it is told.
+        // So the store is replaced, and the app's side stays as the failed payment left it.
+        watch?.cancel()
+        bank.resetToDefaultState()
+        bank.clearTransactions()
+        bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.disableDialogs = true
+        watch = Task { [unlock] in await unlock?.keepWatch() }
         let again = await payPatiently(unlock)
         XCTAssertEqual(again, .opened)
     }
