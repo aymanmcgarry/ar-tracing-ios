@@ -8,9 +8,14 @@ struct StandScreen: View {
 
     var body: some View {
         FullPage { VStack(spacing: 0) {
-            Art.stand.resizable().scaledToFill()
-                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 220, maxHeight: .infinity).clipped()
-                .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.2)], startPoint: .top, endPoint: .bottom))
+            Color.clear.frame(minWidth: 0, maxWidth: .infinity, minHeight: 220, maxHeight: .infinity)
+                .background {
+                    Art.stand.resizable().scaledToFill()
+                        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity).clipped()
+                        .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.2)], startPoint: .top, endPoint: .bottom))
+                        .ignoresSafeArea(edges: .horizontal)
+                }
+                .accessibilityElement().accessibilityAddTraits(.isImage)
                 .accessibilityLabel("A phone lying on a stack of books, with its camera hanging over a sheet of paper")
             Panel {
                 VStack(alignment: .leading, spacing: 12) {

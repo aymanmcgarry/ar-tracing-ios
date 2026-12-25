@@ -54,7 +54,9 @@ final class Unlock {
     func look() async {
         var receipt: Transaction?
         for await signed in Transaction.currentEntitlements {
-            if let paid = try? signed.payloadValue, paid.productID == Self.id, paid.revocationDate == nil { receipt = paid }
+            guard let paid = try? signed.payloadValue, paid.productID == Self.id, paid.revocationDate == nil else { continue }
+            // iOS 27 also lists what a parent refused. Its state is 0, which isn't one of Apple's five.
+            if await paid.subscriptionStatus?.state.rawValue != 0 { receipt = paid }
         }
         let known = await standing(of: receipt)
         isOpen = receipt != nil

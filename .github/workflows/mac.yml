@@ -11,7 +11,7 @@ concurrency: { group: mac, cancel-in-progress: false }
 jobs:
   try:
     runs-on: ${{ inputs.mac }}
-    timeout-minutes: 75
+    timeout-minutes: 100
     env:
       PLAN: ${{ inputs.plan }}
       XCODE: ${{ inputs.mac == 'xcode-27' && '27.2' || '26.2' }}

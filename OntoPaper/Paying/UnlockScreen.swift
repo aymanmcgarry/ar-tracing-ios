@@ -129,7 +129,7 @@ struct UnlockScreen: View {
         .accessibilityHidden(true)
     }
 
-    private var heroColors: some View { HStack(spacing: 0) { Color.cream; backdrop } }
+    private var heroColors: some View { HStack(spacing: 0) { Color.cream.ignoresSafeArea(edges: .horizontal); backdrop.ignoresSafeArea(edges: .horizontal) } }
 
     /// Red goes well with photos. Many of the built-in pictures are red themselves, and all of them stand out on blue.
     private var backdrop: Color { reason != .settings && desk.work?.isPhoto == true ? .hot : Color(hex: 0x8DB8FF) }

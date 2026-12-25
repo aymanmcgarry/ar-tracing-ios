@@ -188,7 +188,10 @@ struct Panel<Content: View>: View {
             .foregroundStyle(.white)
             .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 8)
             .frame(maxWidth: .infinity)
-            .background(Color.leaf, in: .rect(topLeadingRadius: 32, topTrailingRadius: 32))
+            .background {
+                // On the iPhone Duo the clock is at the side, and the color has to go on behind it.
+                UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32).fill(Color.leaf).ignoresSafeArea(edges: .horizontal)
+            }
             .background(alignment: .bottom) { Color.leaf.frame(height: 40).offset(y: 40).ignoresSafeArea() }
     }
 }

@@ -403,4 +403,32 @@ final class TracingStoryTests: HandsOnTests {
         bank.resetToDefaultState()
         bank.clearTransactions()
     }
+
+    /// iOS 27 keeps a refused purchase in the list of paid ones. It must not open anything, not even after closing the app.
+    @MainActor
+    func testAParentSaysNo() async throws {
+        let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.resetToDefaultState()
+        bank.clearTransactions()
+        bank.disableDialogs = true
+        bank.askToBuyEnabled = true
+        open()
+        lockedPicture.tap()
+        XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 12))
+        app.buttons["buy"].tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 12))
+        app.alerts.buttons["OK"].tap()
+        try bank.declineAskToBuyTransaction(identifier: XCTUnwrap(bank.allTransactions().first).identifier)
+        XCTAssertFalse(app.buttons["Put it on my paper"].waitForExistence(timeout: 10), "a refused plan opens nothing")
+        XCTAssertTrue(buttons(starting: "Subscribe").exists)
+        app.terminate()
+        launch(again: true)
+        see("Pictures")
+        sleep(3)
+        lockedPicture.tap()
+        see("Trace this one with Full Shelf")
+        shoot("44-refused-stays-locked")
+        bank.resetToDefaultState()
+        bank.clearTransactions()
+    }
 }

@@ -26,6 +26,7 @@ struct TraceScreen: View {
             }
             .neverMirrored()
             .ignoresSafeArea()
+            clockShade
             if showsLock {
                 Image(systemName: "lock.fill").font(.system(size: 42)).foregroundStyle(Color.leaf).frame(width: 102, height: 102)
                     .background(.white, in: .circle).shadow(color: .black.opacity(0.25), radius: 15, y: 10)
@@ -57,6 +58,22 @@ struct TraceScreen: View {
                 withAnimation(.easeOut) { showsLock = false }
             }
         }
+    }
+
+    /// The iPhone Duo shows a white clock at the side, right over the white paper. Other iPhones have no room at the side, so nothing shows there.
+    private var clockShade: some View {
+        GeometryReader { space in
+            let sides = space.safeAreaInsets
+            HStack(spacing: 0) {
+                LinearGradient(colors: [.black.opacity(0.6), .clear], startPoint: .leading, endPoint: .trailing).frame(width: sides.leading * 1.3)
+                Spacer(minLength: 0)
+                LinearGradient(colors: [.clear, .black.opacity(0.6)], startPoint: .leading, endPoint: .trailing).frame(width: sides.trailing * 1.3)
+            }
+            .frame(width: space.size.width + sides.leading + sides.trailing)
+            .offset(x: -sides.leading)
+        }
+        .ignoresSafeArea(edges: .vertical)
+        .neverMirrored().allowsHitTesting(false).accessibilityHidden(true)
     }
 
     // MARK: The picture
