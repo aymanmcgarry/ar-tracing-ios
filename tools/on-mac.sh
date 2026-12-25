@@ -25,7 +25,11 @@ while IFS= read -r line; do
   device=${line%%:*}; tests=; [[ $line == *:* ]] && tests=${line#*:}
   kind=$(xargs <<< "${device%@*}"); ios=$(xargs <<< "${device#*@}")
   name=${kind//[^A-Za-z0-9]/}-$ios
-  phone=$(xcrun simctl create "$name" "$kind" "com.apple.CoreSimulator.SimRuntime.iOS-${ios//./-}") || { echo "no $kind with iOS $ios"; bad=1; continue; }
+  # Some phones, such as the iPhone Duo, come with an iOS of their own.
+  phone=; for own in $(xcrun simctl list runtimes | grep -oE "com\.apple\.CoreSimulator\.SimRuntime\.iOS-${ios//./-}(-iPhone[0-9-]+)?$"); do
+    phone=$(xcrun simctl create "$name" "$kind" "$own") && break
+  done
+  [[ -n $phone ]] || { echo "no $kind with iOS $ios"; bad=1; continue; }
   # A full battery and a tidy clock, as Apple wants on store pictures.
   xcrun simctl bootstatus "$phone" -b > /dev/null
   xcrun simctl status_bar "$phone" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
