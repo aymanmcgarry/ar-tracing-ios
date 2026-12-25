@@ -59,7 +59,7 @@ struct UnlockScreen: View {
 
     private var headline: Words {
         switch reason {
-        case .photo, .picture: "This one is ready to trace"
+        case .photo, .picture: "Trace this one with Full Shelf"
         case .settings: "Trace anything you like"
         case .finished: "What will you trace next?"
         }

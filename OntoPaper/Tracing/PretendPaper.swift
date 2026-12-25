@@ -7,6 +7,8 @@ import SwiftUI
 @Observable
 final class PretendPaper {
     private(set) var picture = ProcessInfo.processInfo.environment["DEMO_PAPER"].flatMap { PictureLoader.image(at: URL(filePath: $0)) }
+    /// The same sheet with a drawing on it, for the photo at the end.
+    var drawn: CGImage? { ProcessInfo.processInfo.environment["DEMO_DRAWN"].flatMap { PictureLoader.image(at: URL(filePath: $0)) } ?? picture }
     @ObservationIgnored private var beat: Task<Void, Never>?
 
     func begin(into tap: FrameTap) -> PaperCamera.Status {

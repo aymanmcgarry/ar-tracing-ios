@@ -28,6 +28,16 @@ class HandsOnTests: XCTestCase {
 
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    /// True while iOS asks for a permission.
+    var isAsked: Bool { springboard.alerts.firstMatch.exists }
+
+    /// A question nobody answered would lie on top of the next test's pictures.
+    override func tearDown() {
+        for _ in 0..<3 where isAsked { springboard.alerts.buttons.firstMatch.tap() }
+        super.tearDown()
+    }
+
     func launch(again: Bool = false) {
         app.launchArguments = again ? switches.filter { $0 != "-freshStart" } : switches
         if let language { app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", region ?? language.replacingOccurrences(of: "-", with: "_")] }
@@ -59,7 +69,7 @@ class HandsOnTests: XCTestCase {
 
     /// iOS asks by itself, outside the app.
     func answerApple(_ button: String) {
-        let answer = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons.matching(identifier: button).firstMatch
+        let answer = springboard.alerts.buttons.matching(identifier: button).firstMatch
         if answer.waitForExistence(timeout: 5) { answer.tap() }
     }
 
@@ -99,7 +109,7 @@ extension HandsOnTests {
         tap("Close")
         for _ in 0..<8 where !(lockedPicture.exists && lockedPicture.isHittable) { app.swipeUp(velocity: .slow) }
         lockedPicture.tap()
-        see("This one is ready to trace")
+        see("Trace this one with Full Shelf")
         try look("paid")
         tap("Not now")
         for _ in 0..<8 where !app.buttons[said("Settings")].isHittable { app.swipeDown() }

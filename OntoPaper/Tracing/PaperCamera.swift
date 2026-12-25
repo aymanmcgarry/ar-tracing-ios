@@ -131,7 +131,7 @@ final class PaperCamera {
     /// The whole page, as sharp as the camera can.
     func photographPage() async -> CGImage? {
         #if targetEnvironment(simulator)
-        return pretend.picture
+        return pretend.drawn
         #else
         return status == .live ? await Snapshot.take(with: stills) : nil
         #endif

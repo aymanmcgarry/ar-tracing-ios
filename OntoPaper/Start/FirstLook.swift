@@ -13,7 +13,7 @@ struct FirstLook: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Trace it onto paper").font(.title(46)).lineSpacing(-4).fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
-                Text("Pick a picture, look through your phone and follow the lines. No account.").font(.plain()).foregroundStyle(Color.pale)
+                Text("Pick one of 24 free pictures, look through your phone and follow the lines. No account.").font(.plain()).foregroundStyle(Color.pale)
                     .fixedSize(horizontal: false, vertical: true)
                 Button("Choose a picture", action: desk.leaveWelcome).buttonStyle(.pill).padding(.top, 8)
             }

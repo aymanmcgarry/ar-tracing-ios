@@ -11,6 +11,7 @@ final class TracingStoryTests: HandsOnTests {
         bank.clearTransactions()
         launch()
         XCTAssertTrue(app.buttons["Choose a picture"].waitForExistence(timeout: 12))
+        XCTAssertFalse(isAsked, "nobody is asked for a permission before it is needed")
         shoot("01-welcome")
         app.buttons["Choose a picture"].tap()
         see("Pictures")
@@ -120,11 +121,11 @@ final class TracingStoryTests: HandsOnTests {
             see("Pictures")
         }
         app.buttons["myPhoto"].tap()
-        see("This one is ready to trace")
+        see("Trace this one with Full Shelf")
         shoot("17-paid-screen")
         tap("Not now")
         app.buttons["myPhoto"].tap()
-        see("This one is ready to trace")
+        see("Trace this one with Full Shelf")
         app.buttons["buy"].tap()
         XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 20), "carries on with the photo")
         tap("Back to pictures")
@@ -153,7 +154,7 @@ final class TracingStoryTests: HandsOnTests {
         XCTAssertFalse(app.staticTexts["Coming"].exists)
         for _ in 0..<4 where !lockedPicture.isHittable { app.swipeUp(velocity: .slow) }
         lockedPicture.tap()
-        see("This one is ready to trace")
+        see("Trace this one with Full Shelf")
         XCTAssertTrue(app.staticTexts["All 130 pictures"].exists)
         tap("Not now")
     }
@@ -232,7 +233,7 @@ final class TracingStoryTests: HandsOnTests {
             shoot("20-pictures-\(name.lowercased().replacingOccurrences(of: " ", with: "-"))")
         }
         lockedPicture.tap()
-        see("This one is ready to trace")
+        see("Trace this one with Full Shelf")
         shoot("25-paid-for-a-picture")
         tap("Not now")
         tap("Settings")

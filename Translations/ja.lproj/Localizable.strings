@@ -109,7 +109,7 @@
 "Not now" = "今はしない";
 "Restore" = "復元";
 "Terms" = "利用規約";
-"This one is ready to trace" = "この絵も、なぞる準備ができています";
+"Trace this one with Full Shelf" = "全コレクションで、この絵をなぞろう";
 "Trace anything you like" = "好きなものを何でもなぞろう";
 "What will you trace next?" = "次は何を描きますか？";
 "Your 3 free photos are used." = "無料の写真3枚を使い切りました。";
@@ -131,7 +131,7 @@
 "The time-lapse stopped because your iPhone is full. You can keep drawing." = "iPhoneの空き容量がないため、タイムラプスを停止しました。絵はそのまま描き続けられます。";
 "The photo didn’t work. Give it a moment and tap Finish again." = "写真を撮れませんでした。少し待ってから、もう一度「仕上げる」をタップしてください。";
 "Trace it onto paper" = "紙に写して描こう";
-"Pick a picture, look through your phone and follow the lines. No account." = "絵を選んで、iPhone越しに見ながら線をなぞるだけ。アカウントは不要です。";
+"Pick one of 24 free pictures, look through your phone and follow the lines. No account." = "無料の絵24枚から選んで、iPhone越しに見ながら線をなぞるだけ。アカウントは不要です。";
 "Choose a picture" = "絵を選ぶ";
 "Something interrupted the camera." = "カメラが中断されました。";
 "The camera can’t be used right now. Another app may be using it." = "今はカメラを使えません。別のアプリが使っている可能性があります。";

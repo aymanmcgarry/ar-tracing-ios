@@ -63,4 +63,5 @@ schemes:
       targets: [OntoPaperTests, OntoPaperUITests]
       environmentVariables:
         DEMO_PAPER: $(SRCROOT)/Tests/paper.jpg
+        DEMO_DRAWN: $(SRCROOT)/Tests/drawn.jpg
         DEMO_PHOTO: $(SRCROOT)/Tests/cat.png
