@@ -52,7 +52,10 @@ class HandsOnTests: XCTestCase {
 
     func shoot(_ step: String) {
         sleep(1)
-        let picture = XCTAttachment(screenshot: app.windows.firstMatch.screenshot(), quality: .original)
+        let screenshot = app.windows.firstMatch.screenshot()
+        // A second copy on the Mac itself, because Xcode once crashed at the end of a run and took all pictures with it.
+        try? screenshot.pngRepresentation.write(to: URL(filePath: "/tmp/onto-paper-pictures/step-\(step).png"))
+        let picture = XCTAttachment(screenshot: screenshot, quality: .original)
         picture.name = "step-" + step
         picture.lifetime = .keepAlways
         add(picture)

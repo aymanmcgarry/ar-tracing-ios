@@ -32,6 +32,7 @@ while IFS= read -r line; do
   picks=(); for t in $tests; do picks+=("-only-testing:$t"); done
   [[ -z ${tests// } ]] && picks=("${leaveout[@]}")
   echo "== $kind, iOS $ios"
+  rm -rf /tmp/onto-paper-pictures; mkdir -p /tmp/onto-paper-pictures "$out/$name"
   if [[ $tests =~ LanguageTests|ArabicTests && ! -d $RUNNER_TEMP/languages ]]; then
     xcodegen generate --spec project-languages.yml
     common=(-project OntoPaper.xcodeproj -scheme OntoPaper -derivedDataPath "$RUNNER_TEMP/languages")
@@ -41,9 +42,10 @@ while IFS= read -r line; do
   xcodebuild test-without-building "${common[@]}" -destination "id=$phone" "${picks[@]}" -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 -resultBundlePath "$RUNNER_TEMP/$name.xcresult" > "$out/$name.log" 2>&1 || bad=1
   grep -E ' error: |^Test Case .*(passed|failed|skipped)' "$out/$name.log"
   xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$name.xcresult" --output-path "$RUNNER_TEMP/$name" > /dev/null
-  mkdir -p "$out/$name"
+  # The copies the tests made themselves, should Xcode have lost its own.
+  cp /tmp/onto-paper-pictures/*.png "$out/$name/" 2>/dev/null
   # Our own pictures and what the app looked like at a failure. The films are far too large to keep.
-  python3 - "$RUNNER_TEMP/$name" "$out/$name" <<'PY'
+  [[ -f $RUNNER_TEMP/$name/manifest.json ]] && python3 - "$RUNNER_TEMP/$name" "$out/$name" <<'PY'
 import json, shutil, sys
 start, end = sys.argv[1:]
 for test in json.load(open(start + "/manifest.json")):
