@@ -29,15 +29,15 @@ final class ArabicTests: HandsOnTests {
     func testItRunsFromRightToLeft() throws {
         open()
         let middle = app.windows.firstMatch.frame.midX
-        func middle(of name: String) -> CGFloat { app.buttons[said(name)].firstMatch.frame.midX }
+        func place(of name: String) -> CGFloat { app.buttons[said(name)].firstMatch.frame.midX }
         tap("Settings")
         see("Guide color")
-        XCTAssertLessThan(middle(of: "Close"), middle)
-        XCTAssertGreaterThan(middle(of: "Red"), middle(of: "Blue"))
+        XCTAssertLessThan(place(of: "Close"), middle)
+        XCTAssertGreaterThan(place(of: "Red"), place(of: "Blue"))
         tap("Close")
         tap("Amaryllis")
         XCTAssertTrue(app.buttons[said("Back to pictures")].waitForExistence(timeout: 8))
-        XCTAssertGreaterThan(middle(of: "Back to pictures"), middle)
+        XCTAssertGreaterThan(place(of: "Back to pictures"), middle)
         let detail = app.descendants(matching: .any)[said("Detail")].firstMatch
         slide(detail, to: 0.1)
         let much = number(detail)
@@ -47,11 +47,11 @@ final class ArabicTests: HandsOnTests {
         tap("Put it on my paper")
         tap("Continue")
         tap("Lock it here")
-        XCTAssertGreaterThan(middle(of: "Back"), middle)
-        XCTAssertLessThan(middle(of: "Finish"), app.descendants(matching: .any)["peek"].firstMatch.frame.midX)
+        XCTAssertGreaterThan(place(of: "Back"), middle)
+        XCTAssertLessThan(place(of: "Finish"), app.descendants(matching: .any)["peek"].firstMatch.frame.midX)
         tap("Part by part")
         tap("Right hand")
-        XCTAssertLessThan(middle(of: "Next part"), middle(of: "Previous part"))
+        XCTAssertLessThan(place(of: "Next part"), place(of: "Previous part"))
     }
 
     /// What the walk past every screen leaves out.
