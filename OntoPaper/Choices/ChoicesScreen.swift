@@ -18,7 +18,7 @@ struct ChoicesScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
-                    Text("Settings").font(.title(38)).accessibilityAddTraits(.isHeader)
+                    Text("Settings").font(.title(38)).lineLimit(1).minimumScaleFactor(0.5).accessibilityAddTraits(.isHeader)
                     Spacer()
                     RoundButton("xmark", "Close", fill: .mist, tint: .leaf) { dismiss() }
                 }
@@ -172,7 +172,7 @@ private struct TextPage<Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
-                    Text(title).font(.title(38)).accessibilityAddTraits(.isHeader)
+                    Text(title).font(.title(38)).lineLimit(1).minimumScaleFactor(0.5).accessibilityAddTraits(.isHeader)
                     Spacer()
                     RoundButton("xmark", "Close", fill: .mist, tint: .leaf) { dismiss() }
                 }
