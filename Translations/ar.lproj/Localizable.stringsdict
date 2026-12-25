@@ -25,7 +25,7 @@
 			<key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key><string>lld</string>
 			<key>zero</key><string>كل الصور</string>
-			<key>one</key><string>الصورة كاملة</string>
+			<key>one</key><string>الصورة الوحيدة</string>
 			<key>two</key><string>الصورتان</string>
 			<key>few</key><string>جميع الصور الـ %lld</string>
 			<key>many</key><string>جميع الصور الـ %lld</string>
