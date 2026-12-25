@@ -47,9 +47,9 @@
 "Privacy" = "개인정보 보호";
 "Nothing leaves your phone" = "아무것도 iPhone 밖으로 나가지 않습니다";
 "%@ has no account, no ads and no tracking. It does not send your photos, your drawings or anything about you to anyone." = "%@에는 계정도, 광고도, 추적도 없습니다. 사진과 그림, 사용자에 관한 어떤 정보도 누구에게도 보내지 않습니다.";
-"The camera is only used to show your paper and to take the picture of your finished drawing. Nothing is filmed unless you turn on time-lapse. Both stay on your phone." = "카메라는 종이를 보여 주고 완성된 그림의 사진을 찍는 데만 사용됩니다. 타임랩스를 켜지 않는 한 녹화되지 않습니다. 모두 iPhone에만 저장됩니다.";
+"The camera shows your paper, notices when your hand leaves it or the phone has moved, and takes the picture of your finished drawing. Nothing is filmed unless you turn on time-lapse. All of it stays on your phone." = "카메라는 종이를 보여 주고, 손이 종이에서 떨어지거나 iPhone이 움직인 것을 알아차리고, 완성된 그림을 촬영합니다. 타임랩스를 켜지 않으면 동영상은 촬영하지 않습니다. 모두 iPhone에만 남습니다.";
 "When you pick a photo, the app sees only that one photo. When you save a drawing, the app can add it to Photos but cannot look at what is there." = "사진을 선택하면 앱은 그 사진 한 장만 볼 수 있습니다. 그림을 저장할 때 사진 앱에 추가할 수는 있지만, 그 안에 무엇이 있는지는 볼 수 없습니다.";
-"Unfinished drawings are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them." = "그리던 그림은 완성하거나 삭제할 때까지 iPhone에, 백업을 하는 경우 백업에도 보관됩니다. 앱을 삭제하면 함께 삭제됩니다.";
+"Unfinished drawings, with a copy of your photo if you used one, are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them." = "그리던 그림과, 사진을 사용한 경우 그 사본은 완성하거나 삭제할 때까지 iPhone에, 백업을 하는 경우 백업에도 보관됩니다. 앱을 삭제하면 함께 삭제됩니다.";
 "Apple handles payments. The app only learns whether your plan is running." = "결제는 Apple이 처리합니다. 앱은 구독이 이용 중인지만 알 수 있습니다.";
 "Read this on the web" = "웹에서 읽기";
 "Flowers" = "꽃";

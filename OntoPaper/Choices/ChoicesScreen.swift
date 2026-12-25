@@ -136,9 +136,9 @@ struct PrivacyPage: View {
         TextPage(title: "Privacy") {
             Text("Nothing leaves your phone").font(.bold(18))
             Text("\(Facts.name) has no account, no ads and no tracking. It does not send your photos, your drawings or anything about you to anyone.")
-            Text("The camera is only used to show your paper and to take the picture of your finished drawing. Nothing is filmed unless you turn on time-lapse. Both stay on your phone.")
+            Text("The camera shows your paper, notices when your hand leaves it or the phone has moved, and takes the picture of your finished drawing. Nothing is filmed unless you turn on time-lapse. All of it stays on your phone.")
             Text("When you pick a photo, the app sees only that one photo. When you save a drawing, the app can add it to Photos but cannot look at what is there.")
-            Text("Unfinished drawings are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them.")
+            Text("Unfinished drawings, with a copy of your photo if you used one, are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them.")
             Text("Apple handles payments. The app only learns whether your plan is running.")
             Link("Read this on the web", destination: Facts.privacyPage).font(.bold()).tint(.leaf).frame(minHeight: 44)
         }

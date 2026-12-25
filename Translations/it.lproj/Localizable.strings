@@ -47,9 +47,9 @@
 "Privacy" = "Privacy";
 "Nothing leaves your phone" = "Niente esce dal tuo iPhone";
 "%@ has no account, no ads and no tracking. It does not send your photos, your drawings or anything about you to anyone." = "%@ non ha account, pubblicità né tracciamento. Non invia le tue foto, i tuoi disegni o altre informazioni su di te a nessuno.";
-"The camera is only used to show your paper and to take the picture of your finished drawing. Nothing is filmed unless you turn on time-lapse. Both stay on your phone." = "La fotocamera serve solo a mostrare il foglio e a scattare la foto del disegno finito. Non viene filmato nulla, a meno che tu non attivi il time-lapse. Tutto resta sul tuo iPhone.";
+"The camera shows your paper, notices when your hand leaves it or the phone has moved, and takes the picture of your finished drawing. Nothing is filmed unless you turn on time-lapse. All of it stays on your phone." = "La fotocamera mostra il tuo foglio, si accorge quando la mano lo lascia o l’iPhone si è spostato, e scatta la foto del disegno finito. Non viene filmato nulla, a meno che tu non attivi il time-lapse. Tutto resta sul tuo iPhone.";
 "When you pick a photo, the app sees only that one photo. When you save a drawing, the app can add it to Photos but cannot look at what is there." = "Quando scegli una foto, l’app vede solo quella. Quando salvi un disegno, l’app può aggiungerlo a Foto ma non può vedere cosa c’è dentro.";
-"Unfinished drawings are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them." = "I disegni non finiti restano sul tuo iPhone, e nel suo backup se ne fai uno, finché non li finisci o li rimuovi. Se elimini l’app, vengono eliminati anche loro.";
+"Unfinished drawings, with a copy of your photo if you used one, are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them." = "I disegni non finiti, con una copia della tua foto se ne hai usata una, restano sul tuo iPhone, e nel suo backup se ne fai uno, finché non li finisci o li rimuovi. Se elimini l’app, vengono eliminati anche loro.";
 "Apple handles payments. The app only learns whether your plan is running." = "Apple gestisce i pagamenti. L’app sa soltanto se il tuo abbonamento è attivo.";
 "Read this on the web" = "Leggi sul web";
 "Flowers" = "Fiori";

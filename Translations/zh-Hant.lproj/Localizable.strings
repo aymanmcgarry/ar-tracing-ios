@@ -47,9 +47,9 @@
 "Privacy" = "隱私權";
 "Nothing leaves your phone" = "資料不會離開你的 iPhone";
 "%@ has no account, no ads and no tracking. It does not send your photos, your drawings or anything about you to anyone." = "%@ 沒有帳號、廣告，也不會追蹤你。它不會把你的照片、畫作或任何關於你的資訊傳給任何人。";
-"The camera is only used to show your paper and to take the picture of your finished drawing. Nothing is filmed unless you turn on time-lapse. Both stay on your phone." = "相機只用來顯示你的紙張，並拍下完成的畫作。除非你開啟縮時攝影，否則不會錄影。兩者都只留在你的 iPhone 上。";
+"The camera shows your paper, notices when your hand leaves it or the phone has moved, and takes the picture of your finished drawing. Nothing is filmed unless you turn on time-lapse. All of it stays on your phone." = "相機會顯示你的紙張、察覺你的手離開紙張或 iPhone 移動了，並拍下完成的畫。除非你開啟縮時攝影，否則不會錄影。一切都留在你的 iPhone 上。";
 "When you pick a photo, the app sees only that one photo. When you save a drawing, the app can add it to Photos but cannot look at what is there." = "選擇照片時，App 只看得到那一張。儲存畫作時，App 可以把它加入「照片」，但看不到裡面的內容。";
-"Unfinished drawings are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them." = "未完成的畫會保存在你的 iPhone 上，若有備份也會包含在備份中，直到你畫完或移除為止。刪除 App 時也會一併刪除。";
+"Unfinished drawings, with a copy of your photo if you used one, are kept on your phone, and in its backup if you make one, until you finish or remove them. Deleting the app deletes them." = "未完成的畫，以及你使用的照片副本（如果有），會保存在你的 iPhone 上，若有備份也會包含在備份中，直到你畫完或移除為止。刪除 App 時也會一併刪除。";
 "Apple handles payments. The app only learns whether your plan is running." = "付款由 Apple 處理。App 只會知道你的訂閱是否有效。";
 "Read this on the web" = "在網頁上閱讀";
 "Flowers" = "花卉";
