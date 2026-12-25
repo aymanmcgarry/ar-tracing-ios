@@ -8,7 +8,7 @@ struct StandScreen: View {
 
     var body: some View {
         FullPage { VStack(spacing: 0) {
-            Color.clear.frame(minWidth: 0, maxWidth: .infinity, minHeight: 220, maxHeight: .infinity)
+            Color.clear.frame(minWidth: 0, maxWidth: .infinity, minHeight: 220, idealHeight: 220, maxHeight: .infinity)
                 .background {
                     Art.stand.resizable().scaledToFill()
                         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity).clipped()
@@ -43,7 +43,7 @@ struct NoCameraScreen: View {
             Group {
                 if let guide = desk.work?.guide { GuideView(guide: guide, color: .white, isFlipped: desk.work?.look.isFlipped ?? false).opacity(0.35) } else { Color.clear }
             }
-            .frame(maxWidth: .infinity, minHeight: 160, maxHeight: .infinity).padding(.vertical, 24).accessibilityHidden(true)
+            .frame(maxWidth: .infinity, minHeight: 160, idealHeight: 160, maxHeight: .infinity).padding(.vertical, 24).accessibilityHidden(true)
             Text("The camera is off").font(.title(38)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             Text("\(Facts.name) needs it to show your sheet of paper. Your picture is waiting.").font(.plain()).foregroundStyle(Color.pale)
                 .fixedSize(horizontal: false, vertical: true)

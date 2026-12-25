@@ -13,7 +13,7 @@ struct UnlockScreen: View {
 
     var body: some View {
         FullPage { VStack(spacing: 0) {
-            hero.frame(minHeight: 120, maxHeight: .infinity)
+            hero.frame(minHeight: 120, idealHeight: 120, maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 12) {
                 Text(headline).font(.title(34)).lineSpacing(-3).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                 if let reward { Text(reward).font(.plain()).foregroundStyle(Color.pale).fixedSize(horizontal: false, vertical: true) }

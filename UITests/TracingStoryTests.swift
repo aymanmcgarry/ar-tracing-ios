@@ -13,6 +13,7 @@ final class TracingStoryTests: HandsOnTests {
         XCTAssertTrue(app.buttons["Choose a picture"].waitForExistence(timeout: 12))
         XCTAssertFalse(isAsked, "nobody is asked for a permission before it is needed")
         shoot("01-welcome")
+        fits("Choose a picture")
         app.buttons["Choose a picture"].tap()
         see("Pictures")
         shoot("02-pictures")
@@ -52,6 +53,8 @@ final class TracingStoryTests: HandsOnTests {
         tap("Finish")
         see("You drew that")
         shoot("12-finished")
+        fits("Save")
+        fits("Share")
         tap("Save")
         answerApple("Allow")
         XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 12))
@@ -257,6 +260,8 @@ final class TracingStoryTests: HandsOnTests {
         tap("Continue")
         see("The camera is off")
         shoot("24-camera-off")
+        fits("Open iPhone Settings")
+        fits("Back to pictures")
         tap("Back to pictures")
         see("Pictures")
     }
@@ -404,17 +409,27 @@ final class TracingStoryTests: HandsOnTests {
         bank.clearTransactions()
     }
 
-    /// iOS 27 keeps a refused purchase in the list of paid ones. It must not open anything, not even after closing the app.
-    @MainActor
-    func testAParentSaysNo() async throws {
+    private func parentalBank() throws -> SKTestSession {
         let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
         bank.resetToDefaultState()
         bank.clearTransactions()
         bank.disableDialogs = true
         bank.askToBuyEnabled = true
+        return bank
+    }
+
+    /// iOS 27 keeps a refused purchase in the list of paid ones. It must not open anything, not even after closing the app.
+    @MainActor
+    func testAParentSaysNo() async throws {
+        var bank = try parentalBank()
         open()
         lockedPicture.tap()
-        XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 12))
+        if !buttons(starting: "Subscribe").waitForExistence(timeout: 12) {
+            // Right after a simulator starts, Apple's test store can still be closed and forgets what it was told.
+            bank = try parentalBank()
+            app.buttons["buy"].tap()
+        }
+        XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 20))
         app.buttons["buy"].tap()
         XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 12))
         app.alerts.buttons["OK"].tap()

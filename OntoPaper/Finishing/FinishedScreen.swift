@@ -23,7 +23,7 @@ struct FinishedScreen: View {
                 Image(uiImage: drawing.page).resizable().scaledToFit().clipShape(.rect(cornerRadius: 6))
                     .rotationEffect(.degrees(-2.5)).shadow(color: Color(hex: 0x6B0F0A).opacity(0.5), radius: 16, y: 14)
                     .padding(.horizontal, 22).padding(.vertical, 10)
-                    .frame(maxWidth: .infinity, minHeight: 240, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, minHeight: 240, idealHeight: 240, maxHeight: .infinity)
                     .accessibilityLabel("Photo of your drawing")
                 if let url = drawing.film {
                     Button { film = AVPlayer(url: url) } label: { filmRow(drawing) }.buttonStyle(.plain)

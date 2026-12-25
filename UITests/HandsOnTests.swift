@@ -61,6 +61,12 @@ class HandsOnTests: XCTestCase {
         add(picture)
     }
 
+    /// A tap scrolls to a button first, so only this notices one that hangs over the bottom of the screen.
+    func fits(_ english: String, file: StaticString = #filePath, line: UInt = #line) {
+        let screen = app.windows.firstMatch.frame, button = app.buttons[said(english)].firstMatch.frame
+        XCTAssertTrue(screen.contains(button), "\(english) is at \(button), the screen is \(screen)", file: file, line: line)
+    }
+
     func tap(_ english: String, file: StaticString = #filePath, line: UInt = #line) {
         let name = said(english)
         XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: 12), "no button called \(name)", file: file, line: line)

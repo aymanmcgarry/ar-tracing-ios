@@ -169,6 +169,7 @@ struct HalfAndHalf: View {
 }
 
 /// Fills the screen, and scrolls only when large text needs more room than there is.
+/// A picture in it needs an `idealHeight`: without one it asks for its full size, and on a wide screen that pushes the buttons off the page.
 struct FullPage<Content: View>: View {
     @ViewBuilder let content: Content
 
