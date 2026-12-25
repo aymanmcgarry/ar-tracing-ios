@@ -47,7 +47,7 @@ struct PillStyle: ButtonStyle {
             .lineLimit(2)
             .minimumScaleFactor(0.6)
             .multilineTextAlignment(.center)
-            .padding(.horizontal, 14)
+            .padding(.horizontal, 14).padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: height)
             .background(fill, in: .capsule)
             .contentShape(.capsule)
