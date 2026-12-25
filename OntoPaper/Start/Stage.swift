@@ -30,7 +30,7 @@ struct Stage: View {
         }
         .sheet(isPresented: $desk.showsChoices) { ChoicesScreen() }
         .sheet(isPresented: $desk.showsMonths, onDismiss: desk.monthsClosed) { MonthsPage() }
-        .fullScreenCover(item: $desk.lockedBy) { UnlockScreen(reason: $0, close: desk.unlockClosed) }
+        .fullScreenCover(item: $desk.lockedBy) { UnlockScreen(reason: $0, close: desk.unlockClosed).preferredColorScheme(.light) }
         // Beyond this, single words no longer fit on a small iPhone.
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
     }

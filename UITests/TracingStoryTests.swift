@@ -307,7 +307,11 @@ final class TracingStoryTests: HandsOnTests {
     }
 
     /// Everything the other stories walk past.
-    func testTheOtherButtons() {
+    func testTheOtherButtons() throws {
+        // Without a test store, Restore waits for someone to sign in.
+        let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.clearTransactions()
+        bank.disableDialogs = true
         open()
         tap("Amaryllis")
         tap("Mirror")

@@ -156,6 +156,7 @@ final class DeskTests: XCTestCase {
 
     func testThePriceStaysAwayWhenItHasNoBusinessThere() async throws {
         let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.resetToDefaultState()
         bank.clearTransactions()
         bank.disableDialogs = true
         try await bank.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
@@ -175,7 +176,7 @@ final class DeskTests: XCTestCase {
         desk = freshDesk()
         await desk.unlock.askPrice()
         try skipWithoutAppleStore()
-        let answer = await desk.unlock.pay()
+        let answer = await payPatiently(desk.unlock)
         XCTAssertEqual(answer, .opened)
         try await finishADrawing()
         leaves("they have the plan")

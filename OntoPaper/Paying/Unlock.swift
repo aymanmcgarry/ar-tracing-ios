@@ -95,6 +95,9 @@ final class Unlock {
 
     /// For a new phone, or after deleting the app.
     func restore() async -> Bool {
+        // Most plans are found right away. Only then does Apple ask people to sign in.
+        await look()
+        if isOpen { return true }
         try? await AppStore.sync()
         await look()
         return isOpen

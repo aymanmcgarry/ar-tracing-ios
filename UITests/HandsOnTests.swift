@@ -74,7 +74,11 @@ class HandsOnTests: XCTestCase {
     }
 
     func buttons(starting words: String) -> XCUIElement { app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", said(words))).firstMatch }
-    var lockedPicture: XCUIElement { app.buttons.matching(NSPredicate(format: "label ENDSWITH %@", said("%@, locked").replacingOccurrences(of: "%@", with: ""))).firstMatch }
+    /// The shelf stays in the list of things behind a page on top of it, so it is the last one a finger can reach.
+    var lockedPicture: XCUIElement {
+        let all = app.buttons.matching(NSPredicate(format: "label ENDSWITH %@", said("%@, locked").replacingOccurrences(of: "%@", with: "")))
+        return all.allElementsBoundByIndex.last { $0.isHittable } ?? all.firstMatch
+    }
     var guide: XCUIElement { app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Guide picture'")).firstMatch }
 
     /// From the pictures to the camera, with the guide not locked yet.

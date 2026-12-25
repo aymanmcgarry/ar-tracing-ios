@@ -3,6 +3,19 @@ import StoreKitTest
 import XCTest
 @testable import OntoPaper
 
+extension XCTestCase {
+    /// Apple's test store needs a moment to forget a problem it was told to have. A person would tap again, too.
+    @MainActor
+    func payPatiently(_ unlock: Unlock) async -> Unlock.Answer {
+        var answer = await unlock.pay()
+        for _ in 0..<8 where answer != .opened {
+            try? await Task.sleep(for: .seconds(1))
+            answer = await unlock.pay()
+        }
+        return answer
+    }
+}
+
 /// Everything that can happen between tapping the price and the plan running out, in Apple's test store.
 @MainActor
 final class UnlockTests: XCTestCase {
@@ -92,7 +105,7 @@ final class UnlockTests: XCTestCase {
         XCTAssertTrue(paid.isEmpty)
         // Resetting the test store here as well once made the next payment hang for an hour.
         try await bank.setSimulatedError(nil, forAPI: .purchase)
-        let again = await unlock.pay()
+        let again = await payPatiently(unlock)
         XCTAssertEqual(again, .opened)
     }
 

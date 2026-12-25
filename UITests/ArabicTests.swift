@@ -57,6 +57,9 @@ final class ArabicTests: HandsOnTests {
     /// What the walk past every screen leaves out.
     func testTheOtherScreens() throws {
         app.resetAuthorizationStatus(for: .photos)
+        let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.clearTransactions()
+        bank.disableDialogs = true
         open()
         for name in ["Fruit", "Birds", "Sea life"] {
             tap(name)
