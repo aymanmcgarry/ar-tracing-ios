@@ -56,9 +56,19 @@ struct PillStyle: ButtonStyle {
 }
 
 extension View {
+    /// Since iPadOS 26 the app runs in a window there, and Apple's window buttons lie over its top left corner.
+    /// Everything but the backgrounds starts below them.
+    func belowWindowButtons() -> some View { safeAreaPadding(.top, windowButtonsHeight) }
+
     /// For paper, pictures and what lies on them. They stay as they are in languages that run from right to left.
     func neverMirrored() -> some View { environment(\.layoutDirection, .leftToRight) }
 }
+
+@MainActor private let windowButtonsHeight: CGFloat = {
+    // An app made for the iPhone is told that it runs on one, so only the model says iPad.
+    guard #available(iOS 26, *), UIDevice.current.model.hasPrefix("iPad") else { return 0 }
+    return 36
+}()
 
 extension ButtonStyle where Self == PillStyle {
     static var pill: PillStyle { PillStyle() }

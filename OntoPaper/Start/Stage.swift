@@ -16,6 +16,7 @@ struct Stage: View {
             case .finished: FinishedScreen().transition(.opacity)
             }
         }
+        .belowWindowButtons()
         .allowsHitTesting(!desk.isTurning)
         // Only decides whether the clock at the top is black or white. All colors are fixed.
         .preferredColorScheme(desk.lockedBy != nil || [.pictures, .look].contains(desk.screen) ? .light : .dark)
@@ -30,7 +31,7 @@ struct Stage: View {
         }
         .sheet(isPresented: $desk.showsChoices) { ChoicesScreen() }
         .sheet(isPresented: $desk.showsMonths, onDismiss: desk.monthsClosed) { MonthsPage() }
-        .fullScreenCover(item: $desk.lockedBy) { UnlockScreen(reason: $0, close: desk.unlockClosed).preferredColorScheme(.light) }
+        .fullScreenCover(item: $desk.lockedBy) { UnlockScreen(reason: $0, close: desk.unlockClosed).belowWindowButtons().preferredColorScheme(.light) }
         // Beyond this, single words no longer fit on a small iPhone.
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
     }

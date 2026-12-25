@@ -70,7 +70,7 @@ struct ChoicesScreen: View {
             }
         }
         .manageSubscriptionsSheet(isPresented: $managesPlan)
-        .fullScreenCover(isPresented: $showsPay) { UnlockScreen(reason: .settings) { showsPay = false } }
+        .fullScreenCover(isPresented: $showsPay) { UnlockScreen(reason: .settings) { showsPay = false }.belowWindowButtons() }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
     }
 
