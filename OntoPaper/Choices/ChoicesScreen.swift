@@ -5,6 +5,7 @@ struct ChoicesScreen: View {
     @Environment(Desk.self) private var desk
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var open
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var page: Page?
     @State private var message: String?
     @State private var showsPay = false
@@ -38,11 +39,11 @@ struct ChoicesScreen: View {
                 .padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.mist, in: .rect(cornerRadius: 24))
 
                 VStack(spacing: 0) {
-                    Toggle(isOn: $choices.makesTimeLapse) { Text("Make a time-lapse").font(.strong()) }.tint(.hot).frame(minHeight: 62)
+                    Toggle(isOn: $choices.makesTimeLapse) { Text("Make a time-lapse").font(.strong()).padding(.vertical, 8) }.tint(.hot).frame(minHeight: 62)
                     row("How to rest your phone") { page = .stand }
                     if desk.unlock.isOpen {
                         line
-                        HStack { Text(Facts.plan); Spacer(); Text(standing).foregroundStyle(Color.quiet).multilineTextAlignment(.trailing) }.font(.strong()).frame(minHeight: 62)
+                        sideBySide { Text(Facts.plan) } with: { Text(standing).foregroundStyle(Color.quiet) }.font(.strong())
                             .accessibilityElement(children: .combine)
                     } else {
                         row("Full Shelf", detail: desk.unlock.standing == .paymentTrouble ? standing : desk.unlock.offer.map { String(localized: "\($0.displayPrice) a month") }) { showsPay = true }
@@ -87,16 +88,33 @@ struct ChoicesScreen: View {
 
     private var line: some View { Rectangle().fill(Color.ink.opacity(0.1)).frame(height: 1) }
 
+    /// With the largest letters, the second text goes below the first. Next to each other, words would break in the middle.
+    private func sideBySide(@ViewBuilder _ first: () -> some View, @ViewBuilder with second: () -> some View) -> some View {
+        let isLarge = textSize.isAccessibilitySize
+        let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout())
+        return layout {
+            first()
+            if !isLarge { Spacer() }
+            second()
+        }
+        .multilineTextAlignment(.leading).padding(.vertical, 8).frame(maxWidth: .infinity, minHeight: 62, alignment: .leading)
+    }
+
     private func row(_ name: Words, detail: String? = nil, action: @escaping () -> Void) -> some View {
         VStack(spacing: 0) {
             line
             Button(action: action) {
-                HStack {
-                    Text(name).multilineTextAlignment(.leading)
-                    Spacer()
-                    if let detail { Text(detail).foregroundStyle(Color.quiet) } else { Image(systemName: "chevron.forward").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.quiet) }
+                Group {
+                    if let detail { sideBySide { Text(name) } with: { Text(detail).foregroundStyle(Color.quiet) } } else {
+                        HStack {
+                            Text(name).multilineTextAlignment(.leading).padding(.vertical, 8)
+                            Spacer()
+                            Image(systemName: "chevron.forward").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.quiet)
+                        }
+                        .frame(minHeight: 62)
+                    }
                 }
-                .font(.strong()).frame(minHeight: 62).contentShape(.rect)
+                .font(.strong()).contentShape(.rect)
             }
             .buttonStyle(.plain)
         }

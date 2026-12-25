@@ -20,7 +20,11 @@ class HandsOnTests: XCTestCase {
         guard language != nil else { return text }
         if let whole = words[text] { return whole }
         for verb in ["Continue", "Remove"] where text.hasPrefix(verb + " ") {
-            if let pattern = words[verb + " %@"] { return pattern.replacingOccurrences(of: "%@", with: said(String(text.dropFirst(verb.count + 1)))) }
+            if let pattern = words[verb + " %@"] {
+                let name = said(String(text.dropFirst(verb.count + 1)))
+                // From right to left, iOS puts invisible marks around a name inside a sentence.
+                return pattern.replacingOccurrences(of: "%@", with: language == "ar" ? "\u{2068}\(name)\u{2069}" : name)
+            }
         }
         XCTFail("no \(language ?? "") words for \(text)")
         return text

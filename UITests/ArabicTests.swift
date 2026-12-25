@@ -115,16 +115,31 @@ final class ArabicTests: HandsOnTests {
         answerApple("Don’t Allow", or: "عدم السماح")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "الحفظ غير مسموح به")).firstMatch.waitForExistence(timeout: 8))
         try look("saving-refused", as: "ar")
-        tap("Done")
-        see("What will you trace next?")
-        try look("price-after-the-first-drawing", as: "ar")
-        tap("Close")
         tap("Keep drawing")
         tap("Back")
         tap("Remove Amaryllis")
         XCTAssertTrue(app.buttons[said("Remove")].waitForExistence(timeout: 5))
         try look("remove", as: "ar")
         app.resetAuthorizationStatus(for: .photos)
+    }
+
+    /// It comes by itself only when nobody opened the price page before, so it has a test of its own.
+    func testThePriceAfterTheFirstDrawing() throws {
+        let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.clearTransactions()
+        bank.disableDialogs = true
+        open()
+        putOnPaper("Amaryllis")
+        tap("Lock it here")
+        tap("Finish")
+        see("You drew that")
+        sleep(1)
+        try look("finished", as: "ar")
+        tap("Done")
+        see("What will you trace next?")
+        try look("price-after-the-first-drawing", as: "ar")
+        tap("Close")
+        see("You drew that")
     }
 
     func testMovedAndLinedUp() throws {

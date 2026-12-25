@@ -94,7 +94,7 @@ struct PictureShelf: View {
                     (desk.allowance.left > 0 ? Text("\(desk.allowance.left) left for free") : Text("Free photos used")).font(.strong(16))
                 }
             }
-            .padding(.leading, 20)
+            .padding(.leading, 20).padding(.vertical, 14)
         }
         .foregroundStyle(.white)
         .frame(minHeight: 112)

@@ -104,7 +104,7 @@ struct UnlockScreen: View {
     }
 
     @ViewBuilder private func price(_ offer: Product) -> some View {
-        Text(offer.displayPrice).font(.title(44)).fixedSize()
+        Text(offer.displayPrice).font(.price(44)).fixedSize()
         Text("a month").font(.bold(18)).fixedSize()
     }
 

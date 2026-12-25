@@ -7,8 +7,9 @@ final class EveryScreenTests: HandsOnTests {
         try visitAll { screen in
             try app.performAccessibilityAudit { issue in
                 let line = "\(screen): \(issue.compactDescription) | \(issue.element?.label ?? "?") | \(issue.element.map { "\($0.elementType.rawValue) \($0.frame)" } ?? "")"
-                all.append(line)
-                if !Self.isKnown(issue) { found.append(line) }
+                let contrast = issue.compactDescription.contains("Contrast failed") ? issue.element.flatMap { Self.contrast(in: $0.screenshot().image) } : nil
+                all.append(line + (contrast.map { " | measured \($0)" } ?? ""))
+                if !Self.isKnown(issue, contrast: contrast) { found.append(all.last!) }
                 return true
             }
         }
@@ -20,14 +21,44 @@ final class EveryScreenTests: HandsOnTests {
     }
 
     /// Checked by eye instead. Everything stays in the list that comes with the results.
-    private static func isKnown(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
+    private static func isKnown(_ issue: XCUIAccessibilityAuditIssue, contrast: Double?) -> Bool {
         let what = issue.compactDescription
         // Text stops growing two steps before the largest size, on purpose. testLargestTextInDarkMode shows how it looks there.
         if what.contains("partially unsupported") || what.contains("Text clipped") { return true }
+        // Apple's check calls nearly black on white a failure on the iPhone SE, and another list each time. So the picture is measured.
+        // 4.5 is the rule for small letters and 3 for large bold ones, such as white on our red, which has 3.5.
+        if let contrast, contrast >= ((issue.element?.frame.height ?? 0) < 20 ? 4.5 : 3.4) { return true }
         // White on our red, in bold.
         if what.contains("nearly passed") { return true }
         // A plate is measured with its painting. The name below it is nearly black on a pale color.
         return what.contains("Contrast") && (issue.element?.frame.height ?? 0) > 150
+    }
+
+    /// How far the letters stand out: the commonest color against the one that differs most and still fills a hundredth of the picture.
+    private static func contrast(in picture: UIImage) -> Double? {
+        guard let image = picture.cgImage else { return nil }
+        let (width, height) = (image.width, image.height)
+        var dots = [UInt8](repeating: 0, count: width * height * 4)
+        guard let page = CGContext(data: &dots, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
+        page.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        var counts: [Int: Int] = [:]
+        for start in stride(from: 0, to: dots.count, by: 4) {
+            let red = Int(dots[start] >> 4), green = Int(dots[start + 1] >> 4), blue = Int(dots[start + 2] >> 4)
+            counts[red * 256 + green * 16 + blue, default: 0] += 1
+        }
+        func part(_ sixteenths: Int) -> Double {
+            let value = Double(sixteenths * 16 + 8) / 255
+            return value <= 0.03928 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
+        }
+        func light(_ color: Int) -> Double { 0.2126 * part(color / 256) + 0.7152 * part(color / 16 % 16) + 0.0722 * part(color % 16) }
+        guard let ground = counts.max(by: { $0.value < $1.value }) else { return nil }
+        let base = light(ground.key)
+        var best = 1.0
+        for (color, count) in counts where count * 100 >= width * height {
+            let other = light(color)
+            best = max(best, (max(base, other) + 0.05) / (min(base, other) + 0.05))
+        }
+        return best
     }
 
     /// Dark mode at the same time: the app keeps its own colors, so nothing may turn unreadable.

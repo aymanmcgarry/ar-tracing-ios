@@ -216,6 +216,7 @@ struct TraceScreen: View {
             }
             HStack(spacing: 10) {
                 Label("Hold to hide", systemImage: "eye").font(.bold(16)).foregroundStyle(isPeeking ? Color.ink : .white)
+                    .lineLimit(1).minimumScaleFactor(0.5).padding(.horizontal, 12)
                     .frame(maxWidth: .infinity, minHeight: 54).background(isPeeking ? .white : .white.opacity(0.12), in: .capsule)
                     .contentShape(.capsule)
                     .gesture(DragGesture(minimumDistance: 0).onChanged { _ in isPeeking = true }.onEnded { _ in isPeeking = false })

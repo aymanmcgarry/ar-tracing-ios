@@ -23,9 +23,11 @@ extension Font {
     case "ja": "HiraMinProN-W6"
     case "ko": "AppleSDGothicNeo-Bold"
     case "zh-Hant": "PingFangTC-Semibold"
-    case "ar": "AlNile-Bold"
+    case "ar": "GeezaPro-Bold"
     default: "Gloock-Regular"
     }
+    /// Prices have Latin digits in Arabic too, and the Arabic title font sets them badly.
+    static func price(_ size: CGFloat) -> Font { Facts.language == "ar" ? .custom("Gloock-Regular", size: size, relativeTo: .largeTitle) : title(size) }
     static func plain(_ size: CGFloat = 17) -> Font { .custom("Figtree-Medium", size: size, relativeTo: .body) }
     static func strong(_ size: CGFloat = 17) -> Font { .custom("Figtree-SemiBold", size: size, relativeTo: .body) }
     static func bold(_ size: CGFloat = 17) -> Font { .custom("Figtree-Bold", size: size, relativeTo: .body) }
