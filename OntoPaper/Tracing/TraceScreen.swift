@@ -179,7 +179,7 @@ struct TraceScreen: View {
     }
 
     private func pill(_ icon: String, _ text: Words) -> some View {
-        Label { Text(text) } icon: { Image(systemName: icon) }.font(.bold(16)).foregroundStyle(Color.ink).lineLimit(1)
+        Label { Text(text) } icon: { Image(systemName: icon) }.font(.bold(16)).foregroundStyle(Color.ink).lineLimit(1).minimumScaleFactor(0.7)
             .padding(.leading, 14).padding(.trailing, 18).frame(minHeight: 44).background(.white, in: .capsule)
     }
 

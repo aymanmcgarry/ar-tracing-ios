@@ -157,6 +157,8 @@ extension HandsOnTests {
         tap("Lock it here")
         tap("Finish")
         see("You drew that")
+        // The page fades in, and pale letters halfway look like a mistake.
+        sleep(1)
         try look("finished")
         app.terminate()
 

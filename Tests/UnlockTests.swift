@@ -98,13 +98,14 @@ final class UnlockTests: XCTestCase {
     }
 
     func testAPaymentThatFailsChargesNothingAndCanBeTriedAgain() async throws {
-        try await bank.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
+        // The older switch, because on iOS 26.2 a simulated purchase error never goes away again.
+        bank.failTransactionsEnabled = true
         guard case .problem(let words) = await unlock.pay() else { return XCTFail("it has to say what happened") }
         XCTAssertTrue(words.contains("nothing was charged"))
         XCTAssertFalse(unlock.isOpen)
         XCTAssertTrue(paid.isEmpty)
         // Resetting the test store here as well once made the next payment hang for an hour.
-        try await bank.setSimulatedError(nil, forAPI: .purchase)
+        bank.failTransactionsEnabled = false
         let again = await payPatiently(unlock)
         XCTAssertEqual(again, .opened)
     }
