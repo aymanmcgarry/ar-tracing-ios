@@ -7,6 +7,8 @@ class HandsOnTests: XCTestCase {
 
     /// The tests are written in English. In another language they look for the translated words.
     var language: String?
+    /// The country of the phone, where it isn't the one that comes with the language.
+    var region: String?
     private lazy var words: [String: String] = ["Pictures", "Localizable"].reduce(into: [:]) { all, table in
         guard let language, let folder = Bundle(for: HandsOnTests.self).url(forResource: "Translations", withExtension: nil),
               let file = try? Data(contentsOf: folder.appending(path: "\(language).lproj/\(table).strings")),
@@ -28,7 +30,7 @@ class HandsOnTests: XCTestCase {
 
     func launch(again: Bool = false) {
         app.launchArguments = again ? switches.filter { $0 != "-freshStart" } : switches
-        if let language { app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")] }
+        if let language { app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", region ?? language.replacingOccurrences(of: "-", with: "_")] }
         let given = ProcessInfo.processInfo.environment
         app.launchEnvironment = given.filter { $0.key.hasPrefix("DEMO_") }
         app.launch()

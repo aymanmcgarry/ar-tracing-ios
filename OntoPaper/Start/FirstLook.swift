@@ -6,6 +6,7 @@ struct FirstLook: View {
     var body: some View {
         FullPage { VStack(alignment: .leading, spacing: 0) {
             HalfAndHalf(lines: Art.amaryllisLines, picture: Art.amaryllis, color: .white, cut: 0.44)
+                .neverMirrored()
                 .frame(maxWidth: .infinity, minHeight: 200, maxHeight: .infinity)
                 .padding(.horizontal, 24).padding(.top, 12)
                 .accessibilityHidden(true)

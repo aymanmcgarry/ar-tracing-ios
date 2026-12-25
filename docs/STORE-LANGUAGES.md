@@ -1,8 +1,8 @@
-# Store pages in nine more languages
+# Store pages in ten more languages
 
 The captions and descriptions don't mention Lift to look yet. That is added once it works on a real iPhone.
 
-Drafts. They go live together with the translated app, in two steps, see `LANGUAGES.md`: first Spanish (Mexico), Portuguese (Brazil), Japanese and German, one update later French (France and Canada), Spanish (Spain), Italian, Korean and Chinese (Traditional). A fluent reader has to check the paragraph about the plan first.
+Drafts. They go live together with the translated app, in two steps, see `LANGUAGES.md`: first Spanish (Mexico), Portuguese (Brazil), Japanese and German, one update later French (France and Canada), Spanish (Spain), Italian, Korean, Chinese (Traditional) and Arabic. A fluent reader has to check the paragraph about the plan first.
 
 The search words were chosen by searching each country's own App Store on December 24, 2026, not by translating the English ones. "Small" means fewer than 1,000 ratings. Check again before release.
 
@@ -31,6 +31,12 @@ The search words were chosen by searching each country's own App Store on Decemb
 | Korea | 트레이싱 (tracing) | yes | 7 of 9 |
 | Taiwan | 描圖 (tracing) | yes | 8 of 9 |
 | Taiwan | 臨摹 (copying a picture) | yes | 10 of 10 |
+| Saudi Arabia | رسم بالكاميرا (drawing with the camera) | yes | not counted yet |
+| Saudi Arabia | شف الرسم (tracing the drawing) | yes | not counted yet |
+| Saudi Arabia | رسم الصور (drawing photos) | yes | not counted yet |
+| Emirates | the same three | no | not counted yet |
+
+Arabic leaves out تعلم الرسم (learn to draw), although both stores suggest it, because the app doesn't teach. Its page is also shown in the American store.
 
 ## Spanish (Mexico)
 - **Name (24 of 30):** Calcar Fotos: Onto Paper
@@ -246,3 +252,26 @@ The search words were chosen by searching each country's own App Store on Decemb
 
   使用條款：https://jobcatcherapp.com/terms
   隱私權：https://jobcatcherapp.com/privacy/onto-paper
+
+## Arabic
+- **Name (25 of 30):** رسم بالكاميرا: Onto Paper
+- **Subtitle (25 of 30):** شف الرسم والصور على الورق
+- **Keywords (98 of 100):** ارسم,شفاف,رسمة,صورة,نقل,نسخ,خطوط,قلم,رصاص,ورقة,اسكتش,تظليل,زهور,ورود,طيور,فراشة,لوحة,فن,قالب,هواية
+- **Captions:** 1 ارسم أي صورة، جزءًا بعد جزء. 2 ضع الـ iPhone واتبع الخطوط. 3 يدك بعيدة عن الخطوط المكتملة. 4 صورك تتحول إلى خطوط. 5 تحرك الـ iPhone؟ أعد المحاذاة. 6 عشر صور جديدة كل شهر
+- **Plan:** المجموعة الكاملة. كل الصور، وعشر جديدة شهريًا، وصورك بلا حد (41 of 45)
+- **Description:**
+
+  اختر صورة، وضع الـ iPhone فوق ورقة، واتبع الخطوط التي تراها على الشاشة.
+
+  ابدأ بإحدى اللوحات القديمة للزهور والفواكه والطيور والأحياء البحرية، أو بصورة من صورك. يزيل ⁨Onto Paper⁩ الخلفية ويحوّل الصورة إلى خطوط واضحة أو تظليل. ضعها فوق ورقتك، ثم ثبّتها وارسم. وإذا تحرك الـ iPhone، فاضغط على «محاذاة» لتعود الصورة إلى مكانها. وفي النهاية تحصل على صورة واضحة لرسمتك، وعلى فيديو بفاصل زمني إذا شغّلته.
+
+  ارسم جزءًا بعد جزء: حدد اليد التي ترسم بها، فيقسم ⁨Onto Paper⁩ الصورة إلى ستة أجزاء، بترتيب يُبعد يدك عن الخطوط المكتملة.
+
+  مجانًا، وبكل الأدوات: أربع وعشرون صورة، وثلاث صور من صورك.
+
+  «المجموعة الكاملة» اشتراك شهري. يتيح لك كل الصور، ويضيف عشر صور جديدة كل شهر مع تحديث للتطبيق، ويسمح لك برسم أي عدد تريده من صورك. يتجدد كل شهر إلى أن تلغيه، ويمكنك إلغاؤه في أي وقت من التطبيق أو من إعدادات الـ iPhone. وعندما ينتهي، يمكنك إكمال كل رسم بدأته.
+
+  بلا حساب، وبلا إعلانات، وبلا تتبع. تبقى صورك ورسوماتك على الـ iPhone.
+
+  الشروط: https://jobcatcherapp.com/terms
+  الخصوصية: https://jobcatcherapp.com/privacy/onto-paper

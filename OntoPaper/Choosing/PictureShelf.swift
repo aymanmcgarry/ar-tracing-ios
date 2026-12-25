@@ -81,6 +81,8 @@ struct PictureShelf: View {
         ZStack(alignment: .leading) {
             Color.hot
             Art.catbird.resizable().scaledToFit().frame(height: 168).frame(maxWidth: .infinity, alignment: .trailing).offset(x: 6, y: 26)
+                // From right to left, the bird sits on the other side and still looks at the words.
+                .neverMirrored().flipsForRightToLeftLayoutDirection(true)
                 .frame(height: 112).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 6) {
                 Text("Use my photo").font(.title(27))

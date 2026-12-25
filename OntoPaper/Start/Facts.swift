@@ -17,7 +17,12 @@ enum Facts {
     /// The language the app itself is in, which is not always the phone's.
     static let language = Bundle.main.preferredLocalizations.first ?? "en"
     /// For dates, so that they match the words around them.
-    static let locale = Locale(identifier: language == "en" ? "en_US" : language)
+    static let locale = switch language {
+    case "en": Locale(identifier: "en_US")
+    // Arab countries write their numbers in two ways, so the phone's own country counts.
+    case "ar" where Locale.current.language.languageCode == .arabic: Locale.current
+    default: Locale(identifier: language)
+    }
 
     static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
 

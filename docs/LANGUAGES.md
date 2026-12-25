@@ -1,11 +1,11 @@
-# Nine more languages
+# Ten more languages
 
 Everything the app shows is translated in `Translations/`: 186 texts, 130 picture names and the two permission questions. The names of later monthly pictures are in `next/`. The app's name stays the same everywhere.
 
 | Update | Languages |
 |---|---|
 | First, after four weeks of English results | Spanish for Mexico and the rest of Latin America (`es-419`), Portuguese for Brazil (`pt-BR`), Japanese (`ja`), German (`de`) |
-| The one after that | French (`fr`, also for Canada, which gets its own store page), Spanish for Spain (`es`), Italian (`it`), Korean (`ko`), Chinese in traditional characters (`zh-Hant`) |
+| The one after that | French (`fr`, also for Canada, which gets its own store page), Spanish for Spain (`es`), Italian (`it`), Korean (`ko`), Chinese in traditional characters (`zh-Hant`), Arabic (`ar`) |
 
 **They are not in version 1.0.** `project.yml` leaves them out, and `tools/look-inside.sh` fails if one gets into the finished app. The first update only brings them if the English page gets downloads.
 
@@ -18,9 +18,11 @@ Everything the app shows is translated in `Translations/`: 186 texts, 130 pictur
 6. In App Store Connect, add each language to the app, to the plan and to the store page, with its own screenshots.
 
 ## Checks
-- `tools/words.py` compares the code with the translations. A new or changed English text fails it until all nine languages have it.
-- `LanguageTests` walks past every screen in each language, on a build that has them.
-- Bird, butterfly, sea life and mushroom names come from the names listed for each species in Wikidata, where there is one. The others were translated by hand.
+- `tools/words.py` compares the code with the translations. A new or changed English text fails it until all ten languages have it. In Arabic it also looks for forgotten English and for a missing counting form.
+- `LanguageTests` walks past every screen in each language, on a build that has them. Arabic has its own, `ArabicTests`: every screen as in Saudi Arabia (٠١٢٣) and in the Emirates (0123), the largest letters, the paid screen, and whether things sit on the other side.
+- `Localizable.stringsdict` holds the six Arabic forms for counted things.
+- Paper, pictures and the camera never turn around (`neverMirrored()`). Buttons, rows, arrows and sliders do.
+- Bird, butterfly, sea life and mushroom names come from the names listed for each species in Wikidata, where there is one. The others were translated by hand, and so were all Arabic ones: they haven't been compared with any list yet.
 
 ## Who has read them
 | Step | By | Date |
@@ -29,7 +31,8 @@ Everything the app shows is translated in `Translations/`: 186 texts, 130 pictur
 | Read back into English in a second pass and compared. Changed: "Coming March 1" and "New this month" read badly before a plural in Portuguese and Spanish, the Japanese headline on the paid screen sounded as if a locked picture were already open, and seven picture names | Claude | December 24, 2026 |
 | German, French, Spanish for Spain, Italian, Korean and Chinese translated | Claude | December 24, 2026 |
 | The six new ones read back into English in a second pass, buttons compared with the help texts that name them. Changed: four picture names (morning glory in Italian, wolffish in Korean, hibiscus and red mullet in Chinese) | Claude | December 24, 2026 |
-| Fluent reader, payment texts, all nine languages | nobody yet | |
+| Arabic translated, read back into English in a second pass. Changed: the slider "Fade" said transparency, which is the wrong way round. "Trace" on four screens read like "look" in Gulf Arabic and now says "draw". "The photo didn't work" and "What will you trace next?" were unclear | Claude | December 24, 2026 |
+| Fluent reader, payment texts, all ten languages | nobody yet | |
 
 ## Payment texts that need a fluent reader
 Everything on the paid screen (`UnlockScreen.swift`), the messages in `Unlock.swift`, the plan rows in Settings, and these help answers: What is in Full Shelf, How do I cancel, What happens when my plan ends, My payment didn't work, How do free photos count.

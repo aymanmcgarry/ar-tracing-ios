@@ -10,7 +10,7 @@ struct LookScreen: View {
             @Bindable var work = work
             VStack(spacing: 0) {
                 HStack {
-                    RoundButton("chevron.left", "Back to pictures", action: desk.backToPictures)
+                    RoundButton("chevron.backward", "Back to pictures", action: desk.backToPictures)
                     Spacer()
                     Text(work.title).font(.bold()).foregroundStyle(Color.ink).lineLimit(1).accessibilityAddTraits(.isHeader)
                     Spacer()
@@ -18,7 +18,7 @@ struct LookScreen: View {
                 }
                 .padding(.horizontal, 20).padding(.top, 6)
 
-                preview(work).padding(.horizontal, 22).padding(.vertical, 18).frame(maxWidth: .infinity, maxHeight: .infinity)
+                preview(work).neverMirrored().padding(.horizontal, 22).padding(.vertical, 18).frame(maxWidth: .infinity, maxHeight: .infinity)
                     .accessibilityElement(children: .ignore).accessibilityLabel(Text(work.title)).accessibilityAddTraits(.isImage)
 
                 Panel {

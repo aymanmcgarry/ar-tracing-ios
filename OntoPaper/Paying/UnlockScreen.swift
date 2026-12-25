@@ -34,7 +34,7 @@ struct UnlockScreen: View {
         } }
         .background {
             // The colors behind the picture go on behind the clock.
-            ZStack(alignment: .top) { Color.leaf; heroColors.frame(height: 130) }.ignoresSafeArea()
+            ZStack(alignment: .top) { Color.leaf; heroColors.neverMirrored().frame(height: 130) }.ignoresSafeArea()
         }
         .overlay(alignment: .topTrailing) { RoundButton("xmark", "Close", action: close).padding(.trailing, 18).padding(.top, 6) }
         .alert(answer ?? "", isPresented: Binding(get: { answer != nil }, set: { if !$0 { answer = nil } })) { Button("OK") {} }
@@ -125,6 +125,7 @@ struct UnlockScreen: View {
             .clipped()
         }
         .background(heroColors)
+        .neverMirrored()
         .accessibilityHidden(true)
     }
 

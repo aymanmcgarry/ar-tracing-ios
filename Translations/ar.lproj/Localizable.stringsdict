@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld left for free</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key><string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key><string>lld</string>
+			<key>zero</key><string>لم تبقَ صور مجانية</string>
+			<key>one</key><string>بقيت صورة مجانية واحدة</string>
+			<key>two</key><string>بقيت صورتان مجانيتان</string>
+			<key>few</key><string>بقيت %lld صور مجانية</string>
+			<key>many</key><string>بقيت %lld صورة مجانية</string>
+			<key>other</key><string>بقيت %lld صورة مجانية</string>
+		</dict>
+	</dict>
+	<key>All %lld pictures</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key><string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key><string>lld</string>
+			<key>zero</key><string>كل الصور</string>
+			<key>one</key><string>الصورة كاملة</string>
+			<key>two</key><string>الصورتان</string>
+			<key>few</key><string>جميع الصور الـ %lld</string>
+			<key>many</key><string>جميع الصور الـ %lld</string>
+			<key>other</key><string>جميع الصور الـ %lld</string>
+		</dict>
+	</dict>
+	<key>%lld percent</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key><string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key><string>lld</string>
+			<key>zero</key><string>%lld بالمئة</string>
+			<key>one</key><string>%lld بالمئة</string>
+			<key>two</key><string>%lld بالمئة</string>
+			<key>few</key><string>%lld بالمئة</string>
+			<key>many</key><string>%lld بالمئة</string>
+			<key>other</key><string>%lld بالمئة</string>
+		</dict>
+	</dict>
+	<key>Time-lapse, %lld seconds</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key><string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key><string>lld</string>
+			<key>zero</key><string>فيديو بفاصل زمني، %lld ثانية</string>
+			<key>one</key><string>فيديو بفاصل زمني، ثانية واحدة</string>
+			<key>two</key><string>فيديو بفاصل زمني، ثانيتان</string>
+			<key>few</key><string>فيديو بفاصل زمني، %lld ثوانٍ</string>
+			<key>many</key><string>فيديو بفاصل زمني، %lld ثانية</string>
+			<key>other</key><string>فيديو بفاصل زمني، %lld ثانية</string>
+		</dict>
+	</dict>
+	<key>%lld minutes of drawing</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key><string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key><string>lld</string>
+			<key>zero</key><string>أقل من دقيقة من الرسم</string>
+			<key>one</key><string>دقيقة واحدة من الرسم</string>
+			<key>two</key><string>دقيقتان من الرسم</string>
+			<key>few</key><string>%lld دقائق من الرسم</string>
+			<key>many</key><string>%lld دقيقة من الرسم</string>
+			<key>other</key><string>%lld دقيقة من الرسم</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

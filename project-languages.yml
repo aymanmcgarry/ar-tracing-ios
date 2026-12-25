@@ -1,4 +1,4 @@
-# The app with all nine translations inside. Version 1.0 goes out without them, from project.yml.
+# The app with all ten translations inside. Version 1.0 goes out without them, from project.yml.
 #   xcodegen generate --spec project-languages.yml
 # docs/LANGUAGES.md says how to release them.
 include: [project.yml]

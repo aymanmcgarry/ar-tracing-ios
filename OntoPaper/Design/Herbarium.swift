@@ -23,6 +23,7 @@ extension Font {
     case "ja": "HiraMinProN-W6"
     case "ko": "AppleSDGothicNeo-Bold"
     case "zh-Hant": "PingFangTC-Semibold"
+    case "ar": "AlNile-Bold"
     default: "Gloock-Regular"
     }
     static func plain(_ size: CGFloat = 17) -> Font { .custom("Figtree-Medium", size: size, relativeTo: .body) }
@@ -52,6 +53,11 @@ struct PillStyle: ButtonStyle {
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.snappy(duration: 0.2), value: configuration.isPressed)
     }
+}
+
+extension View {
+    /// For paper, pictures and what lies on them. They stay as they are in languages that run from right to left.
+    func neverMirrored() -> some View { environment(\.layoutDirection, .leftToRight) }
 }
 
 extension ButtonStyle where Self == PillStyle {
@@ -104,6 +110,8 @@ struct Slide: View {
                 })
             }
             .frame(height: 44)
+            // Drawn from left to right, then turned over as a whole, so that the finger and the knob always agree.
+            .neverMirrored().flipsForRightToLeftLayoutDirection(true)
         }
         .foregroundStyle(.white)
         .accessibilityElement()

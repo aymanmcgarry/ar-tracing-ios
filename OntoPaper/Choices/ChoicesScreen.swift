@@ -94,7 +94,7 @@ struct ChoicesScreen: View {
                 HStack {
                     Text(name).multilineTextAlignment(.leading)
                     Spacer()
-                    if let detail { Text(detail).foregroundStyle(Color.quiet) } else { Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.quiet) }
+                    if let detail { Text(detail).foregroundStyle(Color.quiet) } else { Image(systemName: "chevron.forward").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.quiet) }
                 }
                 .font(.strong()).frame(minHeight: 62).contentShape(.rect)
             }

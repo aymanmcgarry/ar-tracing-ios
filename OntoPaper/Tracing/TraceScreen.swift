@@ -24,6 +24,7 @@ struct TraceScreen: View {
                 .onAppear { desk.onScreen(space.size) }
                 .onChange(of: space.size) { _, size in desk.onScreen(size) }
             }
+            .neverMirrored()
             .ignoresSafeArea()
             if showsLock {
                 Image(systemName: "lock.fill").font(.system(size: 42)).foregroundStyle(Color.leaf).frame(width: 102, height: 102)
@@ -35,7 +36,7 @@ struct TraceScreen: View {
                 if desk.isRecording { filming.padding(.top, 10).transition(.opacity) }
                 Spacer()
                 if isPlacing, desk.camera.seesWider, desk.camera.status == .live {
-                    Button { withAnimation { desk.camera.switchView() } } label: { Text(verbatim: desk.camera.isWide ? "0.5×" : "1×") }
+                    Button { withAnimation { desk.camera.switchView() } } label: { Text(verbatim: "\((desk.camera.isWide ? 0.5 : 1).formatted(.number.locale(Facts.locale)))×") }
                         .font(.bold(16)).foregroundStyle(.white).frame(width: 52, height: 44).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
                         .buttonStyle(.plain).padding(.bottom, 12)
                         .accessibilityLabel(desk.camera.isWide ? Text("Closer view") : Text("Wider view, shows more paper"))
@@ -145,7 +146,7 @@ struct TraceScreen: View {
 
     private var topRow: some View {
         HStack {
-            RoundButton("chevron.left", "Back", fill: Color(hex: 0x0A2F22).opacity(0.8), tint: .white, action: desk.leaveTrace)
+            RoundButton("chevron.backward", "Back", fill: Color(hex: 0x0A2F22).opacity(0.8), tint: .white, action: desk.leaveTrace)
             Spacer()
             status
             Spacer()
@@ -258,9 +259,9 @@ struct TraceScreen: View {
     @ViewBuilder private var partByPart: some View {
         if let parts = desk.parts {
             HStack(spacing: 2) {
-                step("chevron.left", "Previous part") { desk.parts?.back() }.disabled(parts.isFirst).opacity(parts.isFirst ? 0.4 : 1)
+                step("chevron.backward", "Previous part") { desk.parts?.back() }.disabled(parts.isFirst).opacity(parts.isFirst ? 0.4 : 1)
                 Text("Part \(parts.number) of \(parts.count)").font(.bold(16)).monospacedDigit().fixedSize().contentTransition(.numericText())
-                step("chevron.right", "Next part") { desk.parts?.next() }.disabled(parts.isLast).opacity(parts.isLast ? 0.4 : 1)
+                step("chevron.forward", "Next part") { desk.parts?.next() }.disabled(parts.isLast).opacity(parts.isLast ? 0.4 : 1)
                 step("xmark", "Whole picture") { desk.parts = nil }
             }
             .foregroundStyle(.white).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)

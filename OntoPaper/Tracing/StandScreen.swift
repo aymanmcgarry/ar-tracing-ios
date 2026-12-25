@@ -24,7 +24,7 @@ struct StandScreen: View {
         } }
         .background(Color(hex: 0x2E8A63).ignoresSafeArea())
         .overlay(alignment: .topLeading) {
-            if let back { RoundButton("chevron.left", "Back", action: back).padding(.leading, 20).padding(.top, 6) }
+            if let back { RoundButton("chevron.backward", "Back", action: back).padding(.leading, 20).padding(.top, 6) }
         }
     }
 }

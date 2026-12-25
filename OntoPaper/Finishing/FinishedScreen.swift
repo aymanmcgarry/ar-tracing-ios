@@ -14,7 +14,7 @@ struct FinishedScreen: View {
         @Bindable var choices = desk.choices
         FullPage { VStack(spacing: 14) {
             HStack {
-                RoundButton("chevron.left", "Keep drawing", fill: .black.opacity(0.14), tint: .white, action: desk.keepDrawing)
+                RoundButton("chevron.backward", "Keep drawing", fill: .black.opacity(0.14), tint: .white, action: desk.keepDrawing)
                 Spacer()
                 Button("Done", action: leave).font(.bold()).frame(minWidth: 60, minHeight: 44).contentShape(.rect)
             }
