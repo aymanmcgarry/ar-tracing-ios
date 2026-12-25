@@ -32,6 +32,7 @@ Everything the app shows is translated in `Translations/`: 186 texts, 130 pictur
 | German, French, Spanish for Spain, Italian, Korean and Chinese translated | Claude | December 24, 2026 |
 | The six new ones read back into English in a second pass, buttons compared with the help texts that name them. Changed: four picture names (morning glory in Italian, wolffish in Korean, hibiscus and red mullet in Chinese) | Claude | December 24, 2026 |
 | Arabic translated, read back into English in a second pass. Changed: the slider "Fade" said transparency, which is the wrong way round. "Trace" on four screens read like "look" in Gulf Arabic and now says "draw". "The photo didn't work" and "What will you trace next?" were unclear | Claude | December 24, 2026 |
+| Arabic read back into English by a separate Claude that saw only the Arabic: 412 lines. Changed: the word for the guide sounded like "form" or "sample" and is now "picture", "Write to us" read like "our correspondent", the store subtitle began like "look" in the Gulf, a drawing is called the same thing everywhere, and 22 picture names | Claude | December 24, 2026 |
 | Fluent reader, payment texts, all ten languages | nobody yet | |
 
 ## Payment texts that need a fluent reader

@@ -31,10 +31,10 @@ The search words were chosen by searching each country's own App Store on Decemb
 | Korea | 트레이싱 (tracing) | yes | 7 of 9 |
 | Taiwan | 描圖 (tracing) | yes | 8 of 9 |
 | Taiwan | 臨摹 (copying a picture) | yes | 10 of 10 |
-| Saudi Arabia | رسم بالكاميرا (drawing with the camera) | yes | not counted yet |
-| Saudi Arabia | شف الرسم (tracing the drawing) | yes | not counted yet |
+| Saudi Arabia | رسم بالكاميرا (drawing with the camera) | yes | 7 of 8 |
+| Saudi Arabia | شف الرسم (tracing the drawing) | yes | 5 of 10, only in the hidden words |
 | Saudi Arabia | رسم الصور (drawing photos) | yes | not counted yet |
-| Emirates | the same three | no | not counted yet |
+| Emirates | رسم بالكاميرا, شف الرسم | no | 8 of 8, 9 of 10 |
 
 Arabic leaves out تعلم الرسم (learn to draw), although both stores suggest it, because the app doesn't teach. Its page is also shown in the American store.
 
@@ -255,10 +255,10 @@ Arabic leaves out تعلم الرسم (learn to draw), although both stores sugg
 
 ## Arabic
 - **Name (25 of 30):** رسم بالكاميرا: Onto Paper
-- **Subtitle (25 of 30):** شف الرسم والصور على الورق
-- **Keywords (98 of 100):** ارسم,شفاف,رسمة,صورة,نقل,نسخ,خطوط,قلم,رصاص,ورقة,اسكتش,تظليل,زهور,ورود,طيور,فراشة,لوحة,فن,قالب,هواية
-- **Captions:** 1 ارسم أي صورة، جزءًا بعد جزء. 2 ضع الـ iPhone واتبع الخطوط. 3 يدك بعيدة عن الخطوط المكتملة. 4 صورك تتحول إلى خطوط. 5 تحرك الـ iPhone؟ أعد المحاذاة. 6 عشر صور جديدة كل شهر
-- **Plan:** المجموعة الكاملة. كل الصور، وعشر جديدة شهريًا، وصورك بلا حد (41 of 45)
+- **Subtitle (30 of 30):** انقل الصور والرسومات إلى الورق
+- **Keywords (98 of 100):** شف,الرسم,ارسم,شفاف,رسمة,صورة,نسخ,خطوط,قلم,رصاص,ورقة,اسكتش,تظليل,زهور,ورود,طيور,فراشة,فن,قالب,هواية
+- **Captions:** 1 ارسم أي صورة، جزءًا بعد جزء. 2 ضع الـ iPhone فوق الورقة واتبع الخطوط. 3 يدك بعيدة عن الخطوط المكتملة. 4 صورك تتحول إلى خطوط. 5 تحرك الـ iPhone؟ أعد المحاذاة. 6 عشر صور جديدة كل شهر
+- **Plan:** المجموعة الكاملة. كل الصور، وعشر جديدة شهريًا، وصورك بلا حدود (43 of 45)
 - **Description:**
 
   اختر صورة، وضع الـ iPhone فوق ورقة، واتبع الخطوط التي تراها على الشاشة.
@@ -269,7 +269,7 @@ Arabic leaves out تعلم الرسم (learn to draw), although both stores sugg
 
   مجانًا، وبكل الأدوات: أربع وعشرون صورة، وثلاث صور من صورك.
 
-  «المجموعة الكاملة» اشتراك شهري. يتيح لك كل الصور، ويضيف عشر صور جديدة كل شهر مع تحديث للتطبيق، ويسمح لك برسم أي عدد تريده من صورك. يتجدد كل شهر إلى أن تلغيه، ويمكنك إلغاؤه في أي وقت من التطبيق أو من إعدادات الـ iPhone. وعندما ينتهي، يمكنك إكمال كل رسم بدأته.
+  «المجموعة الكاملة» اشتراك شهري. يتيح لك كل الصور، ويضيف عشر صور جديدة كل شهر مع تحديث للتطبيق، ويسمح لك برسم أي عدد تريده من صورك. يتجدد كل شهر إلى أن تلغيه، ويمكنك إلغاؤه في أي وقت من التطبيق أو من إعدادات الـ iPhone. وعندما ينتهي، يمكنك إكمال كل رسمة بدأتها.
 
   بلا حساب، وبلا إعلانات، وبلا تتبع. تبقى صورك ورسوماتك على الـ iPhone.
 
