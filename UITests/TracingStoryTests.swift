@@ -108,7 +108,7 @@ final class TracingStoryTests: HandsOnTests {
         tap("Continue")
         XCTAssertTrue(app.buttons["Lock it here"].waitForExistence(timeout: 8))
         tap("Lock it here")
-        see("Your phone moved a little")
+        see("Your phone moved a little", patience: 40)
         shoot("13-bump")
         tap("Line up")
         XCTAssertTrue(app.buttons["Finish"].waitForExistence(timeout: 12), "it should lock again by itself")

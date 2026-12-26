@@ -88,9 +88,9 @@ class HandsOnTests: XCTestCase {
         (button ?? app.buttons[name].firstMatch).tap()
     }
 
-    func see(_ english: String, file: StaticString = #filePath, line: UInt = #line) {
+    func see(_ english: String, file: StaticString = #filePath, line: UInt = #line, patience: Double = 12) {
         let text = said(english)
-        XCTAssertTrue(app.staticTexts[text].firstMatch.waitForExistence(timeout: 12), "can't see \(text)", file: file, line: line)
+        XCTAssertTrue(app.staticTexts[text].firstMatch.waitForExistence(timeout: patience), "can't see \(text)", file: file, line: line)
     }
 
     /// iOS asks by itself, outside the app.
@@ -195,7 +195,7 @@ extension HandsOnTests {
         reach("Amaryllis")
         putOnPaper("Amaryllis")
         tap("Lock it here")
-        see("Your phone moved a little")
+        see("Your phone moved a little", patience: 40)
         try look("moved")
         app.terminate()
 

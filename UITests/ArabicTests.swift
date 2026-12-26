@@ -149,7 +149,7 @@ final class ArabicTests: HandsOnTests {
         open()
         putOnPaper("Amaryllis")
         tap("Lock it here")
-        see("Your phone moved a little")
+        see("Your phone moved a little", patience: 40)
         tap("Line up")
         XCTAssertTrue(app.buttons[said("Finish")].waitForExistence(timeout: 12))
         try look("lined-up", as: "ar")

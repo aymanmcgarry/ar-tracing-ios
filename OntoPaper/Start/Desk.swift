@@ -202,6 +202,8 @@ final class Desk {
         if Facts.isTest("-bump") {
             Task {
                 try? await Task.sleep(for: .seconds(4))
+                // On a slow Mac the page may not have been looked at yet, and then there is nothing to compare with.
+                while lastGoodFrame == nil, tracing == .locked { try? await Task.sleep(for: .milliseconds(100)) }
                 motion.pretendKnock()
                 camera.pretend.nudge()
                 try? await Task.sleep(for: .seconds(1))

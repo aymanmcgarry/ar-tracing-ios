@@ -8,7 +8,7 @@ final class StorePicturesTests: HandsOnTests {
         XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 15))
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.39)).press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.39)))
         shoot("store-4-lines")
-        tap("Back")
+        tap("Back to pictures")
         putOnPaper("Amaryllis")
         tap("Lock it here")
         tap("Part by part")
@@ -47,7 +47,7 @@ final class StorePicturesTests: HandsOnTests {
         open()
         putOnPaper("Amaryllis")
         tap("Lock it here")
-        see("Your phone moved a little")
+        see("Your phone moved a little", patience: 40)
         shoot("store-5-bump")
     }
 }
