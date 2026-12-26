@@ -1,0 +1,23 @@
+ok: privacy file matches the code
+ok: no code that talks to the internet
+ok: only Apple's own frameworks: AVFoundation AVKit CoreGraphics CoreImage CoreMotion CoreVideo CryptoKit Foundation ImageIO Observation Photos PhotosUI simd StoreKit SwiftUI UIKit Vision
+ok: no placeholders
+ok: no price typed into the app
+ok: plan name and description fit
+ok: 186 texts, 130 picture names and 2 questions in 10 languages
+ok: 5 sets of new pictures are ready: 2-orchids, 3-butterflies, 4-parrots, 5-sea-creatures, 6-mushrooms
+ok: 'freshStart' isn't in the finished app
+ok: 'cameraRefused' isn't in the finished app
+ok: 'DEMO_PAPER' isn't in the finished app
+ok: 'DEMO_DRAWN' isn't in the finished app
+ok: 'DEMO_PHOTO' isn't in the finished app
+ok: 'PretendPaper' isn't in the finished app
+ok: 'example.com' isn't in the finished app
+ok: no test files
+ok: privacy file is inside
+ok: 130 pictures, all of them shown
+ok: only English
+ok: opens: https://jobcatcherapp.com/terms
+ok: opens: https://jobcatcherapp.com/privacy/onto-paper
+ok: opens: https://jobcatcherapp.com/support/onto-paper
+ 25M	/Users/runner/work/_temp/made/Build/Products/Release-iphoneos/OntoPaper.app

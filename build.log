@@ -1,0 +1,1287 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project OntoPaper.xcodeproj -scheme OntoPaper -derivedDataPath /Users/runner/work/_temp/made -destination "generic/platform=iOS Simulator" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+
+2026-12-26 12:01:37.098 xcodebuild[1462:7819] [MT] IDESchemeActionsInvocationRecord: Device <DVTiOSDeviceSimulatorPlaceholder: 0x7b781f8f00 (Any iOS Simulator Device | undefined_arch)> is missing operatingSystemVersion, operatingSystemVersionWithBuildNumber.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'OntoPaperUITests' in project 'OntoPaper'
+        ➜ Explicit dependency on target 'OntoPaper' in project 'OntoPaper'
+    Target 'OntoPaperTests' in project 'OntoPaper'
+        ➜ Explicit dependency on target 'OntoPaper' in project 'OntoPaper'
+    Target 'OntoPaper' in project 'OntoPaper' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 97de9d6b8381f637a9ad058fc81d0f13
+Build description path: /Users/runner/work/_temp/made/Build/Intermediates.noindex/XCBuildData/97de9d6b8381f637a9ad058fc81d0f13.xcbuilddata
+CreateBuildDirectory /Users/runner/work/_temp/made/CompilationCache.noindex
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/made/CompilationCache.noindex
+
+CreateBuildDirectory /Users/runner/work/_temp/made/ModuleCache.noindex
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/made/ModuleCache.noindex
+
+CreateBuildDirectory /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/_temp/made/Build/Products
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/made/Build/Products
+
+CreateBuildDirectory /Users/runner/work/_temp/made/Build/Intermediates.noindex
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/made/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /Users/runner/work/_temp/made/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /Users/runner/work/_temp/made/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper-b7daddf3d4c0fc46016197d6aebf06bd-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper-b7daddf3d4c0fc46016197d6aebf06bd-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/_temp/made/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/made/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /Users/runner/work/_temp/made/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/made/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/_temp/made/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/made/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/empty-OntoPaperUITests.plist (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/empty-OntoPaperUITests.plist
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests.hmap (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests.DependencyStaticMetadataFileList (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests.DependencyMetadataFileList (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-project-headers.hmap (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-own-target-headers.hmap (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-generated-files.hmap (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-all-target-headers.hmap (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-all-non-framework-target-headers.hmap (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests_const_extract_protocols.json (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.SwiftFileList (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.SwiftConstValuesFileList (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.LinkFileList (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-OutputFileMap.json (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/empty-OntoPaperTests.plist (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/empty-OntoPaperTests.plist
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests.hmap (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests.DependencyStaticMetadataFileList (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests.DependencyMetadataFileList (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-project-headers.hmap (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-own-target-headers.hmap (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-generated-files.hmap (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-all-target-headers.hmap (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-all-non-framework-target-headers.hmap (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests_const_extract_protocols.json (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.SwiftFileList (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.SwiftConstValuesFileList (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.LinkFileList (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-OutputFileMap.json (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-OutputFileMap.json
+
+MkDir /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /bin/mkdir -p /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest
+
+MkDir /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /bin/mkdir -p /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper.hmap (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-all-non-framework-target-headers.hmap (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper.DependencyStaticMetadataFileList (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper.DependencyMetadataFileList (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-project-headers.hmap (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-own-target-headers.hmap (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-generated-files.hmap (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-all-target-headers.hmap (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper_const_extract_protocols.json (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.SwiftFileList (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.SwiftConstValuesFileList (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.LinkFileList (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-OutputFileMap.json (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    write-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-OutputFileMap.json
+
+MkDir /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /bin/mkdir -p /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns
+
+MkDir /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /bin/mkdir -p /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+MkDir /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_output/unthinned (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /bin/mkdir -p /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_output/thinned (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /bin/mkdir -p /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Assets.xcassets (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/actool /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Assets.xcassets --compile /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --platform iphonesimulator --bundle-identifier app.ontopaper.trace --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/stand.webp /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/stand.webp (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/stand.webp /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/catalog.json /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/catalog.json (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/catalog.json /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/amaryllis-lines.webp /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/amaryllis-lines.webp (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/amaryllis-lines.webp /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PrivacyInfo.xcprivacy /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/PrivacyInfo.xcprivacy (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/PrivacyInfo.xcprivacy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Pictures /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Pictures (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Pictures /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Gloock-Regular.ttf /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Fonts/Gloock-Regular.ttf (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Fonts/Gloock-Regular.ttf /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Figtree-SemiBold.ttf /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Fonts/Figtree-SemiBold.ttf (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Fonts/Figtree-SemiBold.ttf /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Figtree-Medium.ttf /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Fonts/Figtree-Medium.ttf (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Fonts/Figtree-Medium.ttf /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Figtree-Bold.ttf /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Fonts/Figtree-Bold.ttf (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Fonts/Figtree-Bold.ttf /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+CompileAssetCatalogVariant thinned /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Assets.xcassets (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/actool /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Assets.xcassets --compile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkAssetCatalog /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Resources/Assets.xcassets (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app --plist-output /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/AppIcon60x60@2x.png (in target 'OntoPaper' from project 'OntoPaper')
+note: Emplaced /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Assets.car (in target 'OntoPaper' from project 'OntoPaper')
+note: Emplaced /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/AppIcon76x76@2x~ipad.png (in target 'OntoPaper' from project 'OntoPaper')
+
+ProcessInfoPlistFile /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Info.plist /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Info.plist (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-infoPlistUtility /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/assetcatalog_generated_info.plist -o /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Info.plist
+
+SwiftDriver OntoPaper normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftDriver -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OntoPaper -O @/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/made/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/made/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-generated-files.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-project-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-Swift.h -working-directory /Users/runner/work/ar-tracing-ios/ar-tracing-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/SwiftShims-B8VM1RX6FRHOIYMAOB5UJNETF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/ptrcheck-B9AJYR2BHGCXCDGO542CKHECF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_stddef-F4L9Q7O8ED0CRA7416KP1ZKYK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/ptrauth-7BD7O7OA19S9AXVY6DVHGKYBX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_stdbool-78MECB8JFETFXIZWDIFU182YG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_AvailabilityInternal-70ASOJRZSY7JN4OW6R5KJADLR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/DeveloperToolsSupport-E27NGK23FZNTAIF0X8SD43PQL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_StoreKit_SwiftUI-T17MTJ5CGYFW4TFYDWHO47ZO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_stdarg-7CZ8IQR5QM22QCINGI6Z81PQR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-8Y1Q7OS5GT5QWAKMNFBPNIMYE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_float-313LTXO4CAEOTQME7DDMW66F3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_DarwinFoundation1-7GIKXD2GPHTHWH0Q0EXEXUZQQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/ExtensionFoundation-8VD18W8S2CMO5JCPJW5YNRW4O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_limits-6P4J4GZFW3FSE6ZF27D9HHVV2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_DarwinFoundation2-2OBCGHDEOYSHQY8OHTGFSJSR4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/string_h-3SWXUK4YTSPVIY4MJ99D2BM3A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_tgmath-MBED6OWA4GHBB51S9MMKETP4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_stdint-7CAERKZMMH2LYOUO53SPRRHV7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/sys_types-7M32N1U9Q7B6TXAGAMCUABY4Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_intrinsics-9Y0Z1D42TFQU9GXR55DZK4PF0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_DarwinFoundation3-9MSLQ5YUVSEQX5LTVCQZ03PQ6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_stdatomic-A7BNYVWY96JSIISSH7T9PC6GY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_inttypes-CU5F6RGJ1X6XRQSELYBAYIQIA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Darwin-895QOMC4BRCGIPSK40ZETW73C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/simd-5EZX42J1GR7S1V4HQ7QW7WSMH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Compression-EWZ9MLBFHXES8SXWY2MYJ7GIK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/ObjectiveC-E0ZOUBICATZIBN7WH5J5K3GTD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/MachO-6KKA4TV7J6FOQ90KAHJTKRB7J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/os_object-8HQ80GZGIP2M6TY0S13HME92F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/os_workgroup-11SNG0M8I8HYV14TJ81RYAA0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Spatial-7XYVZJ8YR334KMUL7F1RU3MCH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Dispatch-E4BB6OY3H5DECIU0Z9BHSI79F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/dnssd-2197N48ZH6B06XHJBWMEY78KO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/XPC-4EPCAE9O4AFU2LKWGR2KC0F9T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreFoundation-9DZ9JARGRTUJ3G1URKPY8DA7B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/os-707G6U928OAG4PCAMRJ9NG57Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreAudioTypes-6XLX3Z9IL76G7NG2HT0Y93X97.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Security-2OHPGF7EZK54A8EAAZTJCH48O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CFNetwork-1QVMD4DQE51R279J646KSZ4HA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreGraphics-4PO9PL9MOWWRMC1IRTINIYQ4K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreAudio-6FBFN9WZRQ9XNCMT7H3Q3S6GD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Foundation-15A00HDZ1GXIRJJ9VC2LX8265.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/ImageIO-1ARSXWVL1UCK089CVXXIA4UD2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreText-6U8OBXM6ZBBFT1CQRR1XEW9M1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Network-DVM038O11PMDAPO1MKFZAK7CW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/OSLog-B78CWBOXN1ZWCNDR1G8Y8T4H3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/BackgroundAssets-83H0E3A6YBKWZWKFTCJIOKD22.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Accessibility-EZG6UDI29J2M9BCRBMZZL3QHC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/UserNotifications-2O0A4ZP62H5WGVJOOAY5TO1B2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreTransferable-EJDXGROP4PX92MQEP3MSG4G2R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreMIDI-67FIZ1CJJJ5NM91OHBNAGEA6H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreData-Z72V1MHOP8O4NFWA1R8J3JN7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Symbols-6QFCQDTJD61TQGZVBK2UNAUF4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/UIUtilities-2ATIWSYAVPCA3NNPO7D8V3JJT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/AVRouting-CRNE6H5EI7VR7IER6PPGTM2Y6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/AudioToolbox-5EQG9CUGZ7ER9XHJM11LZSD9Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_LocationEssentials-E6RHNLEJV7ZA55WESV7PDKOHZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/OpenGLES-DZ4ZNK32SO3TRHJ9YJ0Y4IEX0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-7KFRRQHIGQHQVKISOGUHQT0VA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreLocation-D85KK5NE4F5XT9ECX8VXBJTS8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/LocalAuthentication-8PKWZ34S9TPCL6686GMG5VK0N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/DataDetection-87UFLN1LM09EDNYL6FDWRFIW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/IOSurface-3K6JDYVC5ZJ9WP7KO03GNTTN9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/FileProvider-3E62DWYA583GAQ3JEPZJOALRE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CloudKit-3VCRRCYNENOU9V0M5N6ON5ULN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreMotion-CU6Q8D226QHTCKM0AGKEGJIAK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Metal-841E7WS0U2FMXVAJGFFKUN5C6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreVideo-D5BZM2GTPM3QF1SUNSKYA0K9W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/QuartzCore-7NXFFRGGV0F9K9DZRZWGMW63M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Accelerate-CX3A0WTTW0USJ7GACZCZJIFOU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreML-DLN21YLKW7MEOSSZ8EJ4YIYRK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreImage-5JYXW2G84VZCOX07GJ6384976.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreMedia-9REQCCS139C62PR165WJL72I4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/SwiftUICore-4QM1C89PSLJ46KCV6344FP68E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/MediaToolbox-CRSIONH4IJ0TYGGVA72UKG5T8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Vision-3D04EQUWKB45B5O16VREOFIX1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/UIKit-13L8SPZVUMWF69Z2PIB3VOUQW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/VideoToolbox-8FEXLZ4FYU8UKCGBLJTTUWL27.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/AVFAudio-9EE1JXAAC3M1XMHAY9OZQ4B3Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/AVFoundation-FKACFPOFQ08YQK6NV89LYX4R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/SwiftUI-53WDGIG5ZI0RFDXC6DO7YGN8I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/StoreKit-7WCBJDSFL38AEO78VPJQE8TK5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Photos-6863CUSQG7LLLKO26TAABHNM0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/AVKit-2NTHUGJCROX770U9BCLEQBJ4Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/PhotosUI-5N62LCYXDF81NN4BY6IWYTN2X.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ OntoPaper (in target 'OntoPaper' from project 'OntoPaper')
+
+SwiftCompile normal arm64 (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    
+
+SwiftCompile normal arm64 Compiling\ Aligner.swift,\ BumpDetector.swift,\ Catalog.swift,\ Choices.swift,\ ChoicesScreen.swift,\ Desk.swift,\ Drafts.swift,\ DrawingSaver.swift,\ Facts.swift,\ FinishedScreen.swift,\ FirstLook.swift,\ FrameTap.swift,\ HandWatcher.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/Aligner.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/BumpDetector.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/Catalog.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choices/Choices.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choices/ChoicesScreen.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Start/Desk.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/Drafts.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Finishing/DrawingSaver.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Start/Facts.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Finishing/FinishedScreen.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Start/FirstLook.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/FrameTap.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/HandWatcher.swift (in target 'OntoPaper' from project 'OntoPaper')
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/Aligner.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Aligner.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/BumpDetector.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile BumpDetector.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/Catalog.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Catalog.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choices/Choices.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Choices.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choices/ChoicesScreen.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile ChoicesScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Start/Desk.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Desk.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/Drafts.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Drafts.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Finishing/DrawingSaver.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile DrawingSaver.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Start/Facts.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Facts.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Finishing/FinishedScreen.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile FinishedScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Start/FirstLook.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile FirstLook.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/FrameTap.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile FrameTap.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/HandWatcher.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile HandWatcher.swift
+
+SwiftCompile normal arm64 Compiling\ PictureMaker.swift,\ PictureShelf.swift,\ Placement.swift,\ PretendPaper.swift,\ Stage.swift,\ StandScreen.swift,\ Subject.swift,\ TimeLapse.swift,\ TraceScreen.swift,\ Unlock.swift,\ UnlockScreen.swift,\ Work.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Guides/PictureMaker.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/PictureShelf.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/Placement.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/PretendPaper.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Start/Stage.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/StandScreen.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Guides/Subject.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/TimeLapse.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/TraceScreen.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Paying/Unlock.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Paying/UnlockScreen.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Guides/Work.swift /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'OntoPaper' from project 'OntoPaper')
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Guides/PictureMaker.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile PictureMaker.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/PictureShelf.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile PictureShelf.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/Placement.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Placement.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/PretendPaper.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile PretendPaper.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Start/Stage.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Stage.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/StandScreen.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile StandScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Guides/Subject.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Subject.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/TimeLapse.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile TimeLapse.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/TraceScreen.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile TraceScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Paying/Unlock.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Unlock.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Paying/UnlockScreen.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile UnlockScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Guides/Work.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Work.swift
+
+SwiftCompile normal arm64 /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+/Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/PretendPaper.swift:22:58: warning: capture of 'frame' with non-Sendable type 'CVPixelBuffer' (aka 'CVBuffer') in a '@Sendable' closure [#SendableClosureCaptures]
+20 |             while !Task.isCancelled, let picture = self?.picture {
+21 |                 if shown !== picture { (shown, frame) = (picture, Self.frame(of: picture)) }
+22 |                 if let frame { tap.line.async { tap.take(frame) } }
+   |                                                          `- warning: capture of 'frame' with non-Sendable type 'CVPixelBuffer' (aka 'CVBuffer') in a '@Sendable' closure [#SendableClosureCaptures]
+23 |                 try? await Task.sleep(for: .milliseconds(100))
+24 |             }
+
+CoreVideo.CVBuffer:1:14: note: class 'CVBuffer' does not conform to the 'Sendable' protocol
+1 | public class CVBuffer : _CFObject {
+  |              `- note: class 'CVBuffer' does not conform to the 'Sendable' protocol
+2 | }
+
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+SwiftCompile normal arm64 Compiling\ Herbarium.swift,\ Lens.swift,\ LineArt.swift,\ LookScreen.swift,\ MonthsPage.swift,\ MotionWatcher.swift,\ OntoPaperApp.swift,\ PageMatch.swift,\ PaperCamera.swift,\ PaperView.swift,\ Parts.swift,\ PhotoAllowance.swift,\ PictureLoader.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Design/Herbarium.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/Lens.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Guides/LineArt.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/LookScreen.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/MonthsPage.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/MotionWatcher.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Start/OntoPaperApp.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/PageMatch.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/PaperCamera.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/PaperView.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/Parts.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/PhotoAllowance.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/PictureLoader.swift (in target 'OntoPaper' from project 'OntoPaper')
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Design/Herbarium.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Herbarium.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/Lens.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Lens.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Guides/LineArt.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile LineArt.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/LookScreen.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile LookScreen.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/MonthsPage.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile MonthsPage.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/MotionWatcher.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile MotionWatcher.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Start/OntoPaperApp.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile OntoPaperApp.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/PageMatch.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile PageMatch.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/PaperCamera.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile PaperCamera.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/PaperView.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile PaperView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Tracing/Parts.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile Parts.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/PhotoAllowance.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile PhotoAllowance.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper/Choosing/PictureLoader.swift (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile PictureLoader.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for OntoPaper (in target 'OntoPaper' from project 'OntoPaper')
+
+SwiftDriver\ Compilation\ Requirements OntoPaper normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OntoPaper -O @/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/made/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/made/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-generated-files.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-project-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-Swift.h -working-directory /Users/runner/work/ar-tracing-ios/ar-tracing-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Herbarium.swift, Lens.swift, LineArt.swift, LookScreen.swift, MonthsPage.swift, MotionWatcher.swift, OntoPaperApp.swift, PageMatch.swift, PaperCamera.swift, PaperView.swift, Parts.swift, PhotoAllowance.swift, PictureLoader.swift (in target 'OntoPaper' from project 'OntoPaper')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/OntoPaper-Swift.h /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-Swift.h (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-Swift.h -o /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/OntoPaper-Swift.h
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.swiftmodule (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.swiftmodule /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.swiftdoc (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.swiftdoc /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.abi.json (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.abi.json /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.swiftsourceinfo (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.swiftsourceinfo /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver OntoPaperUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftDriver -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OntoPaperUITests -Onone @/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/made/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/made/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/made/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-Swift.h -working-directory /Users/runner/work/ar-tracing-ios/ar-tracing-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-BCP3IL40W6LOFF9DCYWUSNE31.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_stdarg-7FLWWEEDINA0QLSJRY4YP98L2.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling Aligner.swift, BumpDetector.swift, Catalog.swift, Choices.swift, ChoicesScreen.swift, Desk.swift, Drafts.swift, DrawingSaver.swift, Facts.swift, FinishedScreen.swift, FirstLook.swift, FrameTap.swift, HandWatcher.swift (in target 'OntoPaper' from project 'OntoPaper')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_stdbool-CPH8DNINX0JX37WTCQB0CD4ZK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_float-D7905I7BZA5PLSW06KBTC3TTJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/ptrcheck-32497UXCD8GHK7227FTO2DNPM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/SwiftShims-1TS276AS0OR635JB7CQIGBV2Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/ptrauth-BSI5QLXMGK4C9N2LHKJPSHO0U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_AvailabilityInternal-9D0OXUBYI2YYQXIJXWRWZRJ8N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/DeveloperToolsSupport-EG5BEW0VVKRCEKD9U1NSF8KTM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_stddef-38BM5902GY519YZGO2H20JFJB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_DarwinFoundation1-E1V20X5NGQVM26UXUTWT4DPRC.pcm
+
+SwiftDriver OntoPaperTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftDriver -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OntoPaperTests -Onone @/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/made/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/made/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/made/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-Swift.h -working-directory /Users/runner/work/ar-tracing-ios/ar-tracing-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_limits-4CVJH7OPUUWV472V2K4M3LBV7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/ExtensionFoundation-CTO5MGLIZ13KWTZ7FNEMNDEJT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_DarwinFoundation2-9DYKTRQCRPPMMM3CMJU7MC6PJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/string_h-1945T8TW6VFSQT5Z8Z5CUIAMN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_tgmath-E5EYOO2U70GPEX2MVRYZGXU2T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_stdint-25OBBJEA7SB07OV5LJ0P997FA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/sys_types-4LYURS8IW9RKJZXXZ84FJ51RE.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling PictureMaker.swift, PictureShelf.swift, Placement.swift, PretendPaper.swift, Stage.swift, StandScreen.swift, Subject.swift, TimeLapse.swift, TraceScreen.swift, Unlock.swift, UnlockScreen.swift, Work.swift, GeneratedAssetSymbols.swift (in target 'OntoPaper' from project 'OntoPaper')
+
+SwiftDriver\ Compilation OntoPaper normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OntoPaper -O @/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -F /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/made/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/made/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-generated-files.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper-project-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper-Swift.h -working-directory /Users/runner/work/ar-tracing-ios/ar-tracing-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_intrinsics-7C05H8ZYZS21KGYPG5IVAU0HN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_DarwinFoundation3-2RGT6QD20LR84U8DBGDOPTKDL.pcm
+
+Ld /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/OntoPaper normal (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/_temp/made/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/made/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.swiftmodule -o /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/OntoPaper
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_StoreKit_SwiftUI-4CKGI0P860YRXEIV4FHLZWANU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_inttypes-BUOACF0PIMOJLWYJ9PSRBK0FC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_Builtin_stdatomic-C87BHPXG404QNTS4VJMT2IPWR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Darwin-4VBK31UR48IVNIPAJXD7ZBBA9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/simd-A9CIBWB03DBV9HRQL0NOHN053.pcm
+
+ExtractAppIntentsMetadata (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.8rEl1v/Metal.xctoolchain --module-name OntoPaper --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier app.ontopaper.trace --output /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app --target-triple arm64-apple-ios18.0-simulator --binary-file /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/OntoPaper --dependency-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.SwiftFileList --metadata-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/Objects-normal/arm64/OntoPaper.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-26 12:02:16.143 appintentsmetadataprocessor[2493:10957] Starting App Intents metadata extraction
+2026-12-26 12:02:16.171 appintentsmetadataprocessor[2493:10957] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/OntoPaper --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Frameworks --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/SystemExtensions --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.8rEl1v/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/MachO-F3QU0KFNQTVL1SE6J44URYQ90.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/ObjectiveC-55ZMFRP56NYU9ZK2GF7U65YUR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Compression-661ZBJJQLE95WCPK4Q36K9GWO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Spatial-7T9RFJFBBFYNFXO7LEE9RYEF0.pcm
+
+AppIntentsSSUTraining (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Info.plist --temp-dir-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/ssu --bundle-id app.ontopaper.trace --product-path /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app --extracted-metadata-path /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaper.build/OntoPaper.DependencyMetadataFileList --source-file /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/Info.plist --archive-ssu-assets
+2026-12-26 12:02:16.448 appintentsnltrainingprocessor[2501:10975] Parsing options for appintentsnltrainingprocessor
+2026-12-26 12:02:16.449 appintentsnltrainingprocessor[2501:10975] Starting AppIntents SSU YAML Generation
+2026-12-26 12:02:16.461 appintentsnltrainingprocessor[2501:10975] No AppShortcuts found - Skipping.
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/os_object-2HMFEOWR47Z7A9QCSMR1I3RDW.pcm
+
+ProcessInfoPlistFile /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/Info.plist /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/empty-OntoPaperTests.plist (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-infoPlistUtility /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/empty-OntoPaperTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/Info.plist
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/paper.jpg /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/paper.jpg (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/paper.jpg /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/half-drawn.jpg /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/half-drawn.jpg (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/half-drawn.jpg /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/drawn.jpg /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/drawn.jpg (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/drawn.jpg /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/OntoPaper.storekit /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.storekit (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.storekit /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/CREDITS.md /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/CREDITS.md (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/CREDITS.md /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest
+
+CopyPNGFile /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/toy-car.png /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/toy-car.png (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/toy-car.png /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/toy-car.png
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/os_workgroup-7Q233D8ECYS1QD47IQQ636M6L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Dispatch-134SC9I5GIEGTLSASMIY6VDOM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/XPC-553PPI3JZG7DJH11101G069VC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreFoundation-AAYTQW1MWM3NHWKX1E8MBDS16.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/dnssd-9OA9C4BJT2IX60TBQQJLJ8827.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/os-3DQRIAH82E8ELWF3ZKW3I84HJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CFNetwork-93HBFQJ5YT9LO7KY632GL9623.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreAudioTypes-7DVPF4PV4WFKN0VB3POUWBHP6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreGraphics-BOI27AQAA9MX1EO17PU617WX1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Security-ECK6Y3NCH1OXLL0U2PECM7Y5J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreAudio-BTNYVTYU7EI16PX13NT5X6G07.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/ImageIO-6E0H71RJO58T6LZPGRFI4JF9R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreText-CWSIR4Y0H7FTGNYAI1ZSZXHLD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Foundation-3056OWWLYHBI9CC2T9PVJBI6L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreTransferable-2NLSXSLGVREJYIUMT9U2L1K11.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/IOSurface-DNXOKK4KBY5O1H9TJKYYGIZJ0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreData-9NMTWVYUEIYRZ2WE4AHD4MZTK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-E4TY4VSJLVRKBUAZXDQ60C3W3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/LocalAuthentication-9I5HOCUKIY9O3J7FB53B95DW5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/OpenGLES-CN9QGSHV411IW0FTZWX2YIN0K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreMIDI-8F3YW5TF1TFBUSNJIBLHN0U87.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/UIUtilities-CNMEO8KWJFQ9B5SVTVFCGX7D1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/DataDetection-68NML6FIWR69XRWA575HQTPLJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/AudioToolbox-4G0F5CU9NHXUTXKN3SSEHUQLY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/FileProvider-CDWB6XPDK3G4571TAY5SYH5OS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/UserNotifications-5UA1SL12PQD4E7R1EGWJUDTVH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Accessibility-B6UWGY50IW388MXAZWQU8CZLN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Network-9844U4FCX4DGYP14MC3QDLA9U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/BackgroundAssets-8O1U3VNEU8D1T6CPINZ3V4UOT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/_LocationEssentials-4SJ3AAIYHIPJYAJ548TQIV1WF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Symbols-AQ6BMPIT1ELNU1Y8DCHX63LCX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Metal-5KNLGRH0D9MY8BA7T8DAB23B0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreLocation-4TRF1KLMNDH2HWDB69W2P6PDQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/AVRouting-E8GDD0ZVRE7EHM7QS2YEHMFZC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/OSLog-8OKN3G5H57D1X8K1P2K7RDP1F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreMotion-4LRYC90JUA0F6V0XWO86X5DHV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CloudKit-B80UMHDLA10DJVFG20AIY8R4I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreVideo-6X4FVQ2J6B2RJN11TGBNKA6O9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreImage-5F675FFMEUCJ1EC1V8RJQIMXM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/QuartzCore-72O90GR3A12YP5YKGI77I06D0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreML-1K1K4ERAYSV98IS1A9CRKFKPF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/CoreMedia-72ERQ50IR2IBR4MXDWMUGZBEQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/SwiftUICore-CEWFBLWO2B09EDO4NMVIXX2Q4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Accelerate-60XXTA44OD60UVWVL5J4YFYDW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/UIKit-9UZAC8IXULQRA4ALO9L0B5UEQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/MediaToolbox-CA3N0VCJKRVCIEP3SKZ41PR3U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Vision-7CLIMFPK9N30PDLA99IYZHZHH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/AVFAudio-7B8BNT8BSP2405FOQSBH95MO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/VideoToolbox-DX378XOCU3XD4CHAJQKKJ64GB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/AVFoundation-BX71JRIWITEZF2R92UGOQL6UL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/StoreKit-EUOEXQCTFRAVPEYR4I1Z8W88K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-C2GUATD58QHESKEX71MUKT6EZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/SwiftUI-LS25H5AN6XCO9AEUSCRBHV4K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/StoreKitTest-87OUSVJN9QYYNH9RFD4NIDP3N.pcm
+<module-includes>:1:9: note: in file included from <module-includes>:1:
+1 | #import "Headers/StoreKitTest.h"
+  |         `- note: in file included from <module-includes>:1:
+2 | 
+
+/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/StoreKitTest.h:14:9: note: in file included from /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/StoreKitTest.h:14:
+12 | #import <StoreKitTest/SKTestError.h>
+13 | #import <StoreKitTest/SKTestSession.h>
+14 | #import <StoreKitTest/SKTestTransaction.h>
+   |         `- note: in file included from /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/StoreKitTest.h:14:
+15 | 
+16 | 
+
+1 warning generated.
+/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/SKTestTransaction.h:34:32: warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+32 | @property(nonatomic, readonly) NSDate *purchaseDate;
+33 | 
+34 | @property(nonatomic, readonly) SKPaymentTransactionState state;
+   |                                `- warning: 'SKPaymentTransactionState' is deprecated: first deprecated in iOS 18.0 - Use PurchaseResult from Product.purchase(confirmIn:options:).
+35 | 
+36 | @property(nonatomic, readonly) BOOL pendingPriceIncreaseConsent API_AVAILABLE(ios(15.4), macos(12.3), tvos(15.4), watchos(8.5), visionos(1.0)) NS_SWIFT_NAME(isPendingPriceIncreaseConsent);
+
+/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/StoreKit.framework/Headers/SKPaymentTransaction.h:14:28: note: 'SKPaymentTransactionState' has been explicitly marked deprecated here
+12 | @class SKPayment;
+13 | 
+14 | typedef NS_ENUM(NSInteger, SKPaymentTransactionState) {
+   |                            `- note: 'SKPaymentTransactionState' has been explicitly marked deprecated here
+15 |     SKPaymentTransactionStatePurchasing,    // Transaction is being added to the server queue.
+16 |     SKPaymentTransactionStatePurchased,     // Transaction is in queue, user has been charged.  Client should complete the transaction.
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-ITKUMDVXCJN9.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-AU98B92027CN8M14YJ1GB4V62.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/StoreKitTest-AQS9U78BK279.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/AVKit-29OH1B1C7P67SUWZCQBK1C1YO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/Photos-XKMN50HQ99GERPUO9TMMUT0N.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-3QJDOBZ4PCTKF.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules/PhotosUI-APPLXPG6TGO0AGYP1Y13IE5LY.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ OntoPaperTests (in target 'OntoPaperTests' from project 'OntoPaper')
+
+SwiftCompile normal arm64 (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    
+
+SwiftCompile normal arm64 Compiling\ LanguageTests.swift,\ RandomTapsTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/LanguageTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/RandomTapsTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/LanguageTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile LanguageTests.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/RandomTapsTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile RandomTapsTests.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ OntoPaperUITests (in target 'OntoPaperUITests' from project 'OntoPaper')
+
+SwiftCompile normal arm64 (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    
+
+SwiftCompile normal arm64 Compiling\ ArabicTests.swift,\ EveryScreenTests.swift,\ HandsOnTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/ArabicTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/EveryScreenTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/HandsOnTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/ArabicTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile ArabicTests.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/EveryScreenTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile EveryScreenTests.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/HandsOnTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile HandsOnTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for OntoPaperUITests (in target 'OntoPaperUITests' from project 'OntoPaper')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for OntoPaperTests (in target 'OntoPaperTests' from project 'OntoPaper')
+
+SwiftDriver\ Compilation\ Requirements OntoPaperUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OntoPaperUITests -Onone @/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/made/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/made/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/made/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-Swift.h -working-directory /Users/runner/work/ar-tracing-ios/ar-tracing-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation\ Requirements OntoPaperTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OntoPaperTests -Onone @/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/made/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/made/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/made/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-Swift.h -working-directory /Users/runner/work/ar-tracing-ios/ar-tracing-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/DerivedSources/OntoPaperUITests-Swift.h /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-Swift.h (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-Swift.h -o /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/DerivedSources/OntoPaperUITests-Swift.h
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.swiftmodule (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.swiftmodule /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.swiftdoc (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.swiftdoc /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.abi.json (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.abi.json /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.swiftsourceinfo (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.swiftsourceinfo /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/DerivedSources/OntoPaperTests-Swift.h /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-Swift.h (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-Swift.h -o /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/DerivedSources/OntoPaperTests-Swift.h
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.swiftmodule (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.swiftmodule /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.swiftdoc (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.swiftdoc /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.abi.json (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.abi.json /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.swiftsourceinfo (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.swiftsourceinfo /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ StorePicturesTests.swift,\ TracingStoryTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/StorePicturesTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/TracingStoryTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/StorePicturesTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile StorePicturesTests.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/UITests/TracingStoryTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile TracingStoryTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling LanguageTests.swift, RandomTapsTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+
+SwiftCompile normal arm64 Compiling\ AppTests.swift,\ BumpDetectorTests.swift,\ DeskTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/AppTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/BumpDetectorTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/DeskTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/AppTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile AppTests.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/BumpDetectorTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile BumpDetectorTests.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/DeskTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile DeskTests.swift
+
+SwiftCompile normal arm64 Compiling\ HandWatcherTests.swift,\ HardDayTests.swift,\ LineArtTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/HandWatcherTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/HardDayTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/LineArtTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/HandWatcherTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile HandWatcherTests.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/HardDayTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile HardDayTests.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/LineArtTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile LineArtTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling StorePicturesTests.swift, TracingStoryTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+
+SwiftCompile normal arm64 Compiling\ PartsTests.swift,\ PlacementTests.swift,\ UnlockTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/PartsTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/PlacementTests.swift /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/UnlockTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+/Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/UnlockTests.swift:110:14: warning: 'failTransactionsEnabled' was deprecated in iOS 17.0: No longer supported. Use simulatedError(forAPI:). [#DeprecatedDeclaration]
+108 | 
+109 |     func testAPaymentThatFailsChargesNothingAndCanBeTriedAgain() async throws {
+110 |         bank.failTransactionsEnabled = true
+    |              `- warning: 'failTransactionsEnabled' was deprecated in iOS 17.0: No longer supported. Use simulatedError(forAPI:). [#DeprecatedDeclaration]
+111 |         guard case .problem(let words) = await unlock.pay() else { return XCTFail("it has to say what happened") }
+112 |         XCTAssertTrue(words.contains("nothing was charged"))
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/PartsTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile PartsTests.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/PlacementTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile PlacementTests.swift
+
+SwiftCompile normal arm64 /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Tests/UnlockTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-SwiftPerFileCompile UnlockTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling ArabicTests.swift, EveryScreenTests.swift, HandsOnTests.swift (in target 'OntoPaperUITests' from project 'OntoPaper')
+
+SwiftDriver\ Compilation OntoPaperUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OntoPaperUITests -Onone @/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/made/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/made/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/made/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests-Swift.h -working-directory /Users/runner/work/ar-tracing-ios/ar-tracing-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling PartsTests.swift, PlacementTests.swift, UnlockTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling HandWatcherTests.swift, HardDayTests.swift, LineArtTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppTests.swift, BumpDetectorTests.swift, DeskTests.swift (in target 'OntoPaperTests' from project 'OntoPaper')
+
+SwiftDriver\ Compilation OntoPaperTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OntoPaperTests -Onone @/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/_temp/made/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/_temp/made/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/_temp/made/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/_temp/made/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-generated-files.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-own-target-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests-project-headers.hmap -Xcc -I/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests-Swift.h -working-directory /Users/runner/work/ar-tracing-ios/ar-tracing-ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/OntoPaperTests normal (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/_temp/made/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/_temp/made/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/OntoPaper -Xlinker -object_path_lto -Xlinker /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/OntoPaperTests
+
+ExtractAppIntentsMetadata (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.8rEl1v/Metal.xctoolchain --module-name OntoPaperTests --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier app.ontopaper.OntoPaperTests --output /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/OntoPaperTests --dependency-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.SwiftFileList --metadata-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/Objects-normal/arm64/OntoPaperTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-26 12:02:27.886 appintentsmetadataprocessor[2724:11520] Starting App Intents metadata extraction
+2026-12-26 12:02:27.889 appintentsmetadataprocessor[2724:11520] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/OntoPaperTests --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/Frameworks --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/PlugIns --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/SystemExtensions --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.8rEl1v/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/Info.plist --temp-dir-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/ssu --bundle-id app.ontopaper.OntoPaperTests --product-path /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest --extracted-metadata-path /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperTests.build/OntoPaperTests.DependencyMetadataFileList --source-file /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest/Info.plist --archive-ssu-assets
+2026-12-26 12:02:27.939 appintentsnltrainingprocessor[2725:11522] Parsing options for appintentsnltrainingprocessor
+2026-12-26 12:02:27.941 appintentsnltrainingprocessor[2725:11522] Starting AppIntents SSU YAML Generation
+2026-12-26 12:02:27.941 appintentsnltrainingprocessor[2725:11522] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest
+
+Touch /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest (in target 'OntoPaperTests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /usr/bin/touch -c /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app/PlugIns/OntoPaperTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+Validate /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-validationUtility /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app (in target 'OntoPaper' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /usr/bin/touch -c /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaper.app
+
+ProcessInfoPlistFile /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/Info.plist /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/empty-OntoPaperUITests.plist (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-infoPlistUtility /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/empty-OntoPaperUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/Info.plist
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/OntoPaper.storekit /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.storekit (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/OntoPaper.storekit /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest
+
+CpResource /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/Translations /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Translations (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/ar-tracing-ios/ar-tracing-ios/Translations /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest
+
+Ld /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/OntoPaperUITests normal (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/_temp/made/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/_temp/made/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/OntoPaperUITests
+
+CopySwiftLibs /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/OntoPaperUITests --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/Frameworks --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/PlugIns --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.8rEl1v/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.8rEl1v/Metal.xctoolchain --module-name OntoPaperUITests --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier app.ontopaper.OntoPaperUITests --output /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/OntoPaperUITests --dependency-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.SwiftFileList --metadata-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/Objects-normal/arm64/OntoPaperUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-26 12:02:28.417 appintentsmetadataprocessor[2733:11544] Starting App Intents metadata extraction
+2026-12-26 12:02:28.419 appintentsmetadataprocessor[2733:11544] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+AppIntentsSSUTraining (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/ssu --bundle-id app.ontopaper.OntoPaperUITests --product-path /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest --extracted-metadata-path /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/made/Build/Intermediates.noindex/OntoPaper.build/Debug-iphonesimulator/OntoPaperUITests.build/OntoPaperUITests.DependencyMetadataFileList --source-file /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/Info.plist --archive-ssu-assets
+2026-12-26 12:02:28.448 appintentsnltrainingprocessor[2734:11545] Parsing options for appintentsnltrainingprocessor
+2026-12-26 12:02:28.448 appintentsnltrainingprocessor[2734:11545] Starting AppIntents SSU YAML Generation
+2026-12-26 12:02:28.448 appintentsnltrainingprocessor[2734:11545] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /bin/mkdir -p /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app
+
+CopyAndPreserveArchs /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/OntoPaperUITests-Runner (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/OntoPaperUITests-Runner -extract arm64
+
+CopyPlistFile /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/Info.plist /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME OntoPaperUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER app.ontopaper.OntoPaperUITests.xctrunner --macro-expansion TESTPRODUCTNAME OntoPaperUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER app.ontopaper.OntoPaperUITests --copy-value UIDeviceFamily /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest/Info.plist --outdir /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app -- /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PkgInfo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest
+
+Touch /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest (in target 'OntoPaperUITests' from project 'OntoPaper')
+    cd /Users/runner/work/ar-tracing-ios/ar-tracing-ios
+    /usr/bin/touch -c /Users/runner/work/_temp/made/Build/Products/Debug-iphonesimulator/OntoPaperUITests-Runner.app/PlugIns/OntoPaperUITests.xctest
+
+PruneExplicitPrecompiledModules /Users/runner/work/_temp/made/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/_temp/made/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/_temp/made/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** TEST BUILD SUCCEEDED **
+
