@@ -9,6 +9,8 @@ final class EveryScreenTests: HandsOnTests {
                 let line = "\(screen): \(issue.compactDescription) | \(issue.element?.label ?? "?") | \(issue.element.map { "\($0.elementType.rawValue) \($0.frame)" } ?? "")"
                 let contrast = issue.compactDescription.contains("Contrast failed") ? issue.element.flatMap { Self.contrast(in: $0.screenshot().image) } : nil
                 all.append(line + (contrast.map { " | measured \($0)" } ?? ""))
+                // While the question is open, VoiceOver rightly skips the screen behind it. What the question itself says is checked in visitAll.
+                if screen == "which-hand", issue.element == nil, issue.compactDescription.contains("inaccessible text") { return true }
                 if !Self.isKnown(issue, contrast: contrast) { found.append(all.last!) }
                 return true
             }

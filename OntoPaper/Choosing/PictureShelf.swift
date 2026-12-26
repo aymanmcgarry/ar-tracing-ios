@@ -206,7 +206,7 @@ private struct DraftCard: View {
                     Text(card.title).font(.title(27)).lineLimit(2).minimumScaleFactor(0.7)
                     Text(card.age()).font(.plain(16)).foregroundStyle(Color.pale)
                     Spacer(minLength: 8)
-                    Text("Continue").font(.bold(16)).padding(.horizontal, 20).frame(minHeight: 46).background(Color.hot, in: .capsule)
+                    Text("Continue").font(.bold(16)).lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 20).frame(minHeight: 46).background(Color.hot, in: .capsule)
                 }
                 .padding(.top, 6)
                 Spacer(minLength: 0)

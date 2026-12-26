@@ -24,6 +24,10 @@ Everything the app shows is translated in `Translations/`: 186 texts, 130 pictur
 - Paper, pictures and the camera never turn around (`neverMirrored()`). Buttons, rows, arrows and sliders do.
 - Bird, butterfly, sea life and mushroom names come from the names listed for each species in Wikidata, where there is one. The others were translated by hand, and so were all Arabic ones: they haven't been compared with any list yet.
 
+- All nine languages of `LanguageTests` passed on an iPhone 17 with iOS 26.2 on December 25, 2026, and every picture was looked at: nothing cut off, no forgotten English. Two things to settle before they go out:
+  - In French and Italian the words "Part by part" are long, so Lift to look shows only its hand. It is what sets the app apart, so shorten the first label until both fit.
+  - The price page was photographed without a price, because that test has no test store. Photograph it with the price in each language.
+
 ## Who has read them
 | Step | By | Date |
 |---|---|---|

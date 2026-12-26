@@ -2,7 +2,7 @@ name: Planted bugs
 # Throwaway branch: bugs put in on purpose, to see whether the tests catch them. Never merge it.
 on: { push: { branches: [claude/planted-bugs] } }
 permissions: { contents: read }
-concurrency: { group: mac, cancel-in-progress: false }
+concurrency: { group: planted, cancel-in-progress: false }
 jobs:
   phone:
     runs-on: macos-15
