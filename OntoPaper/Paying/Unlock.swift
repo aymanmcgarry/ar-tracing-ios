@@ -55,8 +55,10 @@ final class Unlock {
         var receipt: Transaction?
         for await signed in Transaction.currentEntitlements {
             guard let paid = try? signed.payloadValue, paid.productID == Self.id, paid.revocationDate == nil else { continue }
-            // iOS 27 also lists what a parent refused. Its state is 0, which isn't one of Apple's five.
-            if await paid.subscriptionStatus?.state.rawValue != 0 { receipt = paid }
+            // iOS 27 also lists what a parent refused, with state 0, which isn't one of Apple's five, and a month Apple couldn't charge for.
+            // Without an answer, such as offline, it counts as paid. Grace days have a state of their own and stay open.
+            let state = await paid.subscriptionStatus?.state
+            if state?.rawValue != 0, state != .inBillingRetryPeriod { receipt = paid }
         }
         let known = await standing(of: receipt)
         isOpen = receipt != nil
@@ -83,8 +85,15 @@ final class Unlock {
     func pay() async -> Answer {
         await askPrice()
         guard let offer else { return .problem(String(localized: "The App Store can’t be reached. Check your connection and try again.")) }
-        let reply: Product.PurchaseResult
-        do { reply = try await offer.purchase() } catch StoreKitError.userCancelled { return .changedMind } catch {
+        var reply: Product.PurchaseResult
+        do {
+            reply = try await offer.purchase()
+            // On iOS 27, someone whose plan had ended can be handed the old month again, and nothing new is sold. Once that is put away, buying works.
+            if case .success(let signed) = reply, let old = try? signed.payloadValue, let end = old.expirationDate, end < .now {
+                await old.finish()
+                reply = try await offer.purchase()
+            }
+        } catch StoreKitError.userCancelled { return .changedMind } catch {
             return .problem(String(localized: "The payment didn’t go through, and nothing was charged. Please try again."))
         }
         if case .pending = reply { return .needsApproval }

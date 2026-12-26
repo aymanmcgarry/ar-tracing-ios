@@ -461,4 +461,73 @@ final class TracingStoryTests: HandsOnTests {
         bank.resetToDefaultState()
         bank.clearTransactions()
     }
+
+    /// Buys the plan from a locked picture and goes back to the shelf, where nothing is locked any more.
+    @MainActor
+    private func subscribe(rate: SKTestSession.TimeRate? = nil) throws -> SKTestSession {
+        func freshBank() throws -> SKTestSession {
+            let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+            bank.resetToDefaultState()
+            bank.clearTransactions()
+            bank.disableDialogs = true
+            if let rate { bank.timeRate = rate }
+            return bank
+        }
+        var bank = try freshBank()
+        open()
+        lockedPicture.tap()
+        if !buttons(starting: "Subscribe").waitForExistence(timeout: 12) {
+            bank = try freshBank()
+            reopen()
+            lockedPicture.tap()
+        }
+        XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 20))
+        app.buttons["buy"].tap()
+        XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 40))
+        tap("Back to pictures")
+        see("Pictures")
+        XCTAssertFalse(lockedPicture.exists, "everything is open")
+        return bank
+    }
+
+    private func reopen() {
+        app.terminate()
+        launch(again: true)
+        see("Pictures")
+        sleep(3)
+    }
+
+    /// iOS 27 keeps a month that Apple couldn't charge for in the list of paid ones, too.
+    @MainActor
+    func testAFailedCardClosesThePlan() throws {
+        let bank = try subscribe()
+        bank.shouldEnterBillingRetryOnRenewal = true
+        try bank.forceRenewalOfSubscription(productIdentifier: "ontopaper.fullshelf.monthly")
+        sleep(3)
+        reopen()
+        XCTAssertTrue(lockedPicture.waitForExistence(timeout: 20), "an unpaid month opens nothing")
+        tap("Settings")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Payment problem'")).firstMatch.waitForExistence(timeout: 12)
+            || app.buttons.matching(NSPredicate(format: "label CONTAINS 'Payment problem'")).firstMatch.exists)
+        shoot("45-payment-problem")
+        bank.resetToDefaultState()
+        bank.clearTransactions()
+    }
+
+    /// On iOS 27, buying again after the plan had ended handed out the old month and sold nothing.
+    @MainActor
+    func testComingBackAfterThePlanEnded() async throws {
+        let bank = try subscribe(rate: .oneRenewalEveryThirtySeconds)
+        try bank.disableAutoRenewForTransaction(identifier: await bank.firstPayment().identifier)
+        sleep(45)
+        reopen()
+        XCTAssertTrue(lockedPicture.waitForExistence(timeout: 20), "the month is over")
+        bank.timeRate = .realTime
+        lockedPicture.tap()
+        XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 20))
+        app.buttons["buy"].tap()
+        XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 40), "it can be bought again")
+        bank.resetToDefaultState()
+        bank.clearTransactions()
+    }
 }
