@@ -54,7 +54,8 @@ final class UnlockTests: XCTestCase {
     private var paid: [SKTestTransaction] { bank.allTransactions().filter { $0.state == .purchased } }
 
     private func wait(_ what: String, until isTrue: () -> Bool) async throws {
-        let end = Date.now + 25
+        // Mostly under a second. On a simulator that has just started, Apple's test store once needed minutes.
+        let end = Date.now + 180
         while !isTrue(), Date.now < end { try await Task.sleep(for: .milliseconds(100)) }
         XCTAssertTrue(isTrue(), what)
     }
