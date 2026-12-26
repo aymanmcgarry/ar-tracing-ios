@@ -1,0 +1,17 @@
+name: Planted bugs
+# Throwaway branch: bugs put in on purpose, to see whether the tests catch them. Never merge it.
+on: { push: { branches: [claude/planted-bugs] } }
+permissions: { contents: read }
+concurrency: { group: mac, cancel-in-progress: false }
+jobs:
+  phone:
+    runs-on: macos-15
+    timeout-minutes: 110
+    env: { XCODE: "26.2", PLAN: "iPhone 17 @ 26.2; iPhone SE (3rd generation) @ 26.2 : OntoPaperUITests/EveryScreenTests" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen
+      - run: tools/on-mac.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: out-planted, path: "${{ runner.temp }}/report", retention-days: 7 }

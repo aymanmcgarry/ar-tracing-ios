@@ -43,7 +43,7 @@ final class Choices {
         self.store = store
         guideColor = GuideColor(rawValue: store.string(forKey: "guideColor") ?? "") ?? .red
         makesTimeLapse = store.bool(forKey: "timeLapse")
-        liftsToLook = store.object(forKey: "liftToLook") as? Bool ?? true
+        liftsToLook = store.object(forKey: "liftsToLook") as? Bool ?? true
         sawLift = store.bool(forKey: "sawLift")
         sawWelcome = store.bool(forKey: "sawWelcome")
         sawPrice = store.bool(forKey: "sawPrice")

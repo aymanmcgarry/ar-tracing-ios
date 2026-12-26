@@ -79,7 +79,7 @@ struct ChoicesScreen: View {
         switch desk.unlock.standing {
         case .none: String(localized: "Open")
         case .renews(let day): String(localized: "Renews \(short(day))")
-        case .ends(let day): String(localized: "Open until \(short(day))")
+        case .ends(let day): String(localized: "Renews \(short(day))")
         case .paymentTrouble: String(localized: "Payment problem")
         }
     }
