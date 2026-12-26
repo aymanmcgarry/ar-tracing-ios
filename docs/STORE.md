@@ -6,8 +6,8 @@ Nothing here has been sent to Apple. Every line has to match a promise that a te
 - **Name:** Trace Any Photo: Onto Paper (27 of 30). The name under the icon is Onto Paper
 - **Subtitle:** Tracing app to draw by hand
 - **Keywords (96 of 100):** drawing,sketch,camera,picture,stencil,art,outline,pencil,lines,copy,flowers,birds,beginner,craft
-  Left out: lucida (a rival's name) and learn (there are no lessons). Check the searches again when gate 3 has passed.
-  Searches to aim for: tracing paper (6 of the first 10 apps are small), trace photo (5 of 9). Not ar drawing, tracing app or camera lucida, which are full of big apps.
+  Left out: lucida (a rival's name) and learn (there are no lessons). Checked again December 26, 2026 after gate 3: no word changes.
+  Searches to aim for: tracing paper (6 of the first 10 apps are small in the US, 8 of 10 in the UK), photo to line drawing (5 of 8 in the US, 6 of 9 in the UK; the words are already in the name and the list), trace photo (5 of 9 on December 24). Not tracing light box, although 8 of 10 are small there: people who search that want a screen that glows under the paper. Not ar drawing, tracing app or camera lucida, which are full of big apps.
 - **Screenshots and captions:** what sets it apart, how it works, then the rest. Picture 1 has to come from a real iPhone. If Lift to look fails on real paper, it goes, and picture 2 comes first. Bold text, with the key word larger.
   1. A half-drawn flower with the hand away and no guide on it: Lift your hand, **see your drawing**
   2. The same flower with the guide and the hand: Rest your phone, **follow the lines**
