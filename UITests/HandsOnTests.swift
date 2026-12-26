@@ -82,6 +82,8 @@ class HandsOnTests: XCTestCase {
 
     func tap(_ english: String, file: StaticString = #filePath, line: UInt = #line) {
         let name = said(english)
+        // While a new screen fades in, the app ignores taps for 0.4 seconds, so that a double tap doesn't press something on it. People are slower than this test.
+        if !app.buttons[name].firstMatch.exists, app.buttons[name].firstMatch.waitForExistence(timeout: 12) { usleep(600_000) }
         XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: 12), "no button called \(name)", file: file, line: line)
         // A page on top of another can have the same button, such as Close.
         let button = app.buttons.matching(identifier: name).allElementsBoundByIndex.last { $0.isHittable }

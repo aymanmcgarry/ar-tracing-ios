@@ -42,10 +42,15 @@ final class TracingStoryTests: HandsOnTests {
         tap("Continue")
         XCTAssertTrue(app.buttons["Lock it here"].waitForExistence(timeout: 8))
         shoot("07-place")
+        let middle = guide.frame
         app.swipeLeft(velocity: .slow)
         app.pinch(withScale: 1.4, velocity: 1)
+        XCTAssertGreaterThan(guide.frame.width, middle.width * 1.1)
         shoot("08-moved-by-hand")
         tap("Reset")
+        sleep(1)
+        XCTAssertEqual(guide.frame.midX, middle.midX, accuracy: 2)
+        XCTAssertEqual(guide.frame.width, middle.width, accuracy: 2)
         tap("Lock it here")
         shoot("09-locked")
         sleep(1)
@@ -123,6 +128,7 @@ final class TracingStoryTests: HandsOnTests {
         bank.disableDialogs = true
         open()
         for turn in 1...3 {
+            XCTAssertTrue(app.buttons["myPhoto"].label.contains("\(4 - turn) left for free"), app.buttons["myPhoto"].label)
             app.buttons["myPhoto"].tap()
             XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 15))
             if turn == 1 { shoot("15-my-photo") }
@@ -134,8 +140,10 @@ final class TracingStoryTests: HandsOnTests {
             tap("Back")
             see("Pictures")
         }
+        XCTAssertTrue(app.buttons["myPhoto"].label.contains("Free photos used"), app.buttons["myPhoto"].label)
         app.buttons["myPhoto"].tap()
         see("Trace this one with Full Shelf")
+        see("Your 3 free photos are used.")
         shoot("17-paid-screen")
         tap("Not now")
         app.buttons["myPhoto"].tap()
@@ -236,7 +244,8 @@ final class TracingStoryTests: HandsOnTests {
         sleep(6)
         tap("Finish")
         see("You drew that")
-        XCTAssertTrue(buttons(starting: "Time-lapse, ").waitForExistence(timeout: 5))
+        XCTAssertTrue(buttons(starting: "Time-lapse, 1 second").waitForExistence(timeout: 5))
+        XCTAssertTrue(buttons(starting: "Time-lapse, ").label.contains("1 minute of drawing"), buttons(starting: "Time-lapse, ").label)
         shoot("19-finished-time-lapse")
     }
 
@@ -495,6 +504,28 @@ final class TracingStoryTests: HandsOnTests {
         launch(again: true)
         see("Pictures")
         sleep(3)
+    }
+
+    /// Settings names the day, before and after they cancel, and everything stays open until then.
+    @MainActor
+    func testACancelledPlanSaysUntilWhen() async throws {
+        let bank = try subscribe()
+        let payment = try await bank.firstPayment()
+        let day = try XCTUnwrap(payment.expirationDate).formatted(.dateTime.month(.abbreviated).day().locale(Locale(identifier: "en_US")))
+        func says(_ words: String) -> Bool {
+            app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch.waitForExistence(timeout: 12)
+        }
+        tap("Settings")
+        XCTAssertTrue(says("Renews \(day)"))
+        try bank.disableAutoRenewForTransaction(identifier: payment.identifier)
+        sleep(3)
+        reopen()
+        XCTAssertFalse(lockedPicture.exists, "paid until the day it ends")
+        tap("Settings")
+        XCTAssertTrue(says("Open until \(day)"))
+        shoot("46-cancelled")
+        bank.resetToDefaultState()
+        bank.clearTransactions()
     }
 
     /// iOS 27 keeps a month that Apple couldn't charge for in the list of paid ones, too.

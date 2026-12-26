@@ -4,6 +4,8 @@ import AVFoundation
 /// `add` is called on the camera's queue only.
 final class TimeLapse: @unchecked Sendable {
     static let framesPerSecond: Int32 = 30
+    /// Seconds of drawing that each frame stands for.
+    static let secondsPerFrame = 2.0
 
     let file: URL
     private let interval: Double
@@ -17,7 +19,7 @@ final class TimeLapse: @unchecked Sendable {
     /// Called once if the video can't go on, for example when the phone is full.
     private let onFailure: @Sendable () -> Void
 
-    init(file: URL, interval: Double = 2, clock: @escaping () -> Double = { CMClockGetTime(CMClockGetHostTimeClock()).seconds }, onFailure: @escaping @Sendable () -> Void) {
+    init(file: URL, interval: Double = TimeLapse.secondsPerFrame, clock: @escaping () -> Double = { CMClockGetTime(CMClockGetHostTimeClock()).seconds }, onFailure: @escaping @Sendable () -> Void) {
         (self.file, self.interval, self.clock, self.onFailure) = (file, interval, clock, onFailure)
     }
 
@@ -78,6 +80,12 @@ final class TimeLapse: @unchecked Sendable {
         guard let export = AVAssetExportSession(asset: film, presetName: AVAssetExportPresetHighestQuality) else { return clips.last }
         do { try await export.export(to: file, as: .mov) } catch { return clips.last }
         return file
+    }
+
+    /// How long someone drew, for a film of this many seconds. A started minute counts as a whole one.
+    static func minutesOfDrawing(in film: Double) -> Int {
+        let frames = (film * Double(framesPerSecond)).rounded()
+        return max(1, Int((frames * secondsPerFrame / 60).rounded(.up)))
     }
 
     static func seconds(of film: URL) async -> Double {

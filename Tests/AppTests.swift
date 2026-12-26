@@ -136,8 +136,24 @@ final class AppTests: XCTestCase {
         }
         let one = await TimeLapse.seconds(of: clips[0])
         XCTAssertEqual(one, 1, accuracy: 0.15, "a minute of drawing is a second of video")
+        XCTAssertEqual(TimeLapse.minutesOfDrawing(in: one), 1)
         let joined = await TimeLapse.join(clips, into: .temporaryDirectory.appending(path: "joined.mov"))
         let both = await TimeLapse.seconds(of: try XCTUnwrap(joined))
         XCTAssertEqual(both, one * 2, accuracy: 0.15)
+        XCTAssertEqual(TimeLapse.minutesOfDrawing(in: both), 2)
+    }
+
+    /// The film of an hour runs for a minute. The finished page tells both.
+    func testTheFinishedPageTellsHowLongTheyDrew() {
+        func lines(_ film: Double) -> [String] {
+            let drawing = Desk.Drawing(page: UIImage(), film: nil, filmSeconds: film)
+            return [drawing.filmLine, drawing.minutesLine]
+        }
+        XCTAssertEqual(lines(0.1), ["Time-lapse, 1 second", "1 minute of drawing"])
+        XCTAssertEqual(lines(1), ["Time-lapse, 1 second", "1 minute of drawing"])
+        XCTAssertEqual(lines(1 + 1.0 / 30), ["Time-lapse, 1 second", "2 minutes of drawing"])
+        XCTAssertEqual(lines(2), ["Time-lapse, 2 seconds", "2 minutes of drawing"])
+        XCTAssertEqual(lines(12), ["Time-lapse, 12 seconds", "12 minutes of drawing"])
+        XCTAssertEqual(lines(59.7), ["Time-lapse, 60 seconds", "60 minutes of drawing"])
     }
 }

@@ -11,7 +11,7 @@ final class EveryScreenTests: HandsOnTests {
                 all.append(line + (contrast.map { " | measured \($0)" } ?? ""))
                 // While the question is open, VoiceOver rightly skips the screen behind it. What the question itself says is checked in visitAll.
                 if screen == "which-hand", issue.element == nil, issue.compactDescription.contains("inaccessible text") { return true }
-                if !Self.isKnown(issue, contrast: contrast) { found.append(all.last!) }
+                if !Self.isKnown(issue, on: screen, contrast: contrast) { found.append(all.last!) }
                 return true
             }
         }
@@ -22,11 +22,20 @@ final class EveryScreenTests: HandsOnTests {
         XCTAssertTrue(found.isEmpty, found.joined(separator: " ## "))
     }
 
+    /// Apple's check calls these cut off. In the pictures of December 26, 2026 every letter of them is there. Look at a picture before adding one.
+    private static let wholeInPictures = [
+        "months": ["White-tailed goldenthroat", "Golden-bellied starfrontlet", "Gould’s jewelfront", "Blue-tufted starthroat"],
+        "which-hand": ["Which hand do you draw with?", "The parts come in an order that keeps your hand off finished lines.", "Left hand", "Right hand"],
+        "keep-going": ["Continue"],
+        "camera-off": ["The camera is off"],
+    ]
+
     /// Checked by eye instead. Everything stays in the list that comes with the results.
-    private static func isKnown(_ issue: XCUIAccessibilityAuditIssue, contrast: Double?) -> Bool {
+    private static func isKnown(_ issue: XCUIAccessibilityAuditIssue, on screen: String, contrast: Double?) -> Bool {
         let what = issue.compactDescription
         // Text stops growing two steps before the largest size, on purpose. testLargestTextInDarkMode shows how it looks there.
-        if what.contains("partially unsupported") || what.contains("Text clipped") { return true }
+        if what.contains("partially unsupported") { return true }
+        if what.contains("Text clipped") { return issue.element.map { wholeInPictures[screen, default: []].contains($0.label) } ?? false }
         // On the iPad, Settings and other pages are cards in the middle. Words below the edge of a card are checked too, though nobody sees them until they scroll.
         if UIDevice.current.model.hasPrefix("iPad"), issue.element?.isHittable != true, what.contains("Contrast") || what.contains("inaccessible text") { return true }
         // Apple's check calls nearly black on white a failure on the iPhone SE, and another list each time. So the picture is measured.

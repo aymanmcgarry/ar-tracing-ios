@@ -15,6 +15,22 @@ final class Unlock {
         case ends(Date)
         /// Apple couldn't charge the card. It may still be open while Apple tries again.
         case paymentTrouble
+
+        var words: String {
+            func short(_ day: Date) -> String { day.formatted(.dateTime.month(.abbreviated).day().locale(Facts.locale)) }
+            return switch self {
+            case .none: String(localized: "Open")
+            case .renews(let day): String(localized: "Renews \(short(day))")
+            case .ends(let day): String(localized: "Open until \(short(day))")
+            case .paymentTrouble: String(localized: "Payment problem")
+            }
+        }
+    }
+
+    /// What Settings says next to the plan: how it stands, or what it costs. Nil while the price is on its way.
+    var line: String? {
+        if isOpen || standing == .paymentTrouble { return standing.words }
+        return offer.map { String(localized: "\($0.displayPrice) a month") }
     }
 
     nonisolated static let id = "ontopaper.fullshelf.monthly"
