@@ -427,7 +427,10 @@ final class TracingStoryTests: HandsOnTests {
         if !buttons(starting: "Subscribe").waitForExistence(timeout: 12) {
             // Right after a simulator starts, Apple's test store can still be closed and forgets what it was told.
             bank = try parentalBank()
-            app.buttons["buy"].tap()
+            app.terminate()
+            launch(again: true)
+            see("Pictures")
+            lockedPicture.tap()
         }
         XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 20))
         app.buttons["buy"].tap()

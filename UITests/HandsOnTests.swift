@@ -30,7 +30,17 @@ class HandsOnTests: XCTestCase {
         return text
     }
 
-    override func setUpWithError() throws { continueAfterFailure = false }
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        guard !Self.isWarm else { return }
+        // On a new simulator Apple's test store refuses everything until the app has been open for a moment.
+        app.launch()
+        sleep(10)
+        app.terminate()
+        Self.isWarm = true
+    }
+
+    private static var isWarm = false
 
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     /// True while iOS asks for a permission.

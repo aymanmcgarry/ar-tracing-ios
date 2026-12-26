@@ -41,7 +41,7 @@ final class Desk {
     /// A short message at the bottom of the screen.
     private(set) var note: String?
 
-    @ObservationIgnored private let motion = MotionWatcher()
+    @ObservationIgnored let motion = MotionWatcher()
     @ObservationIgnored private var lastGoodFrame: CGImage?
     @ObservationIgnored private var frameKeeper: Task<Void, Never>?
     @ObservationIgnored private var lookTimer: Task<Void, Never>?
@@ -202,6 +202,7 @@ final class Desk {
         if Facts.isTest("-bump") {
             Task {
                 try? await Task.sleep(for: .seconds(4))
+                motion.pretendKnock()
                 camera.pretend.nudge()
                 try? await Task.sleep(for: .seconds(1))
                 await checkForMove(turned: 2)
@@ -237,7 +238,9 @@ final class Desk {
             while !Task.isCancelled {
                 guard let self else { return }
                 let frame = await self.camera.glimpse()
-                if self.tracing == .locked, !Task.isCancelled, let frame { self.lastGoodFrame = frame }
+                // The motion sensor tells a moment later than the camera. A page seen during a knock would hide that it moved.
+                try? await Task.sleep(for: .milliseconds(300))
+                if self.tracing == .locked, !Task.isCancelled, !self.motion.isKnocked, let frame { self.lastGoodFrame = frame }
                 try? await Task.sleep(for: .seconds(5))
             }
         }
@@ -290,7 +293,8 @@ final class Desk {
 
     /// The phone was knocked. Only speak up when the page really looks different.
     func checkForMove(turned: Double) async {
-        guard tracing == .locked, let old = lastGoodFrame else { return }
+        guard tracing == .locked else { return }
+        guard let old = lastGoodFrame else { return watch() }
         frameKeeper?.cancel()
         let change = await camera.glimpse().asyncMap { await Aligner.change(from: old, to: $0) } ?? nil
         guard tracing == .locked else { return }

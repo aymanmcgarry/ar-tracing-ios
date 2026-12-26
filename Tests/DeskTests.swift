@@ -252,6 +252,19 @@ final class DeskTests: XCTestCase {
         XCTAssertNil(desk.parts)
     }
 
+    /// Every few seconds the app looks at the page again. If that falls between a knock and the answer to it, the knock still counts.
+    func testAKnockIsNoticedWhenThePageWasJustLookedAt() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        try await Task.sleep(for: .seconds(3))
+        desk.motion.pretendKnock()
+        desk.camera.pretend.nudge()
+        try await Task.sleep(for: .seconds(7))
+        await desk.checkForMove(turned: 2)
+        XCTAssertEqual(desk.tracing, .moved)
+    }
+
     /// Back, and straight into the drawing again, before the camera had time to rest.
     func testGoingStraightBackKeepsTheCameraOn() async throws {
         desk.choices.makesTimeLapse = true
