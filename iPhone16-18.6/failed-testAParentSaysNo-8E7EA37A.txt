@@ -1,0 +1,107 @@
+Application, 0x104889490, pid: 42124, label: 'Onto Paper' <App element pid: 42124>
+  Window (Main), 0x1048895b0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 42124, elementOrHash.elementID: 4349572608.4>
+    Other, 0x104889970, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 42124, elementOrHash.elementID: 4352024720.5>
+      Other, 0x104889a90, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 42124, elementOrHash.elementID: 4352039952.6>
+        Other, 0x1048896d0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 42124, elementOrHash.elementID: 4349552848.7>
+          Other, 0x1048897f0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169797024.8>
+            ScrollView, 0x104889bb0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 42124, elementOrHash.elementID: 4362677248.14>
+              Other, 0x104889cd0, {{0.0, -418.7}, {393.0, 4834.7}} <AX element pid: 42124, elementOrHash.elementID: 4352868672.15>
+                StaticText, 0x104889f30, {{20.0, -410.7}, {141.7, 45.7}}, label: 'Pictures' <AX element pid: 42124, elementOrHash.elementID: 105553169817568.16>
+                Button, 0x10488a050, {{329.0, -409.8}, {44.0, 44.0}}, identifier: 'slider.horizontal.3', label: 'Settings' <AX element pid: 42124, elementOrHash.elementID: 105553169817888.17>
+                Button, 0x10488a170, {{20.0, -349.0}, {353.0, 112.0}}, identifier: 'myPhoto', label: 'Use my photo, 3 left for free' <AX element pid: 42124, elementOrHash.elementID: 105553169818528.18>
+                  Image, 0x10488a290, {{255.0, -351.0}, {124.0, 168.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169818048.23>
+                  StaticText, 0x10488a3b0, {{40.0, -322.0}, {167.7, 32.7}}, label: 'Use my photo' <AX element pid: 42124, elementOrHash.elementID: 105553169818208.24>
+                  StaticText, 0x10488a4d0, {{40.0, -283.3}, {96.3, 19.3}}, label: '3 left for free' <AX element pid: 42124, elementOrHash.elementID: 105553169818368.25>
+                Button, 0x10488a5f0, {{20.0, -221.0}, {353.0, 80.0}}, label: 'New pictures: Hummingbirds' <AX element pid: 42124, elementOrHash.elementID: 105553169819808.19>
+                  Button, 0x10488a710, {{20.0, -221.0}, {353.0, 80.0}}, label: 'New pictures, Hummingbirds' <AX element pid: 42124, elementOrHash.elementID: 105553169819648.26>
+                    StaticText, 0x10488a830, {{40.0, -205.2}, {91.7, 18.0}}, label: 'New pictures' <AX element pid: 42124, elementOrHash.elementID: 105553169818848.40>
+                    StaticText, 0x10488a950, {{40.0, -185.2}, {166.7, 28.3}}, label: 'Hummingbirds' <AX element pid: 42124, elementOrHash.elementID: 105553169819008.41>
+                    Image, 0x10488aa70, {{237.7, -212.0}, {48.7, 62.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169757952.42>
+                    Image, 0x10488ab90, {{300.0, -212.0}, {56.0, 62.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169791520.43>
+                ScrollView, 0x10488acb0, {{20.0, -125.0}, {353.0, 44.0}} <AX element pid: 42124, elementOrHash.elementID: 4370734080.20>
+                  Other, 0x10488add0, {{20.0, -125.0}, {273.7, 44.0}} <AX element pid: 42124, elementOrHash.elementID: 4349684576.27>
+                    Button, 0x10488aef0, {{24.0, -125.0}, {57.3, 44.0}}, label: 'Flowers', Selected <AX element pid: 42124, elementOrHash.elementID: 105553169819968.44>
+                    Button, 0x10488b010, {{103.3, -125.0}, {44.0, 44.0}}, label: 'Fruit' <AX element pid: 42124, elementOrHash.elementID: 105553169820128.45>
+                    Button, 0x10488b130, {{169.3, -125.0}, {44.0, 44.0}}, label: 'Birds' <AX element pid: 42124, elementOrHash.elementID: 105553169820288.46>
+                    Button, 0x10488b250, {{235.3, -125.0}, {54.3, 44.0}}, label: 'Sea life' <AX element pid: 42124, elementOrHash.elementID: 105553169820448.47>
+                Other, 0x10488b370, {{20.0, -65.0}, {172.0, 1775.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169787840.21>
+                  Button, 0x10488b490, {{20.0, -65.0}, {172.0, 214.0}}, label: 'Amaryllis' <AX element pid: 42124, elementOrHash.elementID: 105553169821088.28>
+                    Image, 0x10488b5b0, {{40.0, -51.0}, {132.0, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169825792.48>
+                    StaticText, 0x10488b6d0, {{20.0, -65.0}, {172.0, 214.0}}, label: 'Amaryllis' <AX element pid: 42124, elementOrHash.elementID: 105553169820768.49>
+                  Button, 0x10488b7f0, {{20.0, 158.0}, {172.0, 214.0}}, label: 'Crown imperial' <AX element pid: 42124, elementOrHash.elementID: 105553169821568.29>
+                    Image, 0x10488b910, {{48.7, 172.0}, {114.7, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169825952.50>
+                    StaticText, 0x10488ba30, {{20.0, 158.0}, {172.0, 214.0}}, label: 'Crown imperial' <AX element pid: 42124, elementOrHash.elementID: 105553169821248.51>
+                  Button, 0x10488bb50, {{20.0, 381.0}, {172.0, 214.0}}, label: 'Striped tulip' <AX element pid: 42124, elementOrHash.elementID: 105553169822048.30>
+                    Image, 0x10488bc70, {{56.7, 395.0}, {98.7, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169826272.52>
+                    StaticText, 0x10488bd90, {{20.0, 381.0}, {172.0, 214.0}}, label: 'Striped tulip' <AX element pid: 42124, elementOrHash.elementID: 105553169821728.53>
+                  Button, 0x10488beb0, {{20.0, 604.0}, {172.0, 214.0}}, label: 'Dahlia, locked' <AX element pid: 42124, elementOrHash.elementID: 105553169822528.31>
+                    Image, 0x10488bfd0, {{39.0, 618.0}, {134.0, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169826112.54>
+                    StaticText, 0x10488c0f0, {{34.0, 791.0}, {40.0, 17.0}}, label: 'Dahlia' <AX element pid: 42124, elementOrHash.elementID: 105553169822208.55>
+                    Image, 0x10488c210, {{164.7, 621.0}, {8.7, 12.0}}, identifier: 'lock.fill', label: 'Lock' <AX element pid: 42124, elementOrHash.elementID: 105553169822368.56>
+                  Button, 0x10488c330, {{20.0, 827.0}, {172.0, 214.0}}, label: 'Passion flower, locked' <AX element pid: 42124, elementOrHash.elementID: 105553169823168.32>
+                    Image, 0x10488c450, {{41.7, 841.0}, {128.7, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169826432.57>
+                    StaticText, 0x10488c570, {{34.0, 1014.0}, {93.3, 17.0}}, label: 'Passion flower' <AX element pid: 42124, elementOrHash.elementID: 105553169822848.58>
+                    Image, 0x10488c690, {{164.7, 844.0}, {8.7, 12.0}}, identifier: 'lock.fill', label: 'Lock' <AX element pid: 42124, elementOrHash.elementID: 105553169823008.59>
+                  Button, 0x10488c7b0, {{20.0, 1050.0}, {172.0, 214.0}}, label: 'Carnations, locked' <AX element pid: 42124, elementOrHash.elementID: 105553169823808.33>
+                    Image, 0x10488c8d0, {{43.7, 1064.0}, {124.7, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169826592.60>
+                    StaticText, 0x10488c9f0, {{34.0, 1237.0}, {70.3, 17.0}}, label: 'Carnations' <AX element pid: 42124, elementOrHash.elementID: 105553169823488.61>
+                    Image, 0x10488cb10, {{164.7, 1067.0}, {8.7, 12.0}}, identifier: 'lock.fill', label: 'Lock' <AX element pid: 42124, elementOrHash.elementID: 105553169823648.62>
+                  Button, 0x10488cc30, {{20.0, 1273.0}, {172.0, 214.0}}, label: 'Pale iris, locked' <AX element pid: 42124, elementOrHash.elementID: 105553169831232.78>
+                    Image, 0x10488cd50, {{57.0, 1287.0}, {98.0, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169825568.102>
+                    StaticText, 0x10488ce70, {{34.0, 1460.0}, {49.7, 17.0}}, label: 'Pale iris' <AX element pid: 42124, elementOrHash.elementID: 105553169828192.103>
+                    Image, 0x10488cf90, {{164.7, 1290.0}, {8.7, 12.0}}, identifier: 'lock.fill', label: 'Lock' <AX element pid: 42124, elementOrHash.elementID: 105553169831072.104>
+                  Button, 0x10488d0b0, {{20.0, 1496.0}, {172.0, 214.0}}, label: 'Magnolia, locked' <AX element pid: 42124, elementOrHash.elementID: 105553169831712.79>
+                    Image, 0x10488d1d0, {{47.0, 1510.0}, {118.0, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169796384.105>
+                    StaticText, 0x10488d2f0, {{34.0, 1683.0}, {58.7, 17.0}}, label: 'Magnolia' <AX element pid: 42124, elementOrHash.elementID: 105553169831392.106>
+                    Image, 0x10488d410, {{164.7, 1513.0}, {8.7, 12.0}}, identifier: 'lock.fill', label: 'Lock' <AX element pid: 42124, elementOrHash.elementID: 105553169831552.107>
+                Other, 0x10488d530, {{201.0, -65.0}, {172.0, 1741.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169791200.22>
+                  Button, 0x10488d650, {{201.0, -65.0}, {172.0, 180.0}}, label: 'Tiger flower' <AX element pid: 42124, elementOrHash.elementID: 105553169788160.34>
+                    Image, 0x10488d770, {{247.7, -51.0}, {78.7, 133.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169826752.63>
+                    StaticText, 0x10488d890, {{201.0, -65.0}, {172.0, 180.0}}, label: 'Tiger flower' <AX element pid: 42124, elementOrHash.elementID: 105553169786080.64>
+                  Button, 0x10488d9b0, {{201.0, 124.0}, {172.0, 214.0}}, label: 'Moss rose' <AX element pid: 42124, elementOrHash.elementID: 105553169788640.35>
+                    Image, 0x10488dad0, {{220.7, 138.0}, {132.7, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169826912.65>
+                    StaticText, 0x10488dbf0, {{201.0, 124.0}, {172.0, 214.0}}, label: 'Moss rose' <AX element pid: 42124, elementOrHash.elementID: 105553169788320.66>
+                  Button, 0x10488dd10, {{201.0, 347.0}, {172.0, 214.0}}, label: 'Poppy' <AX element pid: 42124, elementOrHash.elementID: 105553169789120.36>
+                    Image, 0x10488de30, {{220.7, 361.0}, {132.7, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169827072.67>
+                    StaticText, 0x10488df50, {{201.0, 347.0}, {172.0, 214.0}}, label: 'Poppy' <AX element pid: 42124, elementOrHash.elementID: 105553169788800.68>
+                  Button, 0x10488e070, {{201.0, 570.0}, {172.0, 214.0}}, label: 'Pansies, locked' <AX element pid: 42124, elementOrHash.elementID: 105553169789600.37>
+                    Image, 0x10488e190, {{224.3, 584.0}, {125.3, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169827232.69>
+                    StaticText, 0x10488e2b0, {{215.0, 757.0}, {48.3, 17.0}}, label: 'Pansies' <AX element pid: 42124, elementOrHash.elementID: 105553169789280.70>
+                    Image, 0x10488e3d0, {{345.7, 587.0}, {8.7, 12.0}}, identifier: 'lock.fill', label: 'Lock' <AX element pid: 42124, elementOrHash.elementID: 105553169789440.71>
+                  Button, 0x10488e4f0, {{201.0, 793.0}, {172.0, 214.0}}, label: 'Peony, locked' <AX element pid: 42124, elementOrHash.elementID: 105553169790240.38>
+                    Image, 0x10488e610, {{225.0, 807.0}, {124.0, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169827392.72>
+                    StaticText, 0x10488e730, {{215.0, 980.0}, {40.3, 17.0}}, label: 'Peony' <AX element pid: 42124, elementOrHash.elementID: 105553169789920.73>
+                    Image, 0x10488e850, {{345.7, 810.0}, {8.7, 12.0}}, identifier: 'lock.fill', label: 'Lock' <AX element pid: 42124, elementOrHash.elementID: 105553169790080.74>
+                  Button, 0x10488e970, {{201.0, 1016.0}, {172.0, 214.0}}, label: 'Daffodils, locked' <AX element pid: 42124, elementOrHash.elementID: 105553169790880.39>
+                    Image, 0x10488ea90, {{215.0, 1030.7}, {144.0, 165.7}} <AX element pid: 42124, elementOrHash.elementID: 105553169827552.75>
+                    StaticText, 0x10488ebb0, {{215.0, 1203.0}, {58.3, 17.0}}, label: 'Daffodils' <AX element pid: 42124, elementOrHash.elementID: 105553169790560.76>
+                    Image, 0x10488ecd0, {{345.7, 1033.0}, {8.7, 12.0}}, identifier: 'lock.fill', label: 'Lock' <AX element pid: 42124, elementOrHash.elementID: 105553169790720.77>
+                  Button, 0x10488edf0, {{201.0, 1239.0}, {172.0, 214.0}}, label: 'Spanish iris, locked' <AX element pid: 42124, elementOrHash.elementID: 105553169832192.100>
+                    Image, 0x10488ef10, {{219.0, 1253.0}, {136.0, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169796704.108>
+                    StaticText, 0x10488f0e0, {{215.0, 1426.0}, {73.0, 17.0}}, label: 'Spanish iris' <AX element pid: 42124, elementOrHash.elementID: 105553169831872.109>
+                    Image, 0x10488f200, {{345.7, 1256.0}, {8.7, 12.0}}, identifier: 'lock.fill', label: 'Lock' <AX element pid: 42124, elementOrHash.elementID: 105553169832032.110>
+                  Button, 0x10488f320, {{201.0, 1462.0}, {172.0, 214.0}}, label: 'Camellia, locked' <AX element pid: 42124, elementOrHash.elementID: 105553169832672.101>
+                    Image, 0x10488f440, {{228.3, 1476.0}, {117.3, 167.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169794304.111>
+                    StaticText, 0x10488f560, {{215.0, 1649.0}, {55.7, 17.0}}, label: 'Camellia' <AX element pid: 42124, elementOrHash.elementID: 105553169832352.112>
+                    Image, 0x10488f680, {{345.7, 1479.0}, {8.7, 12.0}}, identifier: 'lock.fill', label: 'Lock' <AX element pid: 42124, elementOrHash.elementID: 105553169832512.113>
+    Other, 0x10488f7a0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 42124, elementOrHash.elementID: 4349739408.80>
+      Other, 0x10488f8c0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 42124, elementOrHash.elementID: 4349930272.81>
+        Other, 0x10488f9e0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 42124, elementOrHash.elementID: 105553169806144.82>
+          ScrollView, 0x10488fb00, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 42124, elementOrHash.elementID: 4372097536.83>
+            Other, 0x10488fc20, {{0.0, 59.0}, {393.0, 759.0}} <AX element pid: 42124, elementOrHash.elementID: 4349962160.85>
+              StaticText, 0x10488fd40, {{28.0, 356.3}, {304.0, 81.7}}, label: 'Trace this one with Full Shelf' <AX element pid: 42124, elementOrHash.elementID: 105553169801024.86>
+              StaticText, 0x10488fe60, {{46.0, 464.0}, {76.0, 21.7}}, label: 'Full Shelf' <AX element pid: 42124, elementOrHash.elementID: 105553169802464.87>
+              StaticText, 0x10488ff80, {{70.3, 493.7}, {112.0, 19.3}}, label: 'All 130 pictures' <AX element pid: 42124, elementOrHash.elementID: 105553169802784.88>
+              StaticText, 0x1048900a0, {{70.3, 521.0}, {210.7, 19.3}}, label: '10 new pictures every month' <AX element pid: 42124, elementOrHash.elementID: 105553169803104.89>
+              StaticText, 0x1048901c0, {{70.3, 548.3}, {231.7, 38.7}}, label: 'As many of your own photos as you like' <AX element pid: 42124, elementOrHash.elementID: 105553169803424.90>
+              StaticText, 0x1048902e0, {{46.0, 595.0}, {186.0, 53.0}}, identifier: 'price', label: '$4.99, a month' <AX element pid: 42124, elementOrHash.elementID: 105553169803904.91>
+                StaticText, 0x104890400, {{46.0, 595.0}, {111.0, 53.0}}, label: '$4.99' <AX element pid: 42124, elementOrHash.elementID: 105553169803584.98>
+                StaticText, 0x104890520, {{164.0, 621.0}, {68.0, 21.7}}, label: 'a month' <AX element pid: 42124, elementOrHash.elementID: 105553169803744.99>
+              Button, 0x104890640, {{28.0, 674.0}, {337.0, 58.0}}, identifier: 'buy', value: 1, Disabled <AX element pid: 42124, elementOrHash.elementID: 105553169744032.114>
+                ActivityIndicator, 0x104890760, {{186.7, 693.0}, {20.0, 20.0}}, value: 1 <AX element pid: 42124, elementOrHash.elementID: 4350021616.115>
+              StaticText, 0x104890880, {{67.7, 744.0}, {257.7, 18.0}}, label: 'Renews every month until you cancel.' <AX element pid: 42124, elementOrHash.elementID: 105553169804384.93>
+              Button, 0x1048909a0, {{28.0, 774.0}, {55.3, 44.0}}, label: 'Not now' <AX element pid: 42124, elementOrHash.elementID: 105553169804544.94>
+              Button, 0x104890ac0, {{130.3, 774.0}, {49.7, 44.0}}, label: 'Restore', Disabled <AX element pid: 42124, elementOrHash.elementID: 105553169804704.95>
+              Button, 0x104890be0, {{227.0, 774.0}, {44.0, 44.0}}, label: 'Terms' <AX element pid: 42124, elementOrHash.elementID: 105553169804864.96>
+              Button, 0x104890d00, {{318.0, 774.0}, {47.0, 44.0}}, label: 'Privacy' <AX element pid: 42124, elementOrHash.elementID: 105553169805024.97>
+          Button, 0x104890e20, {{331.0, 65.0}, {44.0, 44.0}}, identifier: 'xmark', label: 'Close' <AX element pid: 42124, elementOrHash.elementID: 105553169805984.84>
