@@ -25,6 +25,8 @@ while IFS= read -r line; do
   device=${line%%:*}; tests=; [[ $line == *:* ]] && tests=${line#*:}
   kind=$(xargs <<< "${device%@*}"); ios=$(xargs <<< "${device#*@}")
   name=${kind//[^A-Za-z0-9]/}-$ios
+  # The same phone can come twice in one plan.
+  [[ -e $out/$name ]] && name+=-again
   # Some phones, such as the iPhone Duo, come with an iOS of their own.
   phone=; for own in $(xcrun simctl list runtimes | grep -oE "com\.apple\.CoreSimulator\.SimRuntime\.iOS-${ios//./-}(-iPhone[0-9-]+)?$"); do
     phone=$(xcrun simctl create "$name" "$kind" "$own") && break
