@@ -3,6 +3,15 @@ import StoreKitTest
 import XCTest
 @testable import OntoPaper
 
+extension SKTestSession {
+    /// Apple's test store lists a payment a moment after the app has heard of it.
+    @MainActor
+    func firstPayment() async throws -> SKTestTransaction {
+        for _ in 0..<100 where allTransactions().isEmpty { try await Task.sleep(for: .milliseconds(100)) }
+        return try XCTUnwrap(allTransactions().first)
+    }
+}
+
 extension XCTestCase {
     /// Apple's test store needs a moment to forget a problem it was told to have. A person would tap again, too.
     @MainActor
@@ -74,7 +83,7 @@ final class UnlockTests: XCTestCase {
         let answer = await unlock.pay()
         XCTAssertEqual(answer, .opened)
         XCTAssertTrue(unlock.isOpen)
-        let payment = try XCTUnwrap(bank.allTransactions().first)
+        let payment = try await bank.firstPayment()
         try bank.refundTransaction(identifier: payment.identifier)
         try await wait("a refund locks it again") { !unlock.isOpen }
     }
@@ -135,14 +144,14 @@ final class UnlockTests: XCTestCase {
         let answer = await unlock.pay()
         XCTAssertEqual(answer, .needsApproval)
         XCTAssertFalse(unlock.isOpen)
-        try bank.approveAskToBuyTransaction(identifier: XCTUnwrap(bank.allTransactions().first).identifier)
+        try bank.approveAskToBuyTransaction(identifier: await bank.firstPayment().identifier)
         try await wait("it opens by itself") { unlock.isOpen }
     }
 
     func testAParentSaysNo() async throws {
         bank.askToBuyEnabled = true
         _ = await unlock.pay()
-        try bank.declineAskToBuyTransaction(identifier: XCTUnwrap(bank.allTransactions().first).identifier)
+        try bank.declineAskToBuyTransaction(identifier: await bank.firstPayment().identifier)
         try await Task.sleep(for: .seconds(2))
         XCTAssertFalse(unlock.isOpen)
     }
@@ -154,7 +163,7 @@ final class UnlockTests: XCTestCase {
         XCTAssertNotEqual(answer, .opened)
         XCTAssertFalse(unlock.isOpen)
         bank.interruptedPurchasesEnabled = false
-        try bank.resolveIssueForTransaction(identifier: XCTUnwrap(bank.allTransactions().first).identifier)
+        try bank.resolveIssueForTransaction(identifier: await bank.firstPayment().identifier)
         let end = Date.now + 40
         while !unlock.isOpen, Date.now < end {
             try await Task.sleep(for: .seconds(1))

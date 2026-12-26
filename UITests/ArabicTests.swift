@@ -58,6 +58,7 @@ final class ArabicTests: HandsOnTests {
     func testTheOtherScreens() throws {
         app.resetAuthorizationStatus(for: .photos)
         let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.resetToDefaultState()
         bank.clearTransactions()
         bank.disableDialogs = true
         open()
@@ -126,6 +127,7 @@ final class ArabicTests: HandsOnTests {
     /// It comes by itself only when nobody opened the price page before, so it has a test of its own.
     func testThePriceAfterTheFirstDrawing() throws {
         let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.resetToDefaultState()
         bank.clearTransactions()
         bank.disableDialogs = true
         open()
@@ -182,10 +184,10 @@ final class ArabicTests: HandsOnTests {
         XCTAssertTrue(price.waitForExistence(timeout: 8) && price.label.contains(said("a month")), price.label)
         try look("paid-with-price", as: "ar")
         app.buttons["buy"].tap()
-        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 12))
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 40))
         try look("paid-waiting", as: "ar")
         app.alerts.buttons[said("OK")].tap()
-        try bank.approveAskToBuyTransaction(identifier: XCTUnwrap(bank.allTransactions().first).identifier)
+        try bank.approveAskToBuyTransaction(identifier: await bank.firstPayment().identifier)
         XCTAssertTrue(app.buttons[said("Put it on my paper")].waitForExistence(timeout: 20))
         tap("Back to pictures")
         tap("Settings")

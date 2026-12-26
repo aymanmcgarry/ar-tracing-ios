@@ -171,6 +171,7 @@ extension HandsOnTests {
         try look("locked")
         tap("Part by part")
         XCTAssertTrue(app.buttons[said("Right hand")].waitForExistence(timeout: 5))
+        try look("which-hand")
         tap("Right hand")
         tap("Next part")
         sleep(1)

@@ -2,12 +2,22 @@ import StoreKit
 import StoreKitTest
 import XCTest
 
+extension SKTestSession {
+    /// Apple's test store lists a payment a moment after the app has heard of it.
+    @MainActor
+    func firstPayment() async throws -> SKTestTransaction {
+        for _ in 0..<100 where allTransactions().isEmpty { try await Task.sleep(for: .milliseconds(100)) }
+        return try XCTUnwrap(allTransactions().first)
+    }
+}
+
 /// Uses the app from start to end, the way someone at a kitchen table would, and photographs each step.
 final class TracingStoryTests: HandsOnTests {
     /// A built-in picture from the first open to a saved drawing, stopping halfway to come back later.
     /// The page with the price comes up by itself once: after that first drawing, and never again.
     func testFirstDrawing() throws {
         let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.resetToDefaultState()
         bank.clearTransactions()
         launch()
         XCTAssertTrue(app.buttons["Choose a picture"].waitForExistence(timeout: 12))
@@ -108,6 +118,7 @@ final class TracingStoryTests: HandsOnTests {
     /// Three own photos are free. The fourth shows the paid screen, and paying carries on with that photo.
     func testOwnPhotosAndPaying() throws {
         let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.resetToDefaultState()
         bank.clearTransactions()
         bank.disableDialogs = true
         open()
@@ -315,6 +326,7 @@ final class TracingStoryTests: HandsOnTests {
     func testTheOtherButtons() throws {
         // Without a test store, Restore waits for someone to sign in.
         let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.resetToDefaultState()
         bank.clearTransactions()
         bank.disableDialogs = true
         open()
@@ -399,11 +411,11 @@ final class TracingStoryTests: HandsOnTests {
         XCTAssertTrue(price.label.contains("4.99") && price.label.contains("a month"), price.label)
         XCTAssertTrue(app.staticTexts["Renews every month until you cancel."].exists)
         app.buttons["buy"].tap()
-        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 12))
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 40))
         XCTAssertTrue(app.alerts.firstMatch.label.contains("waiting for approval"))
         shoot("29-waiting-for-approval")
         app.alerts.buttons["OK"].tap()
-        try bank.approveAskToBuyTransaction(identifier: XCTUnwrap(bank.allTransactions().first).identifier)
+        try bank.approveAskToBuyTransaction(identifier: await bank.firstPayment().identifier)
         XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 20), "it carries on with the picture they picked")
         bank.resetToDefaultState()
         bank.clearTransactions()
@@ -434,9 +446,9 @@ final class TracingStoryTests: HandsOnTests {
         }
         XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 20))
         app.buttons["buy"].tap()
-        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 12))
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 40))
         app.alerts.buttons["OK"].tap()
-        try bank.declineAskToBuyTransaction(identifier: XCTUnwrap(bank.allTransactions().first).identifier)
+        try bank.declineAskToBuyTransaction(identifier: await bank.firstPayment().identifier)
         XCTAssertFalse(app.buttons["Put it on my paper"].waitForExistence(timeout: 10), "a refused plan opens nothing")
         XCTAssertTrue(buttons(starting: "Subscribe").exists)
         app.terminate()
