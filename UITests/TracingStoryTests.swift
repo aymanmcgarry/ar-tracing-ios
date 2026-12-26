@@ -44,10 +44,10 @@ final class TracingStoryTests: HandsOnTests {
         shoot("07-place")
         let middle = guide.frame
         app.swipeLeft(velocity: .slow)
-        XCTAssertLessThan(guide.frame.midX, middle.midX - 20)
+        shoot("08-moved-by-hand")
+        XCTAssertLessThan(guide.frame.midX, middle.midX - 20, "\(middle) \(guide.debugDescription)")
         app.pinch(withScale: 0.6, velocity: -1)
         XCTAssertLessThan(guide.frame.width, middle.width * 0.9)
-        shoot("08-moved-by-hand")
         tap("Reset")
         sleep(1)
         XCTAssertEqual(guide.frame.midX, middle.midX, accuracy: 2)
