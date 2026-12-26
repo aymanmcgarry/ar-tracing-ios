@@ -91,7 +91,12 @@ final class Unlock {
         guard case .success(let signed) = reply else { return .changedMind }
         guard let receipt = try? signed.payloadValue else { return .problem(String(localized: "Apple couldn’t confirm the payment yet. Try Restore in a minute.")) }
         await receipt.finish()
-        await look()
+        // Apple's list of what is paid for can be a moment behind. Nobody who has just paid should have to tap Restore.
+        for wait in [0, 0.5, 1, 1.5, 2] {
+            try? await Task.sleep(for: .seconds(wait))
+            await look()
+            if isOpen { break }
+        }
         return isOpen ? .opened : .problem(String(localized: "Apple is still confirming the payment. Try Restore in a minute."))
     }
 
