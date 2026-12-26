@@ -32,7 +32,8 @@ final class StorePicturesTests: HandsOnTests {
     }
 
     /// Only for the layout. The real one is taken on an iPhone above real paper.
-    func testHandAwayForTheStore() {
+    func testHandAwayForTheStore() throws {
+        paper = try XCTUnwrap(ProcessInfo.processInfo.environment["DEMO_HALF"])
         switches.append("-hand")
         open()
         putOnPaper("Amaryllis")

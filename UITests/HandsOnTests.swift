@@ -4,6 +4,8 @@ import XCTest
 class HandsOnTests: XCTestCase {
     lazy var app = XCUIApplication()
     var switches = ["-freshStart"]
+    /// Another sheet of paper for the simulator’s camera than the empty one.
+    var paper: String?
 
     /// The tests are written in English. In another language they look for the translated words.
     var language: String?
@@ -57,6 +59,7 @@ class HandsOnTests: XCTestCase {
         if let language { app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", region ?? language.replacingOccurrences(of: "-", with: "_")] }
         let given = ProcessInfo.processInfo.environment
         app.launchEnvironment = given.filter { $0.key.hasPrefix("DEMO_") }
+        if let paper { app.launchEnvironment["DEMO_PAPER"] = paper }
         app.launch()
     }
 
