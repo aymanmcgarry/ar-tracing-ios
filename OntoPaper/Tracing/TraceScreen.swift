@@ -87,14 +87,15 @@ struct TraceScreen: View {
             .animation(.easeInOut(duration: 0.35), value: desk.isLooking)
             .overlay { if isPlacing { handles(work, in: screen) } }
             .frame(width: size.width, height: size.height)
-            .rotationEffect(.radians(work.placement.angle))
-            .position(work.placement.center(in: screen))
+            // Before it gets its place, or VoiceOver would outline the whole screen instead of the picture.
             .accessibilityElement()
             .accessibilityLabel("Guide picture, \(work.title)")
             .accessibilityHint(isPlacing ? Text("Swipe up or down to resize") : Text(verbatim: ""))
             .accessibilityAdjustableAction { way in
                 if isPlacing { resize(work, to: work.placement.scale * (way == .increment ? 1.1 : 1 / 1.1)) }
             }
+            .rotationEffect(.radians(work.placement.angle))
+            .position(work.placement.center(in: screen))
             .overlay { if let parts = desk.parts, !isHidden { onePart(parts, work, guide, in: screen) } }
     }
 

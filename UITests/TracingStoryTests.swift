@@ -44,14 +44,14 @@ final class TracingStoryTests: HandsOnTests {
         shoot("07-place")
         let middle = guide.frame
         app.swipeLeft(velocity: .slow)
-        app.pinch(withScale: 1.4, velocity: 1)
-        // The width stops at the edge of the screen, so the height tells.
-        XCTAssertGreaterThan(guide.frame.height, middle.height * 1.1)
+        XCTAssertLessThan(guide.frame.midX, middle.midX - 20)
+        app.pinch(withScale: 0.6, velocity: -1)
+        XCTAssertLessThan(guide.frame.width, middle.width * 0.9)
         shoot("08-moved-by-hand")
         tap("Reset")
         sleep(1)
         XCTAssertEqual(guide.frame.midX, middle.midX, accuracy: 2)
-        XCTAssertEqual(guide.frame.height, middle.height, accuracy: 2)
+        XCTAssertEqual(guide.frame.width, middle.width, accuracy: 2)
         tap("Lock it here")
         shoot("09-locked")
         sleep(1)
@@ -291,8 +291,10 @@ final class TracingStoryTests: HandsOnTests {
     func testClosedHalfway() {
         open()
         putOnPaper("Amaryllis")
+        let start = guide.frame
         app.swipeUp(velocity: .slow)
         let spot = guide.frame
+        XCTAssertLessThan(spot.midY, start.midY - 20, "it moved, so there is something to remember")
         tap("Lock it here")
         XCTAssertTrue(app.buttons["Finish"].waitForExistence(timeout: 5))
         app.terminate()
