@@ -65,4 +65,4 @@ schemes:
         DEMO_PAPER: $(SRCROOT)/Tests/paper.jpg
         DEMO_DRAWN: $(SRCROOT)/Tests/drawn.jpg
         DEMO_HALF: $(SRCROOT)/Tests/half-drawn.jpg
-        DEMO_PHOTO: $(SRCROOT)/Tests/cat.png
+        DEMO_PHOTO: $(SRCROOT)/Tests/toy-car.png

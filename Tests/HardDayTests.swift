@@ -92,9 +92,9 @@ final class HardDayTests: XCTestCase {
 
     /// Very light, very dark, tiny and huge photos still give something to draw after.
     func testOddPhotosStillGiveUsableLines() async throws {
-        let file = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "cat", withExtension: "png"))
-        let cat = CIImage(cgImage: try XCTUnwrap(PictureLoader.image(at: file, edge: 700)))
-        let onWhite = cat.composited(over: CIImage(color: .white).cropped(to: cat.extent))
+        let file = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "toy-car", withExtension: "png"))
+        let car = CIImage(cgImage: try XCTUnwrap(PictureLoader.image(at: file, edge: 700)))
+        let onWhite = car.composited(over: CIImage(color: .white).cropped(to: car.extent))
         func shades(_ low: Double, _ high: Double) -> CIImage {
             let by = high - low
             return onWhite.applyingFilter("CIColorMatrix", parameters: [

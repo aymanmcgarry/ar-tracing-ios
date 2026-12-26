@@ -289,11 +289,32 @@ struct TraceScreen: View {
                     .padding(.horizontal, 18).frame(minHeight: 44).background(Color(hex: 0x0A2F22).opacity(0.8), in: .capsule)
             }
             .buttonStyle(.plain)
-            .confirmationDialog("Which hand do you draw with?", isPresented: $asksHand, titleVisibility: .visible) {
-                Button("Right hand") { desk.drawInParts(with: .right) }
-                Button("Left hand") { desk.drawInParts(with: .left) }
-            } message: { Text("The parts come in an order that keeps your hand off finished lines.") }
+            .popover(isPresented: $asksHand) { whichHand }
         }
+    }
+
+    /// On solid white, because Apple's own question is see-through and its small text was hard to read over the camera.
+    private var whichHand: some View {
+        VStack(spacing: 12) {
+            Text("Which hand do you draw with?").font(.bold(18)).accessibilityAddTraits(.isHeader)
+            Text("The parts come in an order that keeps your hand off finished lines.").font(.plain(16))
+            HStack(spacing: 10) {
+                Button("Left hand") { start(with: .left) }
+                Button("Right hand") { start(with: .right) }
+            }
+            .buttonStyle(.pill(.leaf, .white, height: 50)).padding(.top, 4)
+        }
+        .multilineTextAlignment(.center).foregroundStyle(Color.ink)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(20).frame(width: 320)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .presentationBackground(.white)
+        .presentationCompactAdaptation(.popover)
+    }
+
+    private func start(with hand: Parts.Hand) {
+        asksHand = false
+        desk.drawInParts(with: hand)
     }
 
     private func step(_ icon: String, _ name: Words, action: @escaping () -> Void) -> some View {

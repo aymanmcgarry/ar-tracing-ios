@@ -33,7 +33,7 @@ if [[ -n $app ]]; then
   for word in freshStart cameraRefused DEMO_PAPER DEMO_DRAWN DEMO_PHOTO PretendPaper example.com; do
     if strings -a "$app/OntoPaper" | grep -q -- "$word"; then no "'$word' is in the finished app"; else ok "'$word' isn't in the finished app"; fi
   done
-  if find "$app" -name '*.storekit' -o -name 'paper.jpg' -o -name 'drawn.jpg' -o -name 'cat.png' -o -name '*.xctest' | grep .; then no "test files are in the finished app"; else ok "no test files"; fi
+  if find "$app" -name '*.storekit' -o -name 'paper.jpg' -o -name 'drawn.jpg' -o -name 'toy-car.png' -o -name '*.xctest' | grep .; then no "test files are in the finished app"; else ok "no test files"; fi
   [[ -d $app/Frameworks ]] && ls "$app/Frameworks" && no "it carries other frameworks"
   [[ -f $app/PrivacyInfo.xcprivacy ]] && ok "privacy file is inside" || no "privacy file is missing"
   # The app holds the pictures it shows, and none that wait for a later update.

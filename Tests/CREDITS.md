@@ -1,2 +1,2 @@
-`cat.png` is cut from a photo by Monica R. (Flickr, CC BY 2.0). It is only used in tests and never ships in the app.
+`toy-car.png` is our own picture of a 3D model, rendered for this project. The model is Toy Car from Khronos glTF Sample Assets, released under CC0 1.0, so no credit is needed: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar . It stands for a person's own photo in tests and in the App Store pictures, and never ships in the app.
 `paper.jpg` and `drawn.jpg` were made for this project.

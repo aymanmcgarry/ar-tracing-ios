@@ -54,22 +54,22 @@ final class AppTests: XCTestCase {
     }
 
     func testGuidesAreMadeInTime() async throws {
-        let cat = try XCTUnwrap(PictureLoader.image(from: sample("cat", "png")))
-        XCTAssertTrue(cat.isCutOut)
+        let car = try XCTUnwrap(PictureLoader.image(from: sample("toy-car", "png")))
+        XCTAssertTrue(car.isCutOut)
         let began = Date()
         for style in Look.Style.allCases {
-            let made = await PictureMaker.shared.guide(from: cat, look: Look(style: style))
+            let made = await PictureMaker.shared.guide(from: car, look: Look(style: style))
             let guide = try XCTUnwrap(made)
             XCTAssertEqual(guide.isStencil, style != .photo)
-            XCTAssertEqual(guide.size.width / guide.size.height, CGFloat(cat.width) / CGFloat(cat.height), accuracy: 0.01)
+            XCTAssertEqual(guide.size.width / guide.size.height, CGFloat(car.width) / CGFloat(car.height), accuracy: 0.01)
         }
         XCTAssertLessThan(Date().timeIntervalSince(began), 6)
     }
 
     func testDraftComesBackAsItWas() async throws {
         let folder = URL.temporaryDirectory.appending(path: "drafts-\(UUID().uuidString)"), drafts = Drafts(folder: folder)
-        let cat = try XCTUnwrap(PictureLoader.image(from: sample("cat", "png")))
-        let work = Work(source: .photo(fingerprint: "x"), title: "My photo", original: cat, cutOut: cat)
+        let car = try XCTUnwrap(PictureLoader.image(from: sample("toy-car", "png")))
+        let work = Work(source: .photo(fingerprint: "x"), title: "My photo", original: car, cutOut: car)
         work.placement = Placement(x: 0.3, y: 0.6, scale: 1.7, angle: 0.4)
         work.look = Look(style: .shading, detail: 0.2, removesBackground: true, isFlipped: true)
         XCTAssertTrue(drafts.save(work, preview: nil))
@@ -77,7 +77,7 @@ final class AppTests: XCTestCase {
         XCTAssertEqual(again.placement, work.placement)
         XCTAssertEqual(again.look, work.look)
         XCTAssertEqual(again.source, work.source)
-        XCTAssertEqual(again.cutOut?.width, cat.width)
+        XCTAssertEqual(again.cutOut?.width, car.width)
         drafts.remove(work.id)
         XCTAssertTrue(drafts.cards.isEmpty)
         XCTAssertNil(drafts.open(work.id))
