@@ -27,6 +27,7 @@ final class Unlock {
     private(set) var isOutOfReach = false
     /// Looks again right after the paid month is over, in case the app is still open then.
     @ObservationIgnored private var alarm: Task<Void, Never>?
+    @ObservationIgnored private var looking: Task<Void, Never>?
 
     /// Runs as long as the app does. Hears about approvals, renewals, refunds and payments on another phone.
     func keepWatch() async {
@@ -51,7 +52,15 @@ final class Unlock {
     }
 
     /// Apple keeps the list of what is paid for right now, grace days included. It is signed, and works without a connection.
+    /// One look at a time, so that an older answer never lands on top of a newer one.
     func look() async {
+        let before = looking
+        let mine = Task { await before?.value; await lookOnce() }
+        looking = mine
+        await mine.value
+    }
+
+    private func lookOnce() async {
         var receipt: Transaction?
         for await signed in Transaction.currentEntitlements {
             guard let paid = try? signed.payloadValue, paid.productID == Self.id, paid.revocationDate == nil else { continue }
