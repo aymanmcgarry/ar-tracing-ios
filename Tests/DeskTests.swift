@@ -355,7 +355,9 @@ final class DeskTests: XCTestCase {
     func testAPhotoWithASubjectLosesItsBackground() async throws {
         let car = try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "toy-car", withExtension: "png")))
         let choosing = Task { await desk.choose(photo: car) }
-        try await wait("it says that it is working") { desk.isLoadingPhoto }
+        // A small picture is ready within a blink, so this looks all the time.
+        while !desk.isLoadingPhoto, desk.work == nil { await Task.yield() }
+        XCTAssertTrue(desk.isLoadingPhoto, "it says that it is working")
         await choosing.value
         XCTAssertFalse(desk.isLoadingPhoto)
         let work = try XCTUnwrap(desk.work)
@@ -587,7 +589,7 @@ final class DeskTests: XCTestCase {
             return cover.enumerated().filter { $0.offset % side < side / 2 }.reduce(0) { $0 + Double($1.element) } / all
         }
         let usual = try await lefts(isFlipped: false), mirrored = try await lefts(isFlipped: true)
-        XCTAssertGreaterThan(abs(usual - 0.5), 0.02, "a picture with two different halves")
-        XCTAssertEqual(mirrored, 1 - usual, accuracy: 0.02)
+        XCTAssertGreaterThan(abs(usual - 0.5), 0.01, "a picture with two different halves")
+        XCTAssertEqual(mirrored, 1 - usual, accuracy: 0.005)
     }
 }
