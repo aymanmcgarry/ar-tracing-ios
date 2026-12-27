@@ -43,12 +43,12 @@ struct ChoicesScreen: View {
                     row("How to rest your phone") { page = .stand }
                     if desk.unlock.isOpen {
                         line
-                        sideBySide { Text(Facts.plan) } with: { Text(standing).foregroundStyle(Color.quiet) }.font(.strong())
+                        sideBySide { Text(Facts.plan) } with: { Text(desk.unlock.line ?? "").foregroundStyle(Color.quiet) }.font(.strong())
                             .accessibilityElement(children: .combine)
                     } else {
-                        row("Full Shelf", detail: desk.unlock.standing == .paymentTrouble ? standing : desk.unlock.offer.map { String(localized: "\($0.displayPrice) a month") }) { showsPay = true }
+                        row("Full Shelf", detail: desk.unlock.line) { showsPay = true }
                     }
-                    if desk.unlock.standing != .none { row("Manage subscription") { managesPlan = true } }
+                    if desk.unlock.isOpen { row("Manage subscription") { managesPlan = true } }
                     row("Restore subscription") { Task { message = await desk.unlock.restore() ? String(localized: "Everything is open again.") : String(localized: "No running plan was found for this Apple Account.") } }
                     row("Help") { page = .help }
                     // Without a mail app on the phone, they at least get the address.
@@ -74,17 +74,6 @@ struct ChoicesScreen: View {
         .fullScreenCover(isPresented: $showsPay) { UnlockScreen(reason: .settings) { showsPay = false }.belowWindowButtons() }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK") {} }
     }
-
-    private var standing: String {
-        switch desk.unlock.standing {
-        case .none: String(localized: "Open")
-        case .renews(let day): String(localized: "Renews \(short(day))")
-        case .ends(let day): String(localized: "Renews \(short(day))")
-        case .paymentTrouble: String(localized: "Payment problem")
-        }
-    }
-
-    private func short(_ day: Date) -> String { day.formatted(.dateTime.month(.abbreviated).day().locale(Facts.locale)) }
 
     private var line: some View { Rectangle().fill(Color.ink.opacity(0.1)).frame(height: 1) }
 

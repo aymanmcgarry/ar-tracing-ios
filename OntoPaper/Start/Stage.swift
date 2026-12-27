@@ -22,7 +22,7 @@ struct Stage: View {
         .preferredColorScheme(desk.lockedBy != nil || [.pictures, .look].contains(desk.screen) ? .light : .dark)
         .overlay(alignment: .bottom) {
             if let note = desk.note {
-                Text(note).font(.strong(16)).multilineTextAlignment(.center).foregroundStyle(Color.ink)
+                Text(note).font(.strong(16)).lineLimit(2).multilineTextAlignment(.center).foregroundStyle(Color.ink)
                     .padding(.horizontal, 20).padding(.vertical, 14)
                     .background(.white, in: .rect(cornerRadius: 22)).shadow(color: .black.opacity(0.2), radius: 14, y: 6)
                     .padding(.horizontal, 28).padding(.bottom, 200)

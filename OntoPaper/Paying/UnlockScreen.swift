@@ -21,7 +21,7 @@ struct UnlockScreen: View {
                 Button { Task { await buy() } } label: { if let buttonText, !isPaying { Text(buttonText) } else { ProgressView().tint(.white) } }
                     .buttonStyle(.pill).disabled(isPaying).accessibilityIdentifier("buy")
                 (desk.unlock.isOutOfReach ? Text("The App Store can’t be reached. Check your connection.") : Text("Renews every month until you cancel."))
-                    .font(.strong(15)).multilineTextAlignment(.center).frame(maxWidth: .infinity).frame(height: 9).clipped()
+                    .font(.strong(15)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 12) { smallButtons(Spacer(minLength: 0)) }
                     VStack(alignment: .leading, spacing: 0) { smallButtons(EmptyView()) }

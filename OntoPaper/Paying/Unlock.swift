@@ -15,6 +15,22 @@ final class Unlock {
         case ends(Date)
         /// Apple couldn't charge the card. It may still be open while Apple tries again.
         case paymentTrouble
+
+        var words: String {
+            func short(_ day: Date) -> String { day.formatted(.dateTime.month(.abbreviated).day().locale(Facts.locale)) }
+            return switch self {
+            case .none: String(localized: "Open")
+            case .renews(let day): String(localized: "Renews \(short(day))")
+            case .ends(let day): String(localized: "Open until \(short(day))")
+            case .paymentTrouble: String(localized: "Payment problem")
+            }
+        }
+    }
+
+    /// What Settings says next to the plan: how it stands, or what it costs. Nil while the price is on its way.
+    var line: String? {
+        if isOpen || standing == .paymentTrouble { return standing.words }
+        return offer.map { String(localized: "\($0.displayPrice) a month") }
     }
 
     nonisolated static let id = "ontopaper.fullshelf.monthly"
@@ -27,6 +43,7 @@ final class Unlock {
     private(set) var isOutOfReach = false
     /// Looks again right after the paid month is over, in case the app is still open then.
     @ObservationIgnored private var alarm: Task<Void, Never>?
+    @ObservationIgnored private var looking: Task<Void, Never>?
 
     /// Runs as long as the app does. Hears about approvals, renewals, refunds and payments on another phone.
     func keepWatch() async {
@@ -51,12 +68,22 @@ final class Unlock {
     }
 
     /// Apple keeps the list of what is paid for right now, grace days included. It is signed, and works without a connection.
+    /// One look at a time, so that an older answer never lands on top of a newer one.
     func look() async {
+        let before = looking
+        let mine = Task { await before?.value; await lookOnce() }
+        looking = mine
+        await mine.value
+    }
+
+    private func lookOnce() async {
         var receipt: Transaction?
         for await signed in Transaction.currentEntitlements {
             guard let paid = try? signed.payloadValue, paid.productID == Self.id, paid.revocationDate == nil else { continue }
-            // iOS 27 also lists what a parent refused. Its state is 0, which isn't one of Apple's five.
-            if await paid.subscriptionStatus?.state.rawValue != 0 { receipt = paid }
+            // iOS 27 also lists what a parent refused, with state 0, which isn't one of Apple's five, and a month Apple couldn't charge for.
+            // Without an answer, such as offline, it counts as paid. Grace days have a state of their own and stay open.
+            let state = await paid.subscriptionStatus?.state
+            if state?.rawValue != 0, state != .inBillingRetryPeriod { receipt = paid }
         }
         let known = await standing(of: receipt)
         isOpen = receipt != nil
@@ -64,7 +91,7 @@ final class Unlock {
         alarm?.cancel()
         guard let end = receipt?.expirationDate, end > .now else { return }
         alarm = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(end.timeIntervalSinceNow + 1))
+            try? await Task.sleep(for: .seconds(end.timeIntervalSinceNow + 86_400))
             if !Task.isCancelled { await self?.look() }
         }
     }
@@ -83,15 +110,27 @@ final class Unlock {
     func pay() async -> Answer {
         await askPrice()
         guard let offer else { return .problem(String(localized: "The App Store can’t be reached. Check your connection and try again.")) }
-        let reply: Product.PurchaseResult
-        do { reply = try await offer.purchase() } catch StoreKitError.userCancelled { return .changedMind } catch {
+        var reply: Product.PurchaseResult
+        do {
+            reply = try await offer.purchase()
+            // On iOS 27, someone whose plan had ended can be handed the old month again, and nothing new is sold. Once that is put away, buying works.
+            if case .success(let signed) = reply, let old = try? signed.payloadValue, let end = old.expirationDate, end < .now {
+                await old.finish()
+                reply = try await offer.purchase()
+            }
+        } catch StoreKitError.userCancelled { return .changedMind } catch {
             return .problem(String(localized: "The payment didn’t go through, and nothing was charged. Please try again."))
         }
         if case .pending = reply { return .needsApproval }
         guard case .success(let signed) = reply else { return .changedMind }
         guard let receipt = try? signed.payloadValue else { return .problem(String(localized: "Apple couldn’t confirm the payment yet. Try Restore in a minute.")) }
         await receipt.finish()
-        await look()
+        // Apple's list of what is paid for can be a moment behind. Nobody who has just paid should have to tap Restore.
+        for wait in [0, 0.5, 1, 1.5, 2] {
+            try? await Task.sleep(for: .seconds(wait))
+            await look()
+            if isOpen { break }
+        }
         return isOpen ? .opened : .problem(String(localized: "Apple is still confirming the payment. Try Restore in a minute."))
     }
 

@@ -183,6 +183,15 @@ final class DeskTests: XCTestCase {
         bank.clearTransactions()
     }
 
+    /// A second tap right after a screen changed does nothing. That must be over before a person has read the new screen.
+    func testTapsCountAgainSoonAfterAScreenChanged() async throws {
+        try await finishADrawing()
+        XCTAssertTrue(desk.isTurning)
+        let began = Date.now
+        try await wait("taps count again") { !desk.isTurning }
+        XCTAssertLessThan(Date.now.timeIntervalSince(began), 1.5)
+    }
+
     func testAPictureFromTheMonthlyPageOpensAfterThePageIsGone() throws {
         desk.showsMonths = true
         desk.chooseAfterClosing(try XCTUnwrap(Batch.all.first?.pictures.first))

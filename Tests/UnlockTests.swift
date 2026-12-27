@@ -37,6 +37,7 @@ final class UnlockTests: XCTestCase {
         bank.resetToDefaultState()
         bank.clearTransactions()
         bank.disableDialogs = true
+        try await Task.sleep(for: .seconds(2))
         unlock = Unlock()
         await unlock.askPrice()
         try XCTSkipIf(unlock.offer == nil && ProcessInfo.processInfo.isOperatingSystemAtLeast(.init(majorVersion: 26, minorVersion: 3, patchVersion: 0)),
@@ -81,7 +82,12 @@ final class UnlockTests: XCTestCase {
 
     func testPayingOpensAndARefundLocksAgain() async throws {
         XCTAssertFalse(unlock.isOpen)
-        let answer = await unlock.pay()
+        // Clearing the test store before each test can come through late and take the new payment with it.
+        var answer: Unlock.Answer?
+        for _ in 0..<5 where paid.isEmpty {
+            answer = await payPatiently(unlock)
+            try await Task.sleep(for: .seconds(1))
+        }
         XCTAssertEqual(answer, .opened)
         XCTAssertTrue(unlock.isOpen)
         let payment = try await bank.firstPayment()

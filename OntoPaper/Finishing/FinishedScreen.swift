@@ -59,9 +59,8 @@ struct FinishedScreen: View {
         HStack(spacing: 14) {
             Image(systemName: "play.fill").font(.system(size: 24)).foregroundStyle(Color.hot).frame(width: 58, height: 58).background(.white, in: .rect(cornerRadius: 16))
             VStack(alignment: .leading, spacing: 2) {
-                let seconds = max(1, Int(drawing.filmSeconds.rounded()))
-                (seconds == 1 ? Text("Time-lapse, 1 second") : Text("Time-lapse, \(seconds) seconds")).font(.bold())
-                (drawing.minutes == 1 ? Text("1 minute of drawing") : Text("\(drawing.minutes) minutes of drawing")).font(.plain(14))
+                Text(drawing.filmLine).font(.bold())
+                Text(drawing.minutesLine).font(.plain(14))
             }
             Spacer()
         }

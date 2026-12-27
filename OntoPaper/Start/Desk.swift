@@ -14,7 +14,16 @@ final class Desk {
         var page: UIImage
         var film: URL?
         var filmSeconds = 0.0
-        var minutes: Int
+
+        var filmLine: String {
+            let seconds = max(1, Int(filmSeconds.rounded()))
+            return seconds == 1 ? String(localized: "Time-lapse, 1 second") : String(localized: "Time-lapse, \(seconds) seconds")
+        }
+
+        var minutesLine: String {
+            let minutes = TimeLapse.minutesOfDrawing(in: filmSeconds)
+            return minutes == 1 ? String(localized: "1 minute of drawing") : String(localized: "\(minutes) minutes of drawing")
+        }
     }
 
     let choices: Choices
@@ -100,7 +109,7 @@ final class Desk {
     func choose(_ picture: Picture) {
         guard let image = PictureLoader.image(at: picture.file) else { say("That picture couldn’t be opened."); return }
         let work = Work(source: .picture(picture.id), title: picture.title, original: image, cutOut: nil)
-        begin(work, isOpen: picture.free || unlock.standing != .none, reason: .picture)
+        begin(work, isOpen: picture.free || unlock.isOpen, reason: .picture)
     }
 
     /// Tapped on the page with new pictures. That page has to be gone before the next one can come.
@@ -386,9 +395,7 @@ final class Desk {
         let page = await Subject.page(in: photo)
         let film = await TimeLapse.join(work.clips, into: drafts.folder(for: work.id).appending(path: "film.mov"))
         let seconds = if let film { await TimeLapse.seconds(of: film) } else { 0.0 }
-        // Each frame stands for two seconds of drawing.
-        let minutes = Int((seconds * Double(TimeLapse.framesPerSecond) / 60).rounded(.up))
-        drawing = Drawing(page: UIImage(cgImage: page), film: film, filmSeconds: seconds, minutes: minutes)
+        drawing = Drawing(page: UIImage(cgImage: page), film: film, filmSeconds: seconds)
         camera.turnOff()
         go(.finished)
         // So that the price is there when they leave.

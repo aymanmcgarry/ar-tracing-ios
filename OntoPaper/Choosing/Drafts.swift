@@ -100,7 +100,7 @@ final class Drafts {
         guard let original else { return nil }
         let clips = record.clips.map { place.appending(path: $0) }.filter { FileManager.default.fileExists(atPath: $0.path) }
         return Work(id: record.id, source: record.source, title: record.title, original: original, cutOut: cutOut, look: record.look,
-                    placement: record.placement, strength: record.strength, started: record.started, clips: clips)
+                    placement: record.placement, strength: record.strength, clips: clips)
     }
 
     func remove(_ id: UUID) {
