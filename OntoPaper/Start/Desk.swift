@@ -94,7 +94,8 @@ final class Desk {
         withAnimation { note = text }
         UIAccessibility.post(notification: .announcement, argument: text)
         noteTimer = Task {
-            try? await Task.sleep(for: .seconds(4))
+            // Long enough to read it at an easy pace.
+            try? await Task.sleep(for: .seconds(max(4, Double(text.count) / 14)))
             if !Task.isCancelled { withAnimation { note = nil } }
         }
     }

@@ -263,7 +263,7 @@ final class TracingStoryTests: HandsOnTests {
         tap("Settings")
         see("Guide color")
         shoot("21-settings")
-        XCTAssertTrue(app.buttons["Send feedback"].exists)
+        checkRows(hasPlan: false)
         tap("Help")
         shoot("22-help")
         tap("Close")
@@ -271,6 +271,14 @@ final class TracingStoryTests: HandsOnTests {
         see("Trace anything you like")
         shoot("23-paid-from-settings")
         tap("Not now")
+    }
+
+    /// Every row Settings should have. Without a plan there is nothing to manage.
+    private func checkRows(hasPlan: Bool, line: UInt = #line) {
+        for row in ["How to rest your phone", "Restore subscription", "Help", "Send feedback", "Privacy: nothing leaves your phone"] {
+            XCTAssertTrue(app.buttons[row].exists, row, line: line)
+        }
+        XCTAssertEqual(app.buttons["Manage subscription"].exists, hasPlan, "Manage subscription", line: line)
     }
 
     func testWithoutTheCamera() {
@@ -305,6 +313,23 @@ final class TracingStoryTests: HandsOnTests {
         sleep(1)
         XCTAssertEqual(guide.frame.midY, spot.midY, accuracy: 2)
         XCTAssertEqual(guide.frame.width, spot.width, accuracy: 2)
+    }
+
+    /// A call comes in halfway. Back in the app, the camera is on again and the drawing can be finished.
+    func testAwayAndBack() {
+        open()
+        putOnPaper("Amaryllis")
+        tap("Lock it here")
+        XCTAssertTrue(app.buttons["Finish"].waitForExistence(timeout: 5))
+        // The page is looked at a second after locking. Without that there is nothing to compare with.
+        sleep(4)
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        app.activate()
+        sleep(3)
+        XCTAssertFalse(app.staticTexts["Your phone moved a little"].exists, "nothing moved")
+        tap("Finish")
+        see("You drew that")
     }
 
     /// Quick double taps must do one thing, and never press what comes up next.
@@ -398,6 +423,8 @@ final class TracingStoryTests: HandsOnTests {
         tap("Save")
         answerApple("Don’t Allow")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Saving is turned off'")).firstMatch.waitForExistence(timeout: 8))
+        let words = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Saving is turned off'")).firstMatch
+        XCTAssertGreaterThan(words.frame.height, 50, "three lines, all of them showing")
         shoot("27-saving-refused")
         XCTAssertTrue(app.buttons["Share"].isHittable, "there is another way")
         app.resetAuthorizationStatus(for: .photos)
@@ -520,12 +547,14 @@ final class TracingStoryTests: HandsOnTests {
         }
         tap("Settings")
         XCTAssertTrue(says("Renews \(day)"))
+        checkRows(hasPlan: true)
         try bank.disableAutoRenewForTransaction(identifier: payment.identifier)
         sleep(3)
         reopen()
         XCTAssertFalse(lockedPicture.exists, "paid until the day it ends")
         tap("Settings")
         XCTAssertTrue(says("Open until \(day)"))
+        checkRows(hasPlan: true)
         shoot("46-cancelled")
         bank.resetToDefaultState()
         bank.clearTransactions()
@@ -544,6 +573,10 @@ final class TracingStoryTests: HandsOnTests {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Payment problem'")).firstMatch.waitForExistence(timeout: 12)
             || app.buttons.matching(NSPredicate(format: "label CONTAINS 'Payment problem'")).firstMatch.exists)
         shoot("45-payment-problem")
+        // Help tells them to tap it.
+        checkRows(hasPlan: true)
+        buttons(starting: "Full Shelf").tap()
+        see("Trace anything you like")
         bank.resetToDefaultState()
         bank.clearTransactions()
     }
@@ -553,7 +586,7 @@ final class TracingStoryTests: HandsOnTests {
     func testComingBackAfterThePlanEnded() async throws {
         let bank = try subscribe(rate: .oneRenewalEveryThirtySeconds)
         try bank.disableAutoRenewForTransaction(identifier: await bank.firstPayment().identifier)
-        sleep(45)
+        XCTAssertTrue(lockedPicture.waitForExistence(timeout: 90), "the month ran out while the app was open")
         reopen()
         XCTAssertTrue(lockedPicture.waitForExistence(timeout: 20), "the month is over")
         bank.timeRate = .realTime

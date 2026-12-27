@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Breaks the app in one small place at a time, and lists what no test notices. Runs on GitHub's Mac.
+
+    tools/break-lines.py --list Desk Unlock        only print the breaks, works anywhere
+    tools/break-lines.py Desk Unlock --part 1/2     break and test them
+
+Works on a copy, so the app itself never holds any of this. Every break is built in at once and sleeps until its number
+is called, which saves a build for each. A break: a condition turned around, a line left out, or a number doubled.
+"""
+import concurrent.futures, os, pathlib, re, shutil, subprocess, sys, threading
+
+root = pathlib.Path(__file__).resolve().parent.parent
+copy = pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "broken"
+# Which tests look after which file. The first list is quick, the second presses the buttons.
+unit = lambda *names: ["OntoPaperTests/" + name for name in names]
+story = lambda *names: ["OntoPaperUITests/TracingStoryTests/" + name for name in names]
+plan = unit("PlanTests", "UnlockTests")
+settings = story("testSettingsAndLockedPicture", "testAFailedCardClosesThePlan", "testACancelledPlanSaysUntilWhen", "testTheOtherButtons")
+keepers = {
+    "Desk": unit("DeskTests", "PlanTests/testWhenTheMonthIsNotPaid", "PlanTests/testWhileItRenews"),
+    "Unlock": plan,
+    "Drafts": unit("AppTests", "HardDayTests", "DeskTests"),
+    "PhotoAllowance": unit("AppTests", "DeskTests"),
+    "TimeLapse": unit("AppTests", "HardDayTests"),
+    "Choices": unit("DeskTests"),
+    "Placement": unit("PlacementTests", "AppTests"),
+    "ChoicesScreen": settings,
+    "Stage": story("testFirstDrawing", "testDoubleTaps", "testSavingRefused", "testNewEveryMonth", "testWithoutTheCamera") + settings[:1],
+    "OntoPaperApp": story("testAwayAndBack", "testOwnPhotosAndPaying"),
+    "FinishedScreen": story("testFirstDrawing", "testTimeLapse", "testTheOtherButtons", "testSavingRefused", "testDoubleTaps"),
+    "UnlockScreen": story("testPayingTheHardWay", "testFirstDrawing", "testOwnPhotosAndPaying", "testSettingsAndLockedPicture"),
+}
+switch = """
+import Foundation
+enum Broken {
+    static let now = Int(ProcessInfo.processInfo.environment["DEMO_BROKEN"] ?? "") ?? -1
+    static func flip(_ place: Int, _ value: Bool) -> Bool { now == place ? !value : value }
+    static func twice<T: Numeric>(_ place: Int, _ value: T) -> T { now == place ? value + value : value }
+}
+"""
+
+def parts(text, marks):
+    """Cuts at the marks that aren't inside brackets or quotes. Gives (start, end) of each piece."""
+    found, depth, start, at, quoted = [], 0, 0, 0, False
+    while at < len(text):
+        letter = text[at]
+        if letter == '"' and text[at - 1:at] != "\\": quoted = not quoted
+        elif not quoted:
+            if letter in "([{": depth += 1
+            elif letter in ")]}": depth -= 1
+            else:
+                mark = next((m for m in marks if depth == 0 and text.startswith(m, at)), None)
+                if mark: found.append((start, at)); start = at = at + len(mark); continue
+        at += 1
+    return found + [(start, len(text))] if depth == 0 and not quoted else []
+
+def unquoted(line):
+    """The line with everything between quotes blanked out."""
+    return re.sub(r'"(?:[^"\\]|\\.)*"', lambda hit: "~" * len(hit[0]), line)
+
+def conditions(line, offset, text):
+    """Start and end of every plain true-or-false piece."""
+    for a, b in parts(text, [", "]):
+        piece = text[a:b]
+        if re.match(r"\s*(let|var|case|#)", piece) or re.search(r"\b(await|try)\b", piece) or not piece.strip(): continue
+        for c, d in parts(piece, [" && ", " || "]):
+            bare = piece[c:d]
+            c += len(bare) - len(bare.lstrip()); d -= len(bare) - len(bare.rstrip())
+            # What has no type of its own can't be turned around.
+            if d > c and not re.match(r"!?\$0|\.\w|true$|false$", piece[c:d]): yield offset + a + c, offset + a + d
+
+def breaks(name, lines):
+    is_screen = any(line.strip().startswith("var body: some") for line in lines)
+    in_init = in_comment = 0
+    for number, line in enumerate(lines):
+        bare = line.strip()
+        if bare.startswith(("//", "import", "#", "@", "case ", "enum", "struct", "private struct", "final class")): continue
+        if re.search(r"\binit\(", line) and line.rstrip().endswith("{"): in_init = len(line) - len(line.lstrip()) + 1
+        elif in_init and line.startswith(" " * (in_init - 1) + "}"): in_init = 0
+        spots = set()
+        clean = unquoted(line)
+        head = re.search(r"\b(?:guard|if|while)\s+(.*?)(?:\s+else\b|\s*\{)", clean)
+        if head and "#available" not in clean and "= if" not in clean:
+            spots |= {(a, b, "turned around") for a, b in conditions(line, head.start(1), line[head.start(1):head.end(1)])}
+        for hit in re.finditer(r"(?:isOpen: |\.disabled\(|: Bool \{ |\breturn |isPresented: )([^,{}]+?)(?= \}|, |\)\.|\)$|$)", clean):
+            if re.search(r" (&&|\|\||==|!=|<|>|<=|>=) ", hit[1]) and "?" not in hit[1] and hit[1].count("(") == hit[1].count(")"):
+                spots |= {(a, b, "turned around") for a, b in conditions(line, hit.start(1), line[hit.start(1):hit.end(1)])}
+        for hit in re.finditer(r"(?:(?<=\()|(?<== )|(?<=: )|(?<=return )|(?<=\{ ))(!?[\w.]+(?: (?:==|!=|<|>|<=|>=) [\w.]+)?) \? ", clean):
+            if not hit[1].startswith(("$0", "!$0", ".")): spots.add((hit.start(1), hit.end(1), "turned around"))
+        if not is_screen or "lineLimit" in clean:
+            for hit in re.finditer(r"(?<![\w.$~])(?<!\de-)(\d+(?:\.\d+)?)(?![\w~]|\.\d)", clean):
+                if float(hit[1]) and (not is_screen or clean[:hit.start()].endswith("lineLimit(")): spots.add((hit.start(1), hit.end(1), "doubled"))
+        following = lines[number + 1].strip() if number + 1 < len(lines) else ""
+        call = r"(?:_ = )?(?:try\?? |await )*[a-zA-Z_][\w.?!]*(?:\[[^\]]*\])?(?:\([^{}]*\)|\s[-+*]?= [^{}]+)"
+        if not in_init and re.fullmatch(call, clean.strip()) and clean.count("(") == clean.count(")") and not following.startswith((".", "&&", "||", "?", ":")) and not re.match(r"(let|var|return|throw|super)\b", bare):
+            start = len(line) - len(line.lstrip())
+            spots.add((start, len(line.rstrip()), "left out"))
+        short = re.search(r"\{ (" + call + r") \}$", clean)
+        if short and not re.search(r"->|: \w+ \{|=|\bin\b", clean[:short.start()]) and "func " in clean:
+            spots.add((short.start(1), short.end(1), "left out"))
+        # One at a time is woken, but all are built in, so pieces may not overlap halfway.
+        yield from ((number, a, b, kind) for a, b, kind in sorted(spots))
+
+def build_in(line, spots):
+    """Inner pieces first, then the ones around them."""
+    for index, (a, b, kind, place) in enumerate(sorted(spots, key=lambda s: (s[1] - s[0], s[0]))):
+        old = line[a:b]
+        new = {"turned around": f"Broken.flip({place}, {old})", "doubled": f"Broken.twice({place}, {old})", "left out": f"if Broken.now != {place} {{ {old} }}"}[kind]
+        line = line[:a] + new + line[b:]
+        grown = len(new) - len(old)
+        shift = new.index(old)
+        for other in spots:
+            if other[3] == place: continue
+            if other[0] >= b: other[0] += grown; other[1] += grown
+            elif other[0] <= a and other[1] >= b: other[1] += grown
+            elif other[0] >= a and other[1] <= b: other[0] += shift; other[1] += shift
+    return line
+
+def plan_breaks(names):
+    found = []
+    for name in names:
+        file = next((root / "OntoPaper").rglob(name + ".swift"))
+        lines = file.read_text().splitlines()
+        for number, a, b, kind in breaks(name, lines):
+            found.append({"id": len(found), "name": name, "file": file.relative_to(root), "line": number, "a": a, "b": b, "kind": kind, "words": lines[number][a:b].strip()})
+    return found
+
+def write(found):
+    for file in {one["file"] for one in found}:
+        lines = (root / file).read_text().splitlines()
+        for number in {one["line"] for one in found if one["file"] == file}:
+            spots = [[one["a"], one["b"], one["kind"], one["id"]] for one in found if one["file"] == file and one["line"] == number and not one.get("bad")]
+            lines[number] = build_in(lines[number], spots)
+        (copy / file).write_text("\n".join(lines) + "\n")
+
+def make_copy():
+    shutil.rmtree(copy, ignore_errors=True)
+    shutil.copytree(root, copy, ignore=shutil.ignore_patterns(".git", "next"))
+    (copy / "OntoPaper/Start/Broken.swift").write_text(switch)
+    # The first failure is enough. Nobody waits minutes for a payment that a break has made impossible.
+    (copy / "Tests/Quick.swift").write_text("""
+import XCTest
+final class Quick: NSObject, XCTestObservation {
+    static let one: Quick = { let one = Quick(); XCTestObservationCenter.shared.addTestObserver(one); return one }()
+    func testCase(_ test: XCTestCase, didRecord issue: XCTIssue) { print("NOTICED \\(test.name): \\(issue.compactDescription.prefix(120))"); fflush(stdout); exit(9) }
+}
+""")
+    for file in (copy / "Tests").glob("*Tests.swift"):
+        text = file.read_text().replace("Date.now + 180", "Date.now + 25").replace("0..<8 where", "0..<3 where")
+        text = re.sub(r"(override func setUp\(\)[^{]*\{)", r"\1 _ = Quick.one;", text, count=1)
+        file.write_text(text)
+
+def run(words, **more): return subprocess.run(words, cwd=copy, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, **more)
+
+def main():
+    words = [word for word in sys.argv[1:] if not word.startswith("--")]
+    part = (1, 1)
+    if "--part" in sys.argv: part = tuple(int(n) for n in words.pop().split("/"))
+    found = plan_breaks(words)
+    say = lambda one: f'{one["name"]}:{one["line"] + 1} {one["kind"]}: {one["words"]}'
+    if "--list" in sys.argv:
+        for one in found: print(one["id"], say(one))
+        return
+    make_copy()
+    if "--write" in sys.argv: return write(found)
+    made = copy / "made"
+    subprocess.run(["xcodegen", "generate"], cwd=copy, check=True)
+    common = ["-project", "OntoPaper.xcodeproj", "-scheme", "OntoPaper", "-derivedDataPath", str(made)]
+    for turn in range(15):
+        write(found)
+        build = run(["xcodebuild", "build-for-testing", *common, "-destination", "generic/platform=iOS Simulator", "ARCHS=arm64", "CODE_SIGNING_ALLOWED=NO"])
+        wrong = set(re.findall(r"/(OntoPaper/\S+\.swift):(\d+):\d+: error: (.*)", build.stdout))
+        if not wrong: break
+        dropped = 0
+        for file, number, reason in wrong:
+            for one in found:
+                if str(one["file"]) == file and one["line"] + 1 == int(number) and not one.get("bad"): one["bad"] = reason; dropped += 1
+        print(f"build {turn + 1}: {len(wrong)} errors, {dropped} breaks dropped", flush=True)
+        if not dropped: sys.exit("\n".join(map(str, wrong)))
+    if build.returncode: sys.exit(build.stdout[-3000:])
+    phones = [subprocess.check_output(["xcrun", "simctl", "create", f"b{n}", "iPhone 17", "com.apple.CoreSimulator.SimRuntime.iOS-26-2"], text=True).strip() for n in range(2)]
+    app = next(made.glob("Build/Products/*simulator/OntoPaper.app"))
+    for phone in phones:
+        subprocess.run(["xcrun", "simctl", "bootstatus", phone, "-b"], stdout=subprocess.DEVNULL)
+        subprocess.run(["xcrun", "simctl", "install", phone, app])
+
+    def test(phone, place, tests):
+        mine = {**os.environ, "TEST_RUNNER_DEMO_BROKEN": str(place)}
+        job = subprocess.Popen(["xcodebuild", "test-without-building", *common, "-destination", f"id={phone}", *("-only-testing:" + name for name in tests)],
+                               cwd=copy, env=mine, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+        clock = threading.Timer(600, job.kill)
+        clock.start()
+        last, trouble = "", None
+        # The first failure is enough, so nothing after it has to run.
+        for line in job.stdout:
+            last = line.strip() or last
+            hit = re.search(r"NOTICED (.*)", line) or re.search(r" error: (-\[.*)", line) or re.search(r"(Restarting after .*)", line)
+            if hit: trouble = hit[1].strip(); job.terminate(); break
+        job.stdout.close()
+        code = job.wait()
+        clock.cancel()
+        return trouble or (None if code == 0 else f"ended with {code}: {last[:200]}")
+
+    good = [one for one in found if not one.get("bad")]
+    mine = good[part[0] - 1::part[1]]
+    print(f"{len(found)} breaks, {len(found) - len(good)} don't build, {len(mine)} in this part", flush=True)
+    for one in found:
+        if one.get("bad"): print("  not built:", say(one), "|", one["bad"][:90])
+    for name in words:
+        for phone in phones:
+            # The first try also wakes Apple's test store.
+            trouble = test(phone, -1, keepers[name]) and test(phone, -1, keepers[name])
+            if trouble: sys.exit(f"{name}: the unbroken app fails, so nothing can be learned: {trouble}")
+    print("the unbroken app passes", flush=True)
+    free = list(phones)
+    def one_break(one):
+        phone = free.pop()
+        try: return one, test(phone, one["id"], keepers[one["name"]])
+        finally: free.append(phone)
+    missed = []
+    with concurrent.futures.ThreadPoolExecutor(len(phones)) as crew:
+        for one, trouble in crew.map(one_break, mine):
+            print("ok     " if trouble else "MISSED ", say(one), "|", trouble or "", flush=True)
+            if not trouble: missed.append(one)
+    print(f"\n{len(missed)} of {len(mine)} went unnoticed")
+    for one in missed: print("  ", say(one))
+
+main()

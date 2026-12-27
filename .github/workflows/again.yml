@@ -2,7 +2,7 @@ name: Ask for a Mac again
 # GitHub drops a Mac job that waits about 30 minutes. This asks again, at most 8 times.
 # It never repeats a job that really started, so a failed test stays failed.
 on:
-  workflow_run: { workflows: [Try on a Mac], types: [completed] }
+  workflow_run: { workflows: [Try on a Mac, Break lines on a Mac], types: [completed] }
 permissions:
   actions: write
 jobs:

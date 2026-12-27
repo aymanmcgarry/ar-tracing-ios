@@ -1,10 +1,64 @@
+import StoreKitTest
 import XCTest
 
 /// Goes past every screen once, for Apple's accessibility check and again with the largest text.
 final class EveryScreenTests: HandsOnTests {
     func testAppleFindsNothingHardToUse() throws {
+        try audit { check in try visitAll(check) }
+    }
+
+    /// Screens that only some people get to see.
+    func testAppleFindsNothingHardToUseOnRarerScreens() throws {
+        let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.resetToDefaultState()
+        bank.clearTransactions()
+        bank.disableDialogs = true
+        try audit { check in
+            open()
+            tap("Settings")
+            app.switches["Make a time-lapse"].coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+            tap("Close")
+            for turn in 1...3 {
+                app.buttons["myPhoto"].tap()
+                XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 15))
+                if turn == 1 { try check("look-photo") }
+                tap("Put it on my paper")
+                if turn == 1 { tap("Continue") }
+                tap("Lock it here")
+                if turn == 1 {
+                    see("Filming time-lapse")
+                    try check("filming")
+                    tap("Finish")
+                    see("You drew that")
+                    sleep(1)
+                    try check("finished-film")
+                    tap("Done")
+                    see("What will you trace next?")
+                    try check("paid-finished")
+                    tap("Close")
+                    tap("Done")
+                } else { tap("Back") }
+                see("Pictures")
+            }
+            app.buttons["myPhoto"].tap()
+            see("Your 3 free photos are used.")
+            try check("paid-photo")
+            app.buttons["buy"].tap()
+            XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 40))
+            tap("Back to pictures")
+            see("Pictures")
+            try check("pictures-open")
+            tap("Settings")
+            XCTAssertTrue(app.buttons["Manage subscription"].waitForExistence(timeout: 12))
+            try check("settings-plan")
+        }
+        bank.resetToDefaultState()
+        bank.clearTransactions()
+    }
+
+    private func audit(_ visit: ((String) throws -> Void) throws -> Void) throws {
         var found: [String] = [], all: [String] = []
-        try visitAll { screen in
+        try visit { screen in
             try app.performAccessibilityAudit { issue in
                 let line = "\(screen): \(issue.compactDescription) | \(issue.element?.label ?? "?") | \(issue.element.map { "\($0.elementType.rawValue) \($0.frame)" } ?? "")"
                 let contrast = issue.compactDescription.contains("Contrast failed") ? issue.element.flatMap { Self.contrast(in: $0.screenshot().image) } : nil
@@ -16,7 +70,7 @@ final class EveryScreenTests: HandsOnTests {
             }
         }
         let list = XCTAttachment(string: all.joined(separator: "\n"))
-        list.name = "step-accessibility"
+        list.name = "step-accessibility" + (all.contains { $0.hasPrefix("filming") } ? "-rarer" : "")
         list.lifetime = .keepAlways
         add(list)
         XCTAssertTrue(found.isEmpty, found.joined(separator: " ## "))

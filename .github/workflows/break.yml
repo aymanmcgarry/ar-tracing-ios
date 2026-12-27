@@ -1,0 +1,22 @@
+name: Break lines on a Mac
+# Breaks the app in one small place at a time and lists what no test notices. Started by hand, see tools/break-lines.py.
+on:
+  workflow_dispatch:
+    inputs:
+      files: { default: "Desk", description: "Files to break, without .swift, with spaces between" }
+      part: { default: "1/1", description: "Which part of the breaks, such as 1/2" }
+permissions:
+  contents: write
+concurrency: { group: mac, cancel-in-progress: false }
+jobs:
+  break:
+    runs-on: macos-15
+    timeout-minutes: 150
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app
+      FILES: ${{ inputs.files }}
+      PART: ${{ inputs.part }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen
+      - run: python3 -u tools/break-lines.py $FILES --part "$PART"

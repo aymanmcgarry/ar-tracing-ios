@@ -124,6 +124,19 @@ final class PlanTests: XCTestCase {
         try await check(isOpen: false, says: "$4.99 a month")
     }
 
+    /// The month runs out while they are in the middle of something. Apple says nothing at that moment, so the app has to look by itself.
+    func testItClosesByItselfWhenTheMonthIsOver() async throws {
+        bank.timeRate = .oneRenewalEveryThirtySeconds
+        let payment = try await subscribe()
+        try bank.disableAutoRenewForTransaction(identifier: payment.identifier)
+        try await wait("it ends") { if case .ends = desk.unlock.standing { true } else { false } }
+        guard case .ends(let end) = desk.unlock.standing else { return }
+        XCTAssertLessThan(end.timeIntervalSinceNow, 60, "the test store's short month")
+        while Date.now < end.addingTimeInterval(20), desk.unlock.isOpen { try await Task.sleep(for: .milliseconds(200)) }
+        XCTAssertGreaterThan(Date.now, end.addingTimeInterval(-1), "not before the day they paid for")
+        try await check(isOpen: false, says: "$4.99 a month")
+    }
+
     /// The words alone, with a day that never changes. This one needs no store, so it runs on every iOS version.
     func testTheWordsForEachStanding() throws {
         let day = try XCTUnwrap(Calendar(identifier: .gregorian).date(from: DateComponents(year: 2027, month: 1, day: 26, hour: 12)))

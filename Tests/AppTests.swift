@@ -1,4 +1,5 @@
 import AVFoundation
+import SwiftUI
 import XCTest
 @testable import OntoPaper
 
@@ -81,6 +82,53 @@ final class AppTests: XCTestCase {
         drafts.remove(work.id)
         XCTAssertTrue(drafts.cards.isEmpty)
         XCTAssertNil(drafts.open(work.id))
+    }
+
+    /// Opened, put away and opened again, days after it was started: nothing about a drawing may change on the way.
+    func testADrawingKeepsEverythingEachTimeItIsPutAway() throws {
+        let folder = URL.temporaryDirectory.appending(path: "drafts-\(UUID().uuidString)"), drafts = Drafts(folder: folder)
+        let id = UUID(), started = Date(timeIntervalSinceReferenceDate: 780_000_000)
+        let picture = try XCTUnwrap(PictureLoader.image(at: XCTUnwrap(Catalog.picture("amaryllis")).file))
+        let clip = drafts.folder(for: id).appending(path: "clip-1.mov")
+        try FileManager.default.createDirectory(at: drafts.folder(for: id), withIntermediateDirectories: true)
+        try Data("film".utf8).write(to: clip)
+        var work = Work(id: id, source: .picture("amaryllis"), title: "Amaryllis", original: picture, cutOut: nil,
+                        look: Look(style: .shading, detail: 0.2, removesBackground: false, isFlipped: true),
+                        placement: Placement(x: 0.3, y: 0.6, scale: 1.7, angle: 0.4), strength: 0.35, started: started, clips: [clip])
+        let small = UIGraphicsImageRenderer(size: CGSize(width: 10, height: 10)).image { $0.fill(CGRect(x: 0, y: 0, width: 5, height: 5)) }
+        XCTAssertTrue(drafts.save(work, preview: small))
+        for time in 1...3 {
+            work = try XCTUnwrap(drafts.open(id))
+            XCTAssertEqual(work.id, id)
+            XCTAssertEqual(work.source, .picture("amaryllis"))
+            XCTAssertEqual(work.title, "Amaryllis")
+            XCTAssertEqual(work.look, Look(style: .shading, detail: 0.2, removesBackground: false, isFlipped: true))
+            XCTAssertEqual(work.placement, Placement(x: 0.3, y: 0.6, scale: 1.7, angle: 0.4))
+            XCTAssertEqual(work.strength, 0.35)
+            XCTAssertEqual(work.started, started, "time \(time)")
+            XCTAssertEqual(work.clips.map(\.lastPathComponent), ["clip-1.mov"])
+            XCTAssertTrue(drafts.save(work, preview: nil))
+            XCTAssertEqual(drafts.cards.first?.started, started, "time \(time)")
+            XCTAssertNotNil(drafts.cards.first?.preview, "the small picture stays")
+        }
+        let later = Work(source: .picture("amaryllis"), title: "Later", original: picture, cutOut: nil)
+        XCTAssertTrue(drafts.save(later, preview: nil))
+        XCTAssertEqual(drafts.cards.map(\.title), ["Later", "Amaryllis"], "the last one they worked on comes first")
+        XCTAssertTrue(drafts.save(work, preview: nil))
+        XCTAssertEqual(drafts.cards.map(\.title), ["Amaryllis", "Later"])
+        try FileManager.default.removeItem(at: folder)
+    }
+
+    /// Twice the words need about twice the room, on a small phone and with large letters. A limit on the lines would stop that.
+    func testALongMessageShowsEveryWord() {
+        let words = "Saving is turned off for Onto Paper. You can allow it in iPhone Settings, under Photos, or use Share."
+        for size in [DynamicTypeSize.large, .accessibility3] {
+            func height(_ text: String) -> CGFloat {
+                UIHostingController(rootView: Bubble(words: text).dynamicTypeSize(size)).sizeThatFits(in: CGSize(width: 264, height: 5000)).height - 28
+            }
+            XCTAssertGreaterThan(height(words), height("Saving") * 2.5)
+            XCTAssertGreaterThan(height(words + " " + words), height(words) * 1.7)
+        }
     }
 
     /// Draws the sample paper as if the phone had moved, then checks that the move is found.
