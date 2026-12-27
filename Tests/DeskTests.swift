@@ -54,6 +54,18 @@ final class DeskTests: XCTestCase {
         XCTAssertTrue(work.base === work.original)
     }
 
+    /// Many pictures could be see-through but aren't. Only a see-through corner says that the background is gone.
+    func testAFullPictureThatCouldBeSeeThrough() throws {
+        func square(_ side: CGFloat) throws -> CGImage {
+            try XCTUnwrap(UIGraphicsImageRenderer(size: CGSize(width: 60, height: 60)).image { canvas in
+                UIColor.orange.setFill()
+                canvas.fill(CGRect(x: 30 - side / 2, y: 30 - side / 2, width: side, height: side))
+            }.cgImage)
+        }
+        XCTAssertFalse(try square(60).isCutOut)
+        XCTAssertTrue(try square(30).isCutOut)
+    }
+
     func testAPhotoThatCannotBeReadSaysSo() async {
         await desk.choose(photo: Data("not a photo".utf8))
         XCTAssertNil(desk.work)
@@ -180,6 +192,10 @@ final class DeskTests: XCTestCase {
         let answer = await payPatiently(desk.unlock)
         XCTAssertEqual(answer, .opened)
         try await finishADrawing()
+        desk.lockedBy = .settings
+        desk.unlockClosed()
+        XCTAssertEqual(desk.screen, .finished)
+        XCTAssertNil(desk.note, "Settings says it by itself")
         desk.lockedBy = .finished
         desk.unlockClosed()
         XCTAssertEqual(desk.screen, .finished, "after paying they stay with their drawing")
@@ -188,7 +204,19 @@ final class DeskTests: XCTestCase {
         desk.unlockClosed()
         XCTAssertEqual(desk.screen, .look, "after paying they carry on with the picture they picked")
         leaves("they have the plan")
+        desk.lockedBy = .photo
+        desk.unlockClosed()
+        XCTAssertEqual(desk.screen, .pictures, "no picture was picked, so there is nothing to carry on with")
         bank.clearTransactions()
+    }
+
+    /// Two screens in quick succession: the second one gets its full moment too.
+    func testAQuickSecondScreenGetsItsMoment() async throws {
+        desk.leaveWelcome()
+        try await Task.sleep(for: .milliseconds(250))
+        desk.backToPictures()
+        try await Task.sleep(for: .milliseconds(230))
+        XCTAssertTrue(desk.isTurning)
     }
 
     /// A second tap right after a screen changed does nothing. That must be over before a person has read the new screen.
@@ -252,7 +280,9 @@ final class DeskTests: XCTestCase {
         XCTAssertFalse(desk.camera.isWatchingHand)
         desk.lock()
         XCTAssertTrue(desk.camera.isWatchingHand)
+        desk.hand(.left)
         desk.switchLiftToLook(false)
+        XCTAssertFalse(desk.isLooking, "the guide is back at once")
         XCTAssertFalse(desk.camera.isWatchingHand)
         desk.hand(.left)
         XCTAssertFalse(desk.isLooking, "switched off")
@@ -365,6 +395,10 @@ final class DeskTests: XCTestCase {
         desk.say("That drawing couldn’t be opened.")
         try await Task.sleep(for: .seconds(3))
         XCTAssertEqual(desk.note, "That drawing couldn’t be opened.", "the clock of the first message doesn't count for the second")
+        // This one takes longer to read, so it stays longer than the usual four seconds.
+        desk.say("The time-lapse stopped because your iPhone is full. You can keep drawing.")
+        try await Task.sleep(for: .seconds(4.6))
+        XCTAssertNotNil(desk.note)
         let end = Date.now + 4
         while desk.note != nil, Date.now < end { try await Task.sleep(for: .milliseconds(100)) }
         XCTAssertNil(desk.note)
@@ -438,6 +472,7 @@ final class DeskTests: XCTestCase {
         try await wait("the page was looked at") { desk.lastGoodFrame != nil }
         desk.camera.pretend.nudge()
         try await Task.sleep(for: .seconds(1))
+        desk.hand(.left)
         await desk.checkForMove(turned: 2)
         XCTAssertEqual(desk.tracing, .moved)
         XCTAssertFalse(desk.isLooking)
@@ -481,6 +516,7 @@ final class DeskTests: XCTestCase {
         let first = desk.lastGoodFrame, began = Date.now
         try await wait("and again") { desk.lastGoodFrame !== first }
         XCTAssertLessThan(Date.now.timeIntervalSince(began), 8)
+        XCTAssertGreaterThan(Date.now.timeIntervalSince(began), 3, "all the time would warm the phone for nothing")
     }
 
     /// Opened from Keep going, looked at, and closed without a tap on Lock: it is still a started drawing.
@@ -511,6 +547,7 @@ final class DeskTests: XCTestCase {
         await desk.lineUp()
         XCTAssertEqual(desk.tracing, .locked)
         XCTAssertTrue(desk.isRecording)
+        XCTAssertTrue(desk.camera.isWatchingHand, "everything goes on as before")
         let (a, b, x, y) = (1.22 * cos(0.03), 1.22 * sin(0.03), Double(paper.width) / 2, Double(paper.height) / 2)
         let knock = Similarity(a: a, b: b, tx: x + 34 - a * x + b * y, ty: y + 22 - b * x - a * y)
         let wanted = before.moved(by: knock.onScreen(screen, frame: CGSize(width: paper.width, height: paper.height)), in: screen)
@@ -555,6 +592,35 @@ final class DeskTests: XCTestCase {
         XCTAssertEqual(desk.tracing, .locked)
         XCTAssertEqual(desk.camera.status, .live)
         desk.leaveTrace()
+    }
+
+    /// Out and in again before the camera had time to stop.
+    func testAwayForABlink() async throws {
+        desk.choices.makesTimeLapse = true
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        try await wait("the page was looked at") { desk.lastGoodFrame != nil }
+        desk.wentAway()
+        desk.cameBack()
+        try await wait("it films again") { desk.isRecording }
+        try await Task.sleep(for: .seconds(1))
+        XCTAssertEqual(desk.camera.status, .live)
+        XCTAssertEqual(desk.tracing, .locked)
+        desk.leaveTrace()
+    }
+
+    /// The camera shows nothing at that moment. Then only the turn of the phone counts.
+    func testAKnockWithoutAPicture() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        for (turned, wanted) in [(0.5, Desk.Tracing.locked), (1.5, .moved)] {
+            try await openCamera()
+            desk.lock()
+            try await wait("the page was looked at") { desk.lastGoodFrame != nil }
+            desk.camera.turnOff()
+            await desk.checkForMove(turned: turned)
+            XCTAssertEqual(desk.tracing, wanted)
+        }
     }
 
     /// The phone was picked up for the call.
@@ -648,11 +714,23 @@ final class DeskTests: XCTestCase {
 
     /// The small picture under Keep going is small, and mirrored when the guide is.
     func testTheSmallPictureLooksLikeTheGuide() async throws {
+        func left(of picture: CGImage) throws -> Double {
+            let side = 100
+            var cover = [UInt8](repeating: 0, count: side * side)
+            let canvas = try XCTUnwrap(CGContext(data: &cover, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side,
+                                                 space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.alphaOnly.rawValue))
+            canvas.draw(picture, in: CGRect(x: 0, y: 0, width: side, height: side))
+            let all = cover.reduce(0) { $0 + Double($1) }
+            XCTAssertGreaterThan(all, 0, "not empty")
+            return cover.enumerated().filter { $0.offset % side < side / 2 }.reduce(0) { $0 + Double($1.element) } / all
+        }
+        var guide = 0.0
         func lefts(isFlipped: Bool) async throws -> Double {
             desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
             let work = try XCTUnwrap(desk.work)
             work.look.isFlipped = isFlipped
             await work.redraw()
+            guide = try left(of: XCTUnwrap(work.guide?.image.cgImage))
             try await openCamera()
             desk.lock()
             let small = try XCTUnwrap(desk.drafts.cards.first?.preview?.cgImage)
@@ -668,17 +746,11 @@ final class DeskTests: XCTestCase {
             XCTAssertGreaterThan(Double(one[1]) / Double(max(one[3], 1)), 0.08, "lines are drawn in ink")
             desk.leaveTrace()
             desk.drafts.remove(work.id)
-            let side = 100
-            var cover = [UInt8](repeating: 0, count: side * side)
-            let canvas = try XCTUnwrap(CGContext(data: &cover, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side,
-                                                 space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.alphaOnly.rawValue))
-            canvas.draw(small, in: CGRect(x: 0, y: 0, width: side, height: side))
-            let all = cover.reduce(0) { $0 + Double($1) }
-            XCTAssertGreaterThan(all, 0, "not empty")
-            return cover.enumerated().filter { $0.offset % side < side / 2 }.reduce(0) { $0 + Double($1.element) } / all
+            return try left(of: small)
         }
         let usual = try await lefts(isFlipped: false), mirrored = try await lefts(isFlipped: true)
         XCTAssertGreaterThan(abs(usual - 0.5), 0.01, "a picture with two different halves")
+        XCTAssertEqual(usual, guide, accuracy: 0.005)
         XCTAssertEqual(mirrored, 1 - usual, accuracy: 0.005)
     }
 }

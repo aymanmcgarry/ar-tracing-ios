@@ -61,6 +61,7 @@ final class Desk {
     @ObservationIgnored private var chosenMeanwhile: Picture?
     /// Counts how often the camera was asked for, so that a late goodbye doesn't switch off a new visit.
     @ObservationIgnored private var visits = 0
+    @ObservationIgnored private var isAway = false
 
     init(store: UserDefaults = .standard, drafts: Drafts? = nil) {
         if Facts.isTest("-freshStart") {
@@ -262,7 +263,6 @@ final class Desk {
         camera.freeze(false)
         motion.stop()
         frameKeeper?.cancel()
-        frameKeeper = nil
         camera.watchHand(nil)
         endLook()
     }
@@ -430,6 +430,7 @@ final class Desk {
 
     func wentAway() {
         guard screen == .trace else { return }
+        isAway = true
         motion.stop()
         frameKeeper?.cancel()
         if let work, hasBegun { drafts.save(work, preview: nil) }
@@ -440,10 +441,12 @@ final class Desk {
         if screen == .cameraOff {
             Task { if await PaperCamera.mayLook() { openCamera() } }
         }
-        guard screen == .trace, camera.status == .off else { return }
+        // Someone can be back before the camera has stopped, so this doesn't ask whether it is off.
+        guard screen == .trace, isAway else { return }
+        isAway = false
         visits += 1
         Task {
-            await camera.turnOn()
+            if camera.status != .live { await camera.turnOn() }
             guard tracing == .locked else { camera.freeze(false); return }
             // The phone was very likely picked up in the meantime.
             if lastGoodFrame == nil { withAnimation { tracing = .moved }; return }

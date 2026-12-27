@@ -33,6 +33,15 @@ keepers = {
 # Breaks no test can notice, or that nobody would. Looked at one by one. The first word is the file, the rest is part of the line.
 accepted = """
 Desk withAnimation(.smooth(duration: | how fast screens fade
+Desk Facts.isTest("-freshStart") | the screen tests open the app again and find everything
+Desk Task.sleep(for: .seconds(0.4)) | how long a double tap can take
+Desk motion.stop() | needs a real motion sensor
+Desk checkForMove(turned: 90) | any large turn
+Desk compressionQuality: | how sharp a photo is kept
+Desk min(1, 360 | how large a small picture is
+Desk var corner | the edge of a corner's color
+Desk canvas.clear( | the edge of a corner's color
+Desk corner[3] < 10 | the edge of a corner's color
 Desk UIAccessibility.post( | needs VoiceOver to be on
 Desk visits += 1 | only has to change
 Desk FeedbackGenerator( | the simulator doesn't shake
