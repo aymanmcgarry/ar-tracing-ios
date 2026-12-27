@@ -213,7 +213,9 @@ def main():
         print(f"build {turn + 1}: {len(wrong)} errors, {dropped} breaks dropped", flush=True)
         if not dropped: sys.exit("\n".join(map(str, wrong)))
     if build.returncode: sys.exit(build.stdout[-3000:])
-    phones = [subprocess.check_output(["xcrun", "simctl", "create", f"b{n}", "iPhone 17", "com.apple.CoreSimulator.SimRuntime.iOS-26-2"], text=True).strip() for n in range(2)]
+    # The screen tests pay in Apple's test store, which stops answering when two phones share this Mac.
+    quick = not any("UITests" in test for name in words for test in keepers[name])
+    phones = [subprocess.check_output(["xcrun", "simctl", "create", f"b{n}", "iPhone 17", "com.apple.CoreSimulator.SimRuntime.iOS-26-2"], text=True).strip() for n in range(2 if quick else 1)]
     app = next(made.glob("Build/Products/*simulator/OntoPaper.app"))
     for phone in phones:
         subprocess.run(["xcrun", "simctl", "bootstatus", phone, "-b"], stdout=subprocess.DEVNULL)
@@ -229,7 +231,7 @@ def main():
         # The first failure is enough, so nothing after it has to run.
         for line in job.stdout:
             last = line.strip() or last
-            hit = re.search(r"NOTICED (.*)", line) or re.search(r" error: (-\[.*)", line) or re.search(r"(Restarting after .*)", line)
+            hit = re.search(r"NOTICED (.*)", line) or re.search(r"(\w+\.swift:\d+: error: -\[.*)", line) or re.search(r"(Restarting after .*)", line)
             if hit: trouble = hit[1].strip(); job.terminate(); break
         job.stdout.close()
         code = job.wait()
@@ -244,7 +246,10 @@ def main():
     for name in words:
         for phone in phones:
             # The first try also wakes Apple's test store.
-            trouble = test(phone, -1, keepers[name]) and test(phone, -1, keepers[name])
+            for _ in range(4):
+                trouble = test(phone, -1, keepers[name])
+                if not trouble: break
+                print(f"{name}, unbroken, once more: {trouble}", flush=True)
             if trouble: sys.exit(f"{name}: the unbroken app fails, so nothing can be learned: {trouble}")
     print("the unbroken app passes", flush=True)
     free = list(phones)
@@ -253,7 +258,7 @@ def main():
         try:
             trouble = test(phone, one["id"], keepers[one["name"]])
             # On a busy Mac a test can fail by itself. Only the same failure twice counts, or everything runs once more.
-            name = re.match(r"-\[(\w+)\.(\w+) (\w+)\]", trouble or "")
+            name = re.search(r"-\[(\w+)\.(\w+) (\w+)\]", trouble or "")
             if trouble and not (name and test(phone, one["id"], ["/".join(name.groups())])): trouble = test(phone, one["id"], keepers[one["name"]])
             return one, trouble
         finally: free.append(phone)
