@@ -121,7 +121,9 @@ def breaks(name, lines):
         call = r"(?:_ = )?(?:try\?? |await )*[a-zA-Z_][\w.?!]*(?:\[[^\]]*\])?(?:\([^{}]*\)|\s[-+*]?= [^{}]+)"
         if not in_init and re.fullmatch(call, clean.strip()) and clean.count("(") == clean.count(")") and not following.startswith((".", "&&", "||", "?", ":")) and not re.match(r"(let|var|return|throw|super)\b", bare):
             start = len(line) - len(line.lstrip())
-            spots.add((start, len(line.rstrip()), "left out"))
+            # A constant without a value yet needs this line.
+            name = clean.strip().split(" = ")[0]
+            if not any(re.search(rf"\blet (\w+: [^=]+, )?{re.escape(name)}: [^=]+$", other) for other in lines): spots.add((start, len(line.rstrip()), "left out"))
         short = re.search(r"\{ (" + call + r") \}$", clean)
         if short and not re.search(r"->|: \w+ \{|=|\bin\b", clean[:short.start()]) and "func " in clean:
             spots.add((short.start(1), short.end(1), "left out"))
@@ -203,6 +205,11 @@ def main():
         for file, number, reason in wrong:
             for one in found:
                 if str(one["file"]) == file and one["line"] + 1 == int(number) and not one.get("bad"): one["bad"] = reason; dropped += 1
+        # The compiler can point at a later line than the one that caused it.
+        if not dropped:
+            for file, number, reason in wrong:
+                for one in found:
+                    if str(one["file"]) == file and 0 < int(number) - one["line"] - 1 < 6 and not one.get("bad"): one["bad"] = reason; dropped += 1
         print(f"build {turn + 1}: {len(wrong)} errors, {dropped} breaks dropped", flush=True)
         if not dropped: sys.exit("\n".join(map(str, wrong)))
     if build.returncode: sys.exit(build.stdout[-3000:])
