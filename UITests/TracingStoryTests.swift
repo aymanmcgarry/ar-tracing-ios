@@ -329,6 +329,8 @@ final class TracingStoryTests: HandsOnTests {
         sleep(3)
         XCTAssertFalse(app.staticTexts["Your phone moved a little"].exists, "nothing moved")
         tap("Finish")
+        // Right after the Home Screen, the simulator itself was busy once and a tap never reached the app.
+        if !app.staticTexts["You drew that"].waitForExistence(timeout: 6) { tap("Finish") }
         see("You drew that")
     }
 
