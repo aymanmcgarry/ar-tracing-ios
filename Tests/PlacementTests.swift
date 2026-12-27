@@ -47,6 +47,36 @@ final class PlacementTests: XCTestCase {
         XCTAssertEqual(seen.y, moved.y * zoom + offset.y, accuracy: 1e-6)
     }
 
+    /// The part of the frame that hangs over the top and bottom counts too.
+    func testGuideFollowsThePaperOnAWideScreen() {
+        let wide = CGSize(width: 900, height: 700), frame = CGSize(width: 720, height: 960), zoom = 900.0 / 720
+        let change = Similarity(a: cos(0.1), b: sin(0.1), tx: 25, ty: 14), spot = CGPoint(x: 300, y: 410), moved = change.apply(spot)
+        let top = (700 - 960 * zoom) / 2
+        let seen = change.onScreen(wide, frame: frame).apply(CGPoint(x: spot.x * zoom, y: spot.y * zoom + top))
+        XCTAssertEqual(seen.x, moved.x * zoom, accuracy: 1e-6)
+        XCTAssertEqual(seen.y, moved.y * zoom + top, accuracy: 1e-6)
+    }
+
+    /// A turn around the middle of the page moves nothing there.
+    func testShiftIsMeasuredInTheMiddle() {
+        let (a, b) = (cos(0.3), sin(0.3))
+        let turn = Similarity(a: a, b: b, tx: 360 - a * 360 + b * 480, ty: 480 - b * 360 - a * 480)
+        XCTAssertEqual(turn.shift(in: CGSize(width: 720, height: 960)), 0, accuracy: 1e-9)
+    }
+
+    /// A new picture starts in the middle and a little above it, where the hand doesn't cover it.
+    func testANewPictureStartsInTheMiddle() {
+        XCTAssertEqual(Placement().center(in: CGSize(width: 400, height: 800)), CGPoint(x: 200, y: 320))
+        XCTAssertEqual(Placement().angle, 0)
+    }
+
+    func testNothingShrinksOrGrowsOutOfReach() {
+        func scale(after change: Double) -> Double { Placement().moved(by: Similarity(a: change), in: screen).scale }
+        XCTAssertEqual(scale(after: 1), 1, accuracy: 1e-9)
+        XCTAssertEqual(scale(after: 0.01), 0.15, accuracy: 1e-9)
+        XCTAssertEqual(scale(after: 50), 6, accuracy: 1e-9)
+    }
+
     func testPictureKeepsItsShapeAndFits() {
         for picture in [CGSize(width: 1200, height: 300), CGSize(width: 300, height: 1200)] {
             let size = Placement().size(of: picture, in: screen)

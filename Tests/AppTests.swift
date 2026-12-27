@@ -191,6 +191,20 @@ final class AppTests: XCTestCase {
         XCTAssertEqual(TimeLapse.minutesOfDrawing(in: both), 2)
     }
 
+    /// The iPhone's frames are far larger. The film keeps their shape and stays small enough to send.
+    func testALargeFrameMakesASmallerFilmInANewFolder() async throws {
+        var pixels: CVPixelBuffer?
+        CVPixelBufferCreate(nil, 2160, 2880, kCVPixelFormatType_32BGRA, [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &pixels)
+        let place = URL.temporaryDirectory.appending(path: "new-\(UUID().uuidString)")
+        let film = TimeLapse(file: place.appending(path: "clip.mov")) { XCTFail("recording stopped") }
+        film.add(try XCTUnwrap(pixels))
+        let made = await film.finish(), file = try XCTUnwrap(made)
+        let track = try await AVURLAsset(url: file).loadTracks(withMediaType: .video).first
+        let size = try await XCTUnwrap(track).load(.naturalSize)
+        XCTAssertEqual(size, CGSize(width: 1080, height: 1440))
+        try? FileManager.default.removeItem(at: place)
+    }
+
     /// The film of an hour runs for a minute. The finished page tells both.
     func testTheFinishedPageTellsHowLongTheyDrew() {
         func lines(_ film: Double) -> [String] {

@@ -147,6 +147,10 @@ final class HardDayTests: XCTestCase {
         var thai = Calendar(identifier: .buddhist)
         thai.timeZone = texas.timeZone
         XCTAssertEqual(age(try day(2026, 12, 31, 23), try day(2027, 1, 1, 1), thai), "Started yesterday")
+        XCTAssertEqual(age(try day(2026, 6, 2, 23, 30), try day(2026, 6, 8, 12), texas), "Started June 2", "the day where they are, not in Greenwich")
+        var saudi = Calendar(identifier: .islamicUmmAlQura)
+        saudi.timeZone = texas.timeZone
+        XCTAssertFalse(age(try day(2026, 6, 2, 12), try day(2026, 6, 8, 12), saudi).contains("June"), "their own calendar")
         // Flying west can put the start of a drawing in tomorrow.
         XCTAssertEqual(age(try day(2026, 6, 2, 0, 30), try day(2026, 6, 1, 23), texas), "Started today")
     }

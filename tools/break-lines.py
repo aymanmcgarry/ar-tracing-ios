@@ -49,6 +49,19 @@ Desk endBackgroundTask(hold) | needs a real iPhone
 Desk Task.sleep(for: .seconds(1)) | how soon it looks at the page, 1 second or 2
 Desk Task.sleep(for: .milliseconds(300)) | needs a real motion sensor
 Desk bitmapInfo: | the edge of a corner's color
+Unlock await old.finish() | only iOS 27 hands out an old month, the screen tests buy again there
+Unlock Status.updates | Apple's other news arrives as well
+Unlock looking = mine | two looks at the very same moment
+Unlock alarm?.cancel() | a second alarm only looks once more
+Unlock end.timeIntervalSinceNow | how soon after the end it looks
+Unlock for wait in | how long it waits for a slow App Store
+Unlock Task.sleep(for: .seconds(wait)) | how long it waits for a slow App Store
+Unlock if isOpen { break } | how long it waits for a slow App Store
+Unlock AppStore.sync() | asks for a real Apple account
+Drafts compressionQuality: | how sharp a photo is kept
+Placement from.count > 1 | one point or two, the next line catches it
+TimeLapse expectsMediaDataInRealTime | a hint to Apple's film writer
+TimeLapse markAsFinished() | Apple's film writer does it when it closes
 Desk DrawingSaver( | the screen tests save to Photos
 """
 accepted = [(row.split(" ", 1)[0], row.split(" ", 1)[1].split(" | ")[0]) for row in accepted.strip().splitlines()]

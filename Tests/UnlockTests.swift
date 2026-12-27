@@ -95,6 +95,30 @@ final class UnlockTests: XCTestCase {
         try await wait("a refund locks it again") { !unlock.isOpen }
     }
 
+    /// The app was just opened. Nobody has to visit a page with a price first.
+    func testThePriceComesByItself() async throws {
+        let fresh = Unlock()
+        let watching = Task { await fresh.keepWatch() }
+        defer { watching.cancel() }
+        try await wait("the price") { fresh.offer != nil }
+    }
+
+    /// Apple's news can come late or never. Paying opens the plan without it, and it closes by itself on the day.
+    func testItWorksWithoutNewsFromApple() async throws {
+        watch?.cancel()
+        bank.timeRate = .oneRenewalEveryThirtySeconds
+        let quiet = Unlock()
+        let answer = await payPatiently(quiet)
+        XCTAssertEqual(answer, .opened)
+        var waiting = 0
+        for await _ in Transaction.unfinished { waiting += 1 }
+        XCTAssertEqual(waiting, 0, "a payment that isn't put away comes back at every start")
+        try bank.disableAutoRenewForTransaction(identifier: await bank.firstPayment().identifier)
+        let end = Date.now + 75
+        while quiet.isOpen, Date.now < end { try await Task.sleep(for: .milliseconds(200)) }
+        XCTAssertFalse(quiet.isOpen, "the month is over")
+    }
+
     func testRestoreOnANewPhone() async throws {
         let nothing = await unlock.restore()
         XCTAssertFalse(nothing)
