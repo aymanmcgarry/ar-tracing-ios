@@ -51,7 +51,7 @@ final class Desk {
     private(set) var note: String?
 
     @ObservationIgnored let motion = MotionWatcher()
-    @ObservationIgnored private var lastGoodFrame: CGImage?
+    @ObservationIgnored private(set) var lastGoodFrame: CGImage?
     @ObservationIgnored private var frameKeeper: Task<Void, Never>?
     @ObservationIgnored private var lookTimer: Task<Void, Never>?
     @ObservationIgnored private var noteTimer: Task<Void, Never>?

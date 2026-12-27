@@ -11,7 +11,7 @@ concurrency: { group: mac, cancel-in-progress: false }
 jobs:
   break:
     runs-on: macos-15
-    timeout-minutes: 150
+    timeout-minutes: 200
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app
       FILES: ${{ inputs.files }}

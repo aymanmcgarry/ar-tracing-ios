@@ -17,7 +17,7 @@ story = lambda *names: ["OntoPaperUITests/TracingStoryTests/" + name for name in
 plan = unit("PlanTests", "UnlockTests")
 settings = story("testSettingsAndLockedPicture", "testAFailedCardClosesThePlan", "testACancelledPlanSaysUntilWhen", "testTheOtherButtons")
 keepers = {
-    "Desk": unit("DeskTests", "PlanTests/testWhenTheMonthIsNotPaid", "PlanTests/testWhileItRenews"),
+    "Desk": unit("DeskTests", "PlanTests/testWhenTheMonthIsNotPaid", "PlanTests/testWhileItRenews", "AppTests/testTheFinishedPageTellsHowLongTheyDrew"),
     "Unlock": plan,
     "Drafts": unit("AppTests", "HardDayTests", "DeskTests"),
     "PhotoAllowance": unit("AppTests", "DeskTests"),
@@ -199,7 +199,7 @@ def main():
         job.stdout.close()
         code = job.wait()
         clock.cancel()
-        return trouble or (None if code == 0 else f"ended with {code}: {last[:200]}")
+        return trouble and trouble[:160] or (None if code == 0 else f"ended with {code}: {last[:200]}")
 
     good = [one for one in found if not one.get("bad")]
     mine = good[part[0] - 1::part[1]]
@@ -215,7 +215,12 @@ def main():
     free = list(phones)
     def one_break(one):
         phone = free.pop()
-        try: return one, test(phone, one["id"], keepers[one["name"]])
+        try:
+            trouble = test(phone, one["id"], keepers[one["name"]])
+            # On a busy Mac a test can fail by itself. Only the same failure twice counts, or everything runs once more.
+            name = re.match(r"-\[(\w+)\.(\w+) (\w+)\]", trouble or "")
+            if trouble and not (name and test(phone, one["id"], ["/".join(name.groups())])): trouble = test(phone, one["id"], keepers[one["name"]])
+            return one, trouble
         finally: free.append(phone)
     missed = []
     with concurrent.futures.ThreadPoolExecutor(len(phones)) as crew:

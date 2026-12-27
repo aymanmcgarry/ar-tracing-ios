@@ -188,6 +188,8 @@ final class DeskTests: XCTestCase {
         try await finishADrawing()
         XCTAssertTrue(desk.isTurning)
         let began = Date.now
+        try await Task.sleep(for: .milliseconds(200))
+        XCTAssertTrue(desk.isTurning, "long enough for a double tap")
         try await wait("taps count again") { !desk.isTurning }
         XCTAssertLessThan(Date.now.timeIntervalSince(began), 1.5)
     }
@@ -266,7 +268,7 @@ final class DeskTests: XCTestCase {
         desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
         try await openCamera()
         desk.lock()
-        try await Task.sleep(for: .seconds(3))
+        try await wait("the page was looked at") { desk.lastGoodFrame != nil }
         desk.motion.pretendKnock()
         desk.camera.pretend.nudge()
         try await Task.sleep(for: .seconds(7))
@@ -312,6 +314,7 @@ final class DeskTests: XCTestCase {
         desk.choices.guideColor = .blue
         desk.choices.makesTimeLapse = true
         desk.leaveWelcome()
+        XCTAssertEqual(desk.screen, .pictures)
         let later = freshDesk()
         XCTAssertEqual(later.choices.guideColor, .blue)
         XCTAssertTrue(later.choices.makesTimeLapse)
@@ -327,7 +330,264 @@ final class DeskTests: XCTestCase {
         desk.choices.makesTimeLapse = true
         desk.lock()
         XCTAssertTrue(desk.isRecording)
+        desk.liftLock()
+        XCTAssertFalse(desk.isRecording, "moving the picture isn't drawing")
+        desk.lock()
+        XCTAssertTrue(desk.isRecording)
         desk.leaveTrace()
         XCTAssertFalse(desk.isRecording)
+    }
+
+    // MARK: What the line breaker found untested
+
+    func testAMessageStaysLongEnoughAndGoesAway() async throws {
+        desk.say("Everything is open. Thank you.")
+        XCTAssertEqual(desk.note, "Everything is open. Thank you.")
+        try await Task.sleep(for: .seconds(2))
+        desk.say("That drawing couldn’t be opened.")
+        try await Task.sleep(for: .seconds(3))
+        XCTAssertEqual(desk.note, "That drawing couldn’t be opened.", "the clock of the first message doesn't count for the second")
+        let end = Date.now + 4
+        while desk.note != nil, Date.now < end { try await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertNil(desk.note)
+    }
+
+    func testAPhotoWithASubjectLosesItsBackground() async throws {
+        let car = try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "toy-car", withExtension: "png")))
+        let choosing = Task { await desk.choose(photo: car) }
+        try await wait("it says that it is working") { desk.isLoadingPhoto }
+        await choosing.value
+        XCTAssertFalse(desk.isLoadingPhoto)
+        let work = try XCTUnwrap(desk.work)
+        XCTAssertNotNil(work.cutOut)
+        XCTAssertTrue(work.look.removesBackground)
+        XCTAssertEqual(work.title, "My photo")
+    }
+
+    /// The first time there is a page about resting the phone. Later it is left out.
+    func testTheWayToTheCameraAndBack() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        desk.putOnPaper()
+        XCTAssertEqual(desk.screen, .stand)
+        desk.backToLook()
+        XCTAssertEqual(desk.screen, .look)
+        desk.putOnPaper()
+        try await openCamera()
+        XCTAssertEqual(desk.screen, .trace)
+        desk.leaveTrace()
+        XCTAssertEqual(desk.screen, .look, "nothing was drawn yet, so it goes back one step")
+        XCTAssertEqual(desk.camera.status, .off)
+        XCTAssertTrue(desk.drafts.cards.isEmpty)
+        desk.putOnPaper()
+        XCTAssertEqual(desk.screen, .trace)
+        try await wait("the camera starts") { desk.camera.status == .live }
+    }
+
+    /// Only what was locked over paper waits under Keep going, also when another drawing was locked before.
+    func testLookingAtAnotherPictureLeavesNoDrawingBehind() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        desk.work?.strength = 0.3
+        desk.leaveTrace()
+        XCTAssertNil(desk.work)
+        XCTAssertEqual(desk.drafts.cards.count, 1)
+        XCTAssertEqual(desk.drafts.open(try XCTUnwrap(desk.drafts.cards.first).id)?.strength, 0.3, "changes made while drawing are kept")
+        desk.choose(try XCTUnwrap(Catalog.all.last { $0.free }))
+        try await openCamera()
+        desk.leaveTrace()
+        XCTAssertEqual(desk.screen, .look)
+        XCTAssertEqual(desk.drafts.cards.map(\.title), ["Amaryllis"])
+    }
+
+    func testADrawingThatIsGoneSaysSo() {
+        desk.resume(UUID())
+        XCTAssertEqual(desk.note, "That drawing couldn’t be opened.")
+        XCTAssertNil(desk.work)
+        XCTAssertNotEqual(desk.screen, .trace)
+    }
+
+    private func bump() async throws {
+        try await wait("the page was looked at") { desk.lastGoodFrame != nil }
+        desk.camera.pretend.nudge()
+        try await Task.sleep(for: .seconds(1))
+        await desk.checkForMove(turned: 2)
+        XCTAssertEqual(desk.tracing, .moved)
+        XCTAssertFalse(desk.isLooking)
+    }
+
+    /// The pretend knock moves, turns and enlarges the paper by known amounts. The guide has to follow all of it.
+    func testLineUpPutsTheGuideWhereThePaperWent() async throws {
+        let screen = CGSize(width: 390, height: 844)
+        desk.choices.makesTimeLapse = true
+        desk.onScreen(screen)
+        desk.onScreen(.zero)
+        desk.onScreen(CGSize(width: 390, height: 0))
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        let paper = try XCTUnwrap(desk.camera.pretend.picture), before = try XCTUnwrap(desk.work).placement
+        desk.lock()
+        try await bump()
+        await desk.lineUp()
+        XCTAssertEqual(desk.tracing, .locked)
+        XCTAssertTrue(desk.isRecording)
+        let (a, b, x, y) = (1.22 * cos(0.03), 1.22 * sin(0.03), Double(paper.width) / 2, Double(paper.height) / 2)
+        let knock = Similarity(a: a, b: b, tx: x + 34 - a * x + b * y, ty: y + 22 - b * x - a * y)
+        let wanted = before.moved(by: knock.onScreen(screen, frame: CGSize(width: paper.width, height: paper.height)), in: screen)
+        let work = try XCTUnwrap(desk.work)
+        XCTAssertEqual(work.placement.x, wanted.x, accuracy: 0.02)
+        XCTAssertEqual(work.placement.y, wanted.y, accuracy: 0.02)
+        XCTAssertEqual(work.placement.scale, wanted.scale, accuracy: 0.03)
+        XCTAssertEqual(work.placement.angle, wanted.angle, accuracy: 0.01)
+        XCTAssertEqual(desk.drafts.open(work.id)?.placement, work.placement, "kept for later")
+        desk.leaveTrace()
+    }
+
+    func testDraggingInsteadOfLineUp() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        desk.dragInstead(because: "The page couldn’t be matched. Drag the picture back into place.")
+        XCTAssertEqual(desk.tracing, .placing)
+        XCTAssertEqual(desk.note, "The page couldn’t be matched. Drag the picture back into place.")
+    }
+
+    private func goAway() async throws {
+        desk.wentAway()
+        XCTAssertFalse(desk.isRecording)
+        try await wait("the camera rests") { desk.camera.status == .off }
+    }
+
+    /// A call comes in and nobody touches the phone.
+    func testComingBackGoesOnWhereItWas() async throws {
+        desk.choices.makesTimeLapse = true
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        try await goAway()
+        desk.cameBack()
+        try await wait("the camera starts") { desk.camera.status == .live }
+        XCTAssertEqual(desk.tracing, .placing)
+        desk.lock()
+        try await wait("the page was looked at") { desk.lastGoodFrame != nil }
+        try await goAway()
+        desk.cameBack()
+        try await wait("it films again") { desk.isRecording }
+        XCTAssertEqual(desk.tracing, .locked)
+        XCTAssertEqual(desk.camera.status, .live)
+        desk.leaveTrace()
+    }
+
+    /// The phone was picked up for the call.
+    func testComingBackNoticesThatThePhoneMoved() async throws {
+        desk.choices.makesTimeLapse = true
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        try await wait("the page was looked at") { desk.lastGoodFrame != nil }
+        try await goAway()
+        desk.camera.pretend.nudge()
+        desk.cameBack()
+        try await wait("it says so") { desk.tracing == .moved }
+        XCTAssertFalse(desk.isRecording, "nothing is filmed until the guide is back in place")
+        desk.leaveTrace()
+    }
+
+    /// Gone again before the page was ever looked at. Then the app can't know, so it asks.
+    func testComingBackWithoutAnythingToCompare() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        try await goAway()
+        XCTAssertNil(desk.lastGoodFrame)
+        desk.cameBack()
+        try await wait("it asks") { desk.tracing == .moved }
+    }
+
+    /// Coming back to any other screen leaves the camera alone.
+    func testComingBackToThePictures() async throws {
+        desk.leaveWelcome()
+        desk.wentAway()
+        desk.cameBack()
+        try await Task.sleep(for: .seconds(1))
+        XCTAssertEqual(desk.screen, .pictures)
+        XCTAssertEqual(desk.camera.status, .off)
+    }
+
+    /// Drawn on two evenings: one film of both, and the page at the end.
+    func testTwoSittingsMakeOneFilm() async throws {
+        desk.choices.makesTimeLapse = true
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        let id = try XCTUnwrap(desk.work).id
+        try await openCamera()
+        desk.lock()
+        try await Task.sleep(for: .seconds(2.5))
+        desk.leaveTrace()
+        try await wait("the first evening is kept") { desk.drafts.open(id)?.clips.count == 1 }
+        desk.resume(id)
+        try await wait("the camera starts") { desk.camera.status == .live }
+        desk.lock()
+        try await Task.sleep(for: .seconds(2.5))
+        let finishing = Task { await desk.finish() }
+        while !desk.isFinishing { await Task.yield() }
+        await desk.finish()
+        XCTAssertTrue(desk.isFinishing, "a second tap changes nothing")
+        await finishing.value
+        XCTAssertFalse(desk.isFinishing)
+        XCTAssertFalse(desk.isRecording)
+        XCTAssertEqual(desk.camera.status, .off)
+        XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
+        XCTAssertEqual(desk.drafts.open(id)?.clips.count, 2)
+        let drawing = try XCTUnwrap(desk.drawing)
+        XCTAssertEqual(drawing.film?.lastPathComponent, "film.mov")
+        XCTAssertEqual(drawing.filmSeconds, 4.0 / 30, accuracy: 0.07)
+
+        desk.keepDrawing()
+        XCTAssertNil(desk.drawing)
+        XCTAssertEqual(desk.screen, .trace)
+        try await wait("the camera starts again") { desk.camera.status == .live }
+        desk.lock()
+        XCTAssertEqual(desk.tracing, .locked)
+        desk.leaveTrace()
+    }
+
+    /// Nothing can be written. They can still draw, and are told what is missing.
+    func testAFullPhoneSaysSoAndGoesOn() async throws {
+        try Data().write(to: place)
+        desk.choices.makesTimeLapse = true
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        XCTAssertEqual(desk.note, "Your iPhone is full, so this drawing can’t be kept for later.")
+        try await wait("the film stops") { !desk.isRecording }
+        XCTAssertEqual(desk.note, "The time-lapse stopped because your iPhone is full. You can keep drawing.")
+        XCTAssertEqual(desk.tracing, .locked)
+    }
+
+    /// The small picture under Keep going is small, and mirrored when the guide is.
+    func testTheSmallPictureLooksLikeTheGuide() async throws {
+        func lefts(isFlipped: Bool) async throws -> Double {
+            desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+            let work = try XCTUnwrap(desk.work)
+            work.look.isFlipped = isFlipped
+            await work.redraw()
+            try await openCamera()
+            desk.lock()
+            let small = try XCTUnwrap(desk.drafts.cards.first?.preview?.cgImage)
+            XCTAssertLessThanOrEqual(max(small.width, small.height), 1080)
+            XCTAssertGreaterThan(max(small.width, small.height), 300)
+            desk.leaveTrace()
+            desk.drafts.remove(work.id)
+            let side = 100
+            var cover = [UInt8](repeating: 0, count: side * side)
+            let canvas = try XCTUnwrap(CGContext(data: &cover, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side,
+                                                 space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.alphaOnly.rawValue))
+            canvas.draw(small, in: CGRect(x: 0, y: 0, width: side, height: side))
+            let all = cover.reduce(0) { $0 + Double($1) }
+            XCTAssertGreaterThan(all, 0, "not empty")
+            return cover.enumerated().filter { $0.offset % side < side / 2 }.reduce(0) { $0 + Double($1.element) } / all
+        }
+        let usual = try await lefts(isFlipped: false), mirrored = try await lefts(isFlipped: true)
+        XCTAssertGreaterThan(abs(usual - 0.5), 0.02, "a picture with two different halves")
+        XCTAssertEqual(mirrored, 1 - usual, accuracy: 0.02)
     }
 }
