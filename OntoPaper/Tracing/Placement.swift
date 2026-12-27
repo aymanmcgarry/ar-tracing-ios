@@ -70,4 +70,7 @@ struct Similarity: Equatable {
         let middle = CGPoint(x: size.width / 2, y: size.height / 2), to = apply(middle)
         return hypot(to.x - middle.x, to.y - middle.y) / size.width
     }
+
+    /// Less than this is no more than the camera's own trembling. On a letter page it is about 2 millimeters.
+    func isNoticeable(in size: CGSize) -> Bool { shift(in: size) > 0.008 || abs(angle) > 0.008 }
 }

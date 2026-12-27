@@ -126,6 +126,7 @@ final class DeskTests: XCTestCase {
 
     private func leaves(_ why: String, line: UInt = #line) {
         XCTAssertTrue(desk.done(), why, line: line)
+        XCTAssertNil(desk.drawing, why, line: line)
         XCTAssertNil(desk.lockedBy, why, line: line)
         XCTAssertEqual(desk.screen, .pictures, why, line: line)
     }
@@ -179,6 +180,13 @@ final class DeskTests: XCTestCase {
         let answer = await payPatiently(desk.unlock)
         XCTAssertEqual(answer, .opened)
         try await finishADrawing()
+        desk.lockedBy = .finished
+        desk.unlockClosed()
+        XCTAssertEqual(desk.screen, .finished, "after paying they stay with their drawing")
+        XCTAssertEqual(desk.note, "Everything is open. Thank you.")
+        desk.lockedBy = .picture
+        desk.unlockClosed()
+        XCTAssertEqual(desk.screen, .look, "after paying they carry on with the picture they picked")
         leaves("they have the plan")
         bank.clearTransactions()
     }
@@ -231,16 +239,26 @@ final class DeskTests: XCTestCase {
         XCTAssertNotNil(desk.note, "says once what happens")
         desk.hand(.cameBack)
         XCTAssertFalse(desk.isLooking)
+        XCTAssertTrue(freshDesk().choices.sawLift, "the message comes up once")
         desk.hand(.left)
+        try await Task.sleep(for: .seconds(1.5))
+        desk.hand(.left)
+        let began = Date.now
         try await wait("it comes back by itself") { !desk.isLooking }
+        XCTAssertEqual(Date.now.timeIntervalSince(began), 3, accuracy: 1, "three seconds from the last time")
         desk.hand(.left)
         desk.liftLock()
         XCTAssertFalse(desk.isLooking, "nobody can place a picture they don't see")
+        XCTAssertFalse(desk.camera.isWatchingHand)
         desk.lock()
+        XCTAssertTrue(desk.camera.isWatchingHand)
         desk.switchLiftToLook(false)
+        XCTAssertFalse(desk.camera.isWatchingHand)
         desk.hand(.left)
         XCTAssertFalse(desk.isLooking, "switched off")
         XCTAssertFalse(freshDesk().choices.liftsToLook, "and it stays off")
+        desk.switchLiftToLook(true)
+        XCTAssertTrue(desk.camera.isWatchingHand, "on again without locking again")
         desk.leaveTrace()
     }
 
@@ -403,7 +421,14 @@ final class DeskTests: XCTestCase {
     }
 
     func testADrawingThatIsGoneSaysSo() {
-        desk.resume(UUID())
+        desk.choose(Catalog.all[0])
+        guard let gone = desk.work else { return XCTFail("the first picture is free") }
+        desk.drafts.save(gone, preview: nil)
+        desk.backToPictures()
+        XCTAssertEqual(desk.drafts.cards.count, 1)
+        try? FileManager.default.removeItem(at: desk.drafts.folder(for: gone.id))
+        desk.resume(gone.id)
+        XCTAssertTrue(desk.drafts.cards.isEmpty, "its card goes away")
         XCTAssertEqual(desk.note, "That drawing couldn’t be opened.")
         XCTAssertNil(desk.work)
         XCTAssertNotEqual(desk.screen, .trace)
@@ -416,15 +441,68 @@ final class DeskTests: XCTestCase {
         await desk.checkForMove(turned: 2)
         XCTAssertEqual(desk.tracing, .moved)
         XCTAssertFalse(desk.isLooking)
+        XCTAssertFalse(desk.camera.isWatchingHand)
+    }
+
+    /// While a picture is locked the camera holds still and the page is looked at. Both stop as soon as nobody needs them.
+    func testNothingKeepsRunningThatNobodyNeeds() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        XCTAssertFalse(desk.camera.isFrozen)
+        desk.lock()
+        XCTAssertTrue(desk.camera.isFrozen)
+        let first = try XCTUnwrap(desk.frameKeeper)
+        await desk.checkForMove(turned: 2)
+        XCTAssertTrue(first.isCancelled, "never two at once")
+        let second = try XCTUnwrap(desk.frameKeeper)
+        XCTAssertFalse(second.isCancelled)
+        desk.liftLock()
+        XCTAssertTrue(second.isCancelled)
+        XCTAssertFalse(desk.camera.isFrozen)
+        desk.lock()
+        try await wait("the page was looked at") { desk.lastGoodFrame != nil }
+        let third = try XCTUnwrap(desk.frameKeeper)
+        desk.wentAway()
+        XCTAssertTrue(third.isCancelled)
+        try await wait("the camera rests") { desk.camera.status == .off }
+        desk.liftLock()
+        desk.cameBack()
+        try await wait("the camera starts") { desk.camera.status == .live }
+        desk.lock()
+        XCTAssertNil(desk.lastGoodFrame, "an older look at the page doesn't count for a new lock")
+    }
+
+    /// An hour of drawing changes the page, so what a knock is compared with has to be recent.
+    func testThePageIsLookedAtEveryFewSeconds() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        try await wait("the page was looked at") { desk.lastGoodFrame != nil }
+        let first = desk.lastGoodFrame, began = Date.now
+        try await wait("and again") { desk.lastGoodFrame !== first }
+        XCTAssertLessThan(Date.now.timeIntervalSince(began), 8)
+    }
+
+    /// Opened from Keep going, looked at, and closed without a tap on Lock: it is still a started drawing.
+    func testLookingAtAStartedDrawingKeepsIt() async throws {
+        desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
+        try await openCamera()
+        desk.lock()
+        desk.leaveTrace()
+        desk.resume(try XCTUnwrap(desk.drafts.cards.first).id)
+        desk.leaveTrace()
+        XCTAssertEqual(desk.screen, .pictures)
+        XCTAssertEqual(desk.drafts.cards.count, 1)
     }
 
     /// The pretend knock moves, turns and enlarges the paper by known amounts. The guide has to follow all of it.
     func testLineUpPutsTheGuideWhereThePaperWent() async throws {
-        let screen = CGSize(width: 390, height: 844)
+        let screen = CGSize(width: 500, height: 700)
         desk.choices.makesTimeLapse = true
         desk.onScreen(screen)
         desk.onScreen(.zero)
         desk.onScreen(CGSize(width: 390, height: 0))
+        desk.onScreen(CGSize(width: 0, height: 844))
         desk.choose(try XCTUnwrap(Catalog.picture("amaryllis")))
         try await openCamera()
         let paper = try XCTUnwrap(desk.camera.pretend.picture), before = try XCTUnwrap(desk.work).placement
@@ -491,6 +569,9 @@ final class DeskTests: XCTestCase {
         desk.cameBack()
         try await wait("it says so") { desk.tracing == .moved }
         XCTAssertFalse(desk.isRecording, "nothing is filmed until the guide is back in place")
+        await desk.lineUp()
+        XCTAssertEqual(desk.tracing, .locked)
+        XCTAssertTrue(desk.isRecording)
         desk.leaveTrace()
     }
 
@@ -577,6 +658,14 @@ final class DeskTests: XCTestCase {
             let small = try XCTUnwrap(desk.drafts.cards.first?.preview?.cgImage)
             XCTAssertLessThanOrEqual(max(small.width, small.height), 1080)
             XCTAssertGreaterThan(max(small.width, small.height), 300)
+            var one = [UInt8](repeating: 0, count: 4)
+            let dot = try XCTUnwrap(CGContext(data: &one, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                              space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            dot.interpolationQuality = .medium
+            dot.draw(small, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+            XCTAssertGreaterThan(one[3], 0)
+            // The app's ink is a very dark green, and the bare stencil is black.
+            XCTAssertGreaterThan(Double(one[1]) / Double(max(one[3], 1)), 0.08, "lines are drawn in ink")
             desk.leaveTrace()
             desk.drafts.remove(work.id)
             let side = 100

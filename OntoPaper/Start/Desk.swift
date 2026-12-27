@@ -52,7 +52,7 @@ final class Desk {
 
     @ObservationIgnored let motion = MotionWatcher()
     @ObservationIgnored private(set) var lastGoodFrame: CGImage?
-    @ObservationIgnored private var frameKeeper: Task<Void, Never>?
+    @ObservationIgnored private(set) var frameKeeper: Task<Void, Never>?
     @ObservationIgnored private var lookTimer: Task<Void, Never>?
     @ObservationIgnored private var noteTimer: Task<Void, Never>?
     @ObservationIgnored private var screenSize = CGSize(width: 393, height: 852)
@@ -164,7 +164,6 @@ final class Desk {
     }
 
     func backToPictures() {
-        drafts.reload()
         work = nil
         drawing = nil
         go(.pictures)
@@ -307,10 +306,9 @@ final class Desk {
     func checkForMove(turned: Double) async {
         guard tracing == .locked else { return }
         guard let old = lastGoodFrame else { return watch() }
-        frameKeeper?.cancel()
         let change = await camera.glimpse().asyncMap { await Aligner.change(from: old, to: $0) } ?? nil
         guard tracing == .locked else { return }
-        let hasMoved = change.map { $0.shift(in: CGSize(width: old.width, height: old.height)) > 0.008 || abs($0.angle) > 0.008 }
+        let hasMoved = change.map { $0.isNoticeable(in: CGSize(width: old.width, height: old.height)) }
         if hasMoved ?? (turned > 1) {
             camera.watchHand(nil)
             endLook()

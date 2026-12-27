@@ -14,6 +14,9 @@ final class PaperCamera {
     private(set) var hasLamp = true
     private(set) var seesWider = false
 
+    /// Focus and light are held, so the paper looks the same for the whole drawing.
+    @ObservationIgnored private(set) var isFrozen = false
+    @ObservationIgnored private(set) var isWatchingHand = false
     @ObservationIgnored let feed = AVCaptureSession()
     @ObservationIgnored private let stills = AVCapturePhotoOutput()
     @ObservationIgnored private let tap = FrameTap()
@@ -43,7 +46,13 @@ final class PaperCamera {
     }
 
     /// Asks the first time. Later it only looks up the answer.
-    static func mayLook() async -> Bool { await AVCaptureDevice.requestAccess(for: .video) }
+    static func mayLook() async -> Bool {
+        #if targetEnvironment(simulator)
+        !Facts.isTest("-cameraRefused")
+        #else
+        await AVCaptureDevice.requestAccess(for: .video)
+        #endif
+    }
 
     func turnOn() async {
         #if targetEnvironment(simulator)
@@ -102,7 +111,10 @@ final class PaperCamera {
 
     // MARK: While tracing
 
-    func freeze(_ isFrozen: Bool) { tap.line.async { [lens] in lens?.freeze(isFrozen) } }
+    func freeze(_ isFrozen: Bool) {
+        self.isFrozen = isFrozen
+        tap.line.async { [lens] in lens?.freeze(isFrozen) }
+    }
 
     func switchView() {
         isWide.toggle()
@@ -119,6 +131,7 @@ final class PaperCamera {
 
     /// Tells when the drawing hand leaves the paper and when it is back.
     func watchHand(_ news: (@MainActor @Sendable (HandWatcher.News) -> Void)?) {
+        isWatchingHand = news != nil
         guard let news else { return tap.watchHand(nil) }
         tap.watchHand { what in Task { @MainActor in news(what) } }
     }

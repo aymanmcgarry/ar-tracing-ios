@@ -19,6 +19,23 @@ final class PlacementTests: XCTestCase {
         XCTAssertNil(Similarity.fitting([.zero, .zero], to: [.zero, .zero]))
     }
 
+    /// Trembling isn't a knock. A slip or a turn that shows next to a pencil line is.
+    func testWhatCountsAsMoved() {
+        let page = CGSize(width: 720, height: 960)
+        func slip(_ x: Double, _ y: Double) -> Bool { Similarity(a: 1, b: 0, tx: x, ty: y).isNoticeable(in: page) }
+        XCTAssertFalse(slip(0, 0))
+        XCTAssertFalse(slip(5, 0))
+        XCTAssertTrue(slip(7, 0))
+        XCTAssertTrue(slip(0, -7))
+        func turn(_ angle: Double) -> Bool {
+            let (a, b) = (cos(angle), sin(angle))
+            return Similarity(a: a, b: b, tx: 360 - a * 360 + b * 480, ty: 480 - b * 360 - a * 480).isNoticeable(in: page)
+        }
+        XCTAssertFalse(turn(0.007))
+        XCTAssertTrue(turn(0.01))
+        XCTAssertTrue(turn(-0.01))
+    }
+
     /// A spot on the paper must stay under the same spot of the guide.
     func testGuideFollowsThePaper() {
         let frame = CGSize(width: 720, height: 960), zoom = max(screen.width / 720, screen.height / 960)

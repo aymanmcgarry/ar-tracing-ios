@@ -30,6 +30,20 @@ keepers = {
     "FinishedScreen": story("testFirstDrawing", "testTimeLapse", "testTheOtherButtons", "testSavingRefused", "testDoubleTaps"),
     "UnlockScreen": story("testPayingTheHardWay", "testFirstDrawing", "testOwnPhotosAndPaying", "testSettingsAndLockedPicture"),
 }
+# Breaks no test can notice, or that nobody would. Looked at one by one. The first word is the file, the rest is part of the line.
+accepted = """
+Desk withAnimation(.smooth(duration: | how fast screens fade
+Desk UIAccessibility.post( | needs VoiceOver to be on
+Desk visits += 1 | only has to change
+Desk FeedbackGenerator( | the simulator doesn't shake
+Desk endBackgroundTask(hold) | needs a real iPhone
+Desk Task.sleep(for: .seconds(1)) | how soon it looks at the page, 1 second or 2
+Desk Task.sleep(for: .milliseconds(300)) | needs a real motion sensor
+Desk bitmapInfo: | the edge of a corner's color
+Desk DrawingSaver( | the screen tests save to Photos
+"""
+accepted = [(row.split(" ", 1)[0], row.split(" ", 1)[1].split(" | ")[0]) for row in accepted.strip().splitlines()]
+
 switch = """
 import Foundation
 enum Broken {
@@ -71,9 +85,13 @@ def conditions(line, offset, text):
 
 def breaks(name, lines):
     is_screen = any(line.strip().startswith("var body: some") for line in lines)
-    in_init = in_comment = 0
+    in_init = 0
+    pretends = False
     for number, line in enumerate(lines):
         bare = line.strip()
+        # What only the simulator runs isn't in the app people download.
+        if bare.startswith("#"): pretends = bare == "#if targetEnvironment(simulator)"
+        if pretends: continue
         if bare.startswith(("//", "import", "#", "@", "case ", "enum", "struct", "private struct", "final class")): continue
         if re.search(r"\binit\(", line) and line.rstrip().endswith("{"): in_init = len(line) - len(line.lstrip()) + 1
         elif in_init and line.startswith(" " * (in_init - 1) + "}"): in_init = 0
@@ -122,6 +140,7 @@ def plan_breaks(names):
         file = next((root / "OntoPaper").rglob(name + ".swift"))
         lines = file.read_text().splitlines()
         for number, a, b, kind in breaks(name, lines):
+            if any(name == of and words in lines[number] for of, words in accepted): continue
             found.append({"id": len(found), "name": name, "file": file.relative_to(root), "line": number, "a": a, "b": b, "kind": kind, "words": lines[number][a:b].strip()})
     return found
 
