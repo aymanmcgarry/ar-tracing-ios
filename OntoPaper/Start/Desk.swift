@@ -109,7 +109,7 @@ final class Desk {
     func choose(_ picture: Picture) {
         guard let image = PictureLoader.image(at: picture.file) else { say("That picture couldn’t be opened."); return }
         let work = Work(source: .picture(picture.id), title: picture.title, original: image, cutOut: nil)
-        begin(work, isOpen: picture.free || unlock.isOpen, reason: .picture)
+        begin(work, isOpen: picture.free || unlock.standing != .none, reason: .picture)
     }
 
     /// Tapped on the page with new pictures. That page has to be gone before the next one can come.
@@ -138,7 +138,7 @@ final class Desk {
         var look = Look()
         look.removesBackground = cutOut != nil
         let work = Work(source: .photo(fingerprint: mark), title: String(localized: "My photo"), original: image, cutOut: cutOut, look: look)
-        begin(work, isOpen: unlock.isOpen || allowance.allows(mark), reason: .photo)
+        begin(work, isOpen: unlock.standing != .none || allowance.allows(mark), reason: .photo)
     }
 
     private func begin(_ work: Work, isOpen: Bool, reason: LockedBy) {

@@ -85,7 +85,7 @@ final class TimeLapse: @unchecked Sendable {
     /// How long someone drew, for a film of this many seconds. A started minute counts as a whole one.
     static func minutesOfDrawing(in film: Double) -> Int {
         let frames = (film * Double(framesPerSecond)).rounded()
-        return max(1, Int((frames * secondsPerFrame / 60).rounded(.up)))
+        return max(1, Int((frames / 60).rounded(.up)))
     }
 
     static func seconds(of film: URL) async -> Double {

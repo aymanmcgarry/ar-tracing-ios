@@ -91,7 +91,7 @@ struct PictureShelf: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Use my photo").font(.title(27))
                 if !desk.unlock.isOpen {
-                    (desk.allowance.left > 0 ? Text("\(desk.allowance.left) left for free") : Text("Free photos used")).font(.strong(16))
+                    (desk.allowance.left > 0 ? Text("\(desk.allowance.used.count) left for free") : Text("Free photos used")).font(.strong(16))
                 }
             }
             .padding(.leading, 20).padding(.vertical, 14)

@@ -188,7 +188,7 @@ struct TraceScreen: View {
     @ViewBuilder private var status: some View {
         switch desk.tracing {
         case .placing:
-            Button { withAnimation(.snappy) { desk.work?.placement = Placement() } } label: { pill("arrow.counterclockwise", "Reset") }.buttonStyle(.plain)
+            Button { withAnimation(.snappy) { desk.work?.placement.angle = 0 } } label: { pill("arrow.counterclockwise", "Reset") }.buttonStyle(.plain)
         case .locked:
             if isHidden { pill("eye", "Guide hidden") }
             else if desk.camera.isDim, !desk.camera.isLampOn { pill("flashlight.on.fill", "Dark? Use the light") }
