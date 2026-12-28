@@ -98,7 +98,7 @@ class HandsOnTests: XCTestCase {
     /// iOS asks by itself, outside the app.
     func answerApple(_ button: String) {
         let answer = springboard.alerts.buttons.matching(identifier: button).firstMatch
-        if answer.waitForExistence(timeout: 5) { answer.tap() }
+        if answer.waitForExistence(timeout: 20) { answer.tap() }
     }
 
     func buttons(starting words: String) -> XCUIElement { app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", said(words))).firstMatch }

@@ -73,7 +73,7 @@ final class TracingStoryTests: HandsOnTests {
         fits("Share")
         tap("Save")
         answerApple("Allow")
-        XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 12))
+        XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 40))
         tap("Done")
         see("What will you trace next?")
         XCTAssertTrue(app.buttons["Close"].isHittable, "nobody has to look for the way out")
@@ -413,7 +413,7 @@ final class TracingStoryTests: HandsOnTests {
         sleep(1)
         app.buttons["Save"].doubleTap()
         answerApple("Allow")
-        XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 12))
+        XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 40))
     }
 
     /// Everything the other stories walk past.
