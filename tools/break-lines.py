@@ -196,8 +196,11 @@ final class Quick: NSObject, XCTestObservation {
 def run(words, **more): return subprocess.run(words, cwd=copy, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, **more)
 
 def main():
-    words = [word for word in sys.argv[1:] if not word.startswith("--")]
+    words = [word for word in sys.argv[1:] if not word.startswith("--") or word == "--ids"]
     part = (1, 1)
+    # Only these, by the number that --list shows.
+    chosen = {int(n) for n in words.pop(words.index("--ids") + 1).split(",") if n} if "--ids" in words else set()
+    words = [word for word in words if word != "--ids"]
     if "--part" in sys.argv: part = tuple(int(n) for n in words.pop().split("/"))
     found = plan_breaks(words)
     say = lambda one: f'{one["name"]}:{one["line"] + 1} {one["kind"]}: {one["words"]}'
@@ -262,9 +265,9 @@ def main():
         clock.cancel()
         return trouble and trouble[:160] or (None if code == 0 else f"no answer, ended with {code}, {shutil.disk_usage(copy).free >> 30} GB free: {last[:120]}")
 
-    good = [one for one in found if not one.get("bad")]
+    good = [one for one in found if not one.get("bad") and (not chosen or one["id"] in chosen)]
     mine = good[part[0] - 1::part[1]]
-    print(f"{len(found)} breaks, {len(found) - len(good)} don't build, {len(mine)} in this part", flush=True)
+    print(f"{len(found)} breaks, {sum("bad" in one for one in found)} don't build, {len(mine)} in this part", flush=True)
     for one in found:
         if one.get("bad"): print("  not built:", say(one), "|", one["bad"][:90])
     for name in words:

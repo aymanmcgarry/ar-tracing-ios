@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       files: { default: "Desk", description: "Files to break, without .swift, with spaces between" }
+      ids: { default: "", description: "Only these breaks, by number, with commas between" }
       part: { default: "1/1", description: "Which part of the breaks, such as 1/2" }
 permissions:
   contents: write
@@ -16,7 +17,8 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app
       FILES: ${{ inputs.files }}
       PART: ${{ inputs.part }}
+      IDS: ${{ inputs.ids }}
     steps:
       - uses: actions/checkout@v4
       - run: brew install --quiet xcodegen
-      - run: python3 -u tools/break-lines.py $FILES --part "$PART"
+      - run: python3 -u tools/break-lines.py $FILES --ids "$IDS" --part "$PART"

@@ -120,6 +120,8 @@ class HandsOnTests: XCTestCase {
     func open() {
         launch()
         tap("Choose a picture")
+        // Right after a simulator starts, it can lose a tap. testFirstDrawing doesn't get this second try.
+        if !app.staticTexts[said("Pictures")].firstMatch.waitForExistence(timeout: 6), app.buttons[said("Choose a picture")].exists { tap("Choose a picture") }
         see("Pictures")
     }
 }
