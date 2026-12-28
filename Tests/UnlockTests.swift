@@ -103,6 +103,19 @@ final class UnlockTests: XCTestCase {
         try await wait("the price") { fresh.offer != nil }
     }
 
+    /// Someone who pays opens the app the next day, and everything is open without a tap.
+    func testThePlanIsStillOpenAfterTheAppWasClosed() async throws {
+        let answer = await payPatiently(unlock)
+        XCTAssertEqual(answer, .opened)
+        watch?.cancel()
+        try await Task.sleep(for: .seconds(2))
+        let nextDay = Unlock()
+        XCTAssertFalse(nextDay.isOpen)
+        let watching = Task { await nextDay.keepWatch() }
+        defer { watching.cancel() }
+        try await wait("it is open by itself") { nextDay.isOpen }
+    }
+
     /// Apple's news can come late or never. Paying opens the plan without it, and it closes by itself on the day.
     func testItWorksWithoutNewsFromApple() async throws {
         watch?.cancel()

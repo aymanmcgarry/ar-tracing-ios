@@ -40,6 +40,7 @@ Desk checkForMove(turned: 90) | any large turn
 Desk compressionQuality: | how sharp a photo is kept
 Desk min(1, 360 | how large a small picture is
 Desk var corner | the edge of a corner's color
+Desk canvas.draw(self | the edge of a corner's color
 Desk canvas.clear( | the edge of a corner's color
 Desk corner[3] < 10 | the edge of a corner's color
 Desk UIAccessibility.post( | needs VoiceOver to be on

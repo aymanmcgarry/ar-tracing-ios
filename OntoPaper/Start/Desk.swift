@@ -297,10 +297,7 @@ final class Desk {
         }
     }
 
-    private func endLook() {
-        lookTimer?.cancel()
-        isLooking = false
-    }
+    private func endLook() { isLooking = false }
 
     /// The phone was knocked. Only speak up when the page really looks different.
     func checkForMove(turned: Double) async {

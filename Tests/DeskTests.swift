@@ -395,6 +395,9 @@ final class DeskTests: XCTestCase {
         desk.say("That drawing couldn’t be opened.")
         try await Task.sleep(for: .seconds(3))
         XCTAssertEqual(desk.note, "That drawing couldn’t be opened.", "the clock of the first message doesn't count for the second")
+        desk.say("Everything is open. Thank you.")
+        try await Task.sleep(for: .seconds(5.5))
+        XCTAssertNil(desk.note, "a short one doesn't lie over the picture for long")
         // This one takes longer to read, so it stays longer than the usual four seconds.
         desk.say("The time-lapse stopped because your iPhone is full. You can keep drawing.")
         try await Task.sleep(for: .seconds(4.6))
@@ -525,6 +528,8 @@ final class DeskTests: XCTestCase {
         try await openCamera()
         desk.lock()
         desk.leaveTrace()
+        try await wait("the camera rests") { desk.camera.status == .off }
+        desk = freshDesk()
         desk.resume(try XCTUnwrap(desk.drafts.cards.first).id)
         desk.leaveTrace()
         XCTAssertEqual(desk.screen, .pictures)
@@ -618,8 +623,12 @@ final class DeskTests: XCTestCase {
             desk.lock()
             try await wait("the page was looked at") { desk.lastGoodFrame != nil }
             desk.camera.turnOff()
+            try await Task.sleep(for: .milliseconds(300))
+            desk.hand(.left)
+            XCTAssertTrue(desk.isLooking)
             await desk.checkForMove(turned: turned)
             XCTAssertEqual(desk.tracing, wanted)
+            XCTAssertFalse(desk.isLooking, "the guide is back, so they can see what happened to it")
         }
     }
 

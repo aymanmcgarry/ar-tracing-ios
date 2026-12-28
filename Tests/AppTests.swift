@@ -185,6 +185,9 @@ final class AppTests: XCTestCase {
         let one = await TimeLapse.seconds(of: clips[0])
         XCTAssertEqual(one, 1, accuracy: 0.15, "a minute of drawing is a second of video")
         XCTAssertEqual(TimeLapse.minutesOfDrawing(in: one), 1)
+        let track = try await AVURLAsset(url: clips[0]).loadTracks(withMediaType: .video).first
+        let size = try await XCTUnwrap(track).load(.naturalSize)
+        XCTAssertEqual(size, CGSize(width: 720, height: 960), "a small frame isn't blown up")
         let joined = await TimeLapse.join(clips, into: .temporaryDirectory.appending(path: "joined.mov"))
         let both = await TimeLapse.seconds(of: try XCTUnwrap(joined))
         XCTAssertEqual(both, one * 2, accuracy: 0.15)

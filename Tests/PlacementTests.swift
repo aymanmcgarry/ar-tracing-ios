@@ -14,6 +14,10 @@ final class PlacementTests: XCTestCase {
         XCTAssertEqual(found.ty, -12, accuracy: 1e-6)
     }
 
+    func testNoChangeLeavesEverythingInPlace() {
+        XCTAssertEqual(Similarity().apply(CGPoint(x: 12, y: 34)), CGPoint(x: 12, y: 34))
+    }
+
     func testFittingNeedsDifferentPoints() {
         XCTAssertNil(Similarity.fitting([], to: []))
         XCTAssertNil(Similarity.fitting([.zero, .zero], to: [.zero, .zero]))
