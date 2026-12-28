@@ -191,6 +191,14 @@ final class AppTests: XCTestCase {
         XCTAssertEqual(TimeLapse.minutesOfDrawing(in: both), 2)
     }
 
+    /// Apple's question about stars comes only on the way out, with a kept drawing, and never on top of the page with the price.
+    func testWhenAppleMayAskForStars() {
+        XCTAssertTrue(FinishedScreen.isGoodMoment(hasLeft: true, isSaved: true, sawPrice: false))
+        XCTAssertFalse(FinishedScreen.isGoodMoment(hasLeft: false, isSaved: true, sawPrice: false))
+        XCTAssertFalse(FinishedScreen.isGoodMoment(hasLeft: true, isSaved: false, sawPrice: false))
+        XCTAssertFalse(FinishedScreen.isGoodMoment(hasLeft: true, isSaved: true, sawPrice: true))
+    }
+
     /// The iPhone's frames are far larger. The film keeps their shape and stays small enough to send.
     func testALargeFrameMakesASmallerFilmInANewFolder() async throws {
         var pixels: CVPixelBuffer?

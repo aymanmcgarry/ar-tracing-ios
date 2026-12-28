@@ -72,11 +72,14 @@ struct FinishedScreen: View {
     /// Someone who just kept a drawing is a good person to ask. Apple shows its own question, three times a year at most.
     /// Never after the page with the price: one question is enough.
     private func leave() {
-        guard desk.done() else { sawPriceHere = true; return }
+        let hasLeft = desk.done()
+        if !hasLeft { sawPriceHere = true }
         #if !targetEnvironment(simulator)
-        if isSaved, !sawPriceHere { askForStars() }
+        if Self.isGoodMoment(hasLeft: hasLeft, isSaved: isSaved, sawPrice: sawPriceHere) { askForStars() }
         #endif
     }
+
+    static func isGoodMoment(hasLeft: Bool, isSaved: Bool, sawPrice: Bool) -> Bool { hasLeft && isSaved && !sawPrice }
 
     private func save() async {
         guard !isSaving, !isSaved else { return }

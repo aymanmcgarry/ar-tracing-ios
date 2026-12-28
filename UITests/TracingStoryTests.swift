@@ -390,6 +390,7 @@ final class TracingStoryTests: HandsOnTests {
 
     /// Quick double taps must do one thing, and never press what comes up next.
     func testDoubleTaps() {
+        app.resetAuthorizationStatus(for: .photos)
         launch()
         app.buttons["Choose a picture"].doubleTap()
         see("Pictures")

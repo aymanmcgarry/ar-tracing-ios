@@ -62,6 +62,10 @@ Drafts compressionQuality: | how sharp a photo is kept
 Placement from.count > 1 | one point or two, the next line catches it
 TimeLapse expectsMediaDataInRealTime | a hint to Apple's film writer
 TimeLapse markAsFinished() | Apple's film writer does it when it closes
+FinishedScreen lineLimit( | how large letters wrap
+FinishedScreen play.fill | a picture beside the words
+FinishedScreen isSaving = true | the second save of a double tap, too quick to see
+FinishedScreen if !hasLeft | only for the question about stars, which the simulator never asks
 Desk DrawingSaver( | the screen tests save to Photos
 """
 accepted = [(row.split(" ", 1)[0], row.split(" ", 1)[1].split(" | ")[0]) for row in accepted.strip().splitlines()]
