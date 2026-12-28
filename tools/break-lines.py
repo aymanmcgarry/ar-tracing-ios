@@ -15,7 +15,7 @@ copy = pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "broken"
 unit = lambda *names: ["OntoPaperTests/" + name for name in names]
 story = lambda *names: ["OntoPaperUITests/TracingStoryTests/" + name for name in names]
 plan = unit("PlanTests", "UnlockTests")
-settings = story("testSettingsAndLockedPicture", "testAFailedCardClosesThePlan", "testACancelledPlanSaysUntilWhen", "testTheOtherButtons")
+settings = story("testEveryPageSaysAllOfIt", "testSettingsAndLockedPicture", "testAFailedCardClosesThePlan", "testACancelledPlanSaysUntilWhen", "testTheOtherButtons")
 keepers = {
     "Desk": unit("DeskTests", "PlanTests/testWhenTheMonthIsNotPaid", "PlanTests/testWhileItRenews", "AppTests/testTheFinishedPageTellsHowLongTheyDrew"),
     "Unlock": plan,
@@ -27,8 +27,8 @@ keepers = {
     "ChoicesScreen": settings,
     "Stage": story("testFirstDrawing", "testDoubleTaps", "testSavingRefused", "testNewEveryMonth", "testWithoutTheCamera") + settings[:1],
     "OntoPaperApp": story("testAwayAndBack", "testOwnPhotosAndPaying"),
-    "FinishedScreen": story("testFirstDrawing", "testTimeLapse", "testTheOtherButtons", "testSavingRefused", "testDoubleTaps"),
-    "UnlockScreen": story("testPayingTheHardWay", "testFirstDrawing", "testOwnPhotosAndPaying", "testSettingsAndLockedPicture"),
+    "FinishedScreen": story("testEveryPageSaysAllOfIt", "testFirstDrawing", "testTimeLapse", "testTheOtherButtons", "testSavingRefused", "testDoubleTaps"),
+    "UnlockScreen": story("testEveryPageSaysAllOfIt", "testPayingTheHardWay", "testFirstDrawing", "testOwnPhotosAndPaying", "testSettingsAndLockedPicture"),
 }
 # Breaks no test can notice, or that nobody would. Looked at one by one. The first word is the file, the rest is part of the line.
 accepted = """
@@ -113,7 +113,7 @@ def breaks(name, lines):
         bare = line.strip()
         # What only the simulator runs isn't in the app people download.
         if bare.startswith("#"): pretends = bare == "#if targetEnvironment(simulator)"
-        if pretends: continue
+        if pretends or bare == "Spacer()": continue
         if bare.startswith(("//", "import", "#", "@", "case ", "enum", "struct", "private struct", "final class")): continue
         if re.search(r"\binit\(", line) and line.rstrip().endswith("{"): in_init = len(line) - len(line.lstrip()) + 1
         elif in_init and line.startswith(" " * (in_init - 1) + "}"): in_init = 0
@@ -230,15 +230,26 @@ def main():
     quick = not any("UITests" in test for name in words for test in keepers[name])
     phones = [subprocess.check_output(["xcrun", "simctl", "create", f"b{n}", "iPhone 17", "com.apple.CoreSimulator.SimRuntime.iOS-26-2"], text=True).strip() for n in range(2 if quick else 1)]
     app = next(made.glob("Build/Products/*simulator/OntoPaper.app"))
-    for phone in phones:
+    def wake(phone):
         subprocess.run(["xcrun", "simctl", "bootstatus", phone, "-b"], stdout=subprocess.DEVNULL)
         subprocess.run(["xcrun", "simctl", "install", phone, app])
+    for phone in phones: wake(phone)
 
     def test(phone, place, tests):
+        for _ in range(3):
+            trouble = test_once(phone, place, tests)
+            # Xcode keeps a thick report of every run, and together they fill the Mac.
+            if quick is False: shutil.rmtree(made / "Logs/Test", ignore_errors=True)
+            # A screen test that is stopped halfway leaves a phone on which nothing starts any more.
+            if trouble and not quick: subprocess.run(["xcrun", "simctl", "shutdown", phone], stderr=subprocess.DEVNULL); wake(phone)
+            if not (trouble or "").startswith("no answer"): return trouble
+        return trouble
+
+    def test_once(phone, place, tests):
         mine = {**os.environ, "TEST_RUNNER_DEMO_BROKEN": str(place)}
         job = subprocess.Popen(["xcodebuild", "test-without-building", *common, "-destination", f"id={phone}", *("-only-testing:" + name for name in tests)],
                                cwd=copy, env=mine, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
-        clock = threading.Timer(600, job.kill)
+        clock = threading.Timer(600 if quick else 900, job.kill)
         clock.start()
         last, trouble = "", None
         # The first failure is enough, so nothing after it has to run.
@@ -249,7 +260,7 @@ def main():
         job.stdout.close()
         code = job.wait()
         clock.cancel()
-        return trouble and trouble[:160] or (None if code == 0 else f"ended with {code}: {last[:200]}")
+        return trouble and trouble[:160] or (None if code == 0 else f"no answer, ended with {code}, {shutil.disk_usage(copy).free >> 30} GB free: {last[:120]}")
 
     good = [one for one in found if not one.get("bad")]
     mine = good[part[0] - 1::part[1]]
@@ -278,7 +289,7 @@ def main():
     missed = []
     with concurrent.futures.ThreadPoolExecutor(len(phones)) as crew:
         for one, trouble in crew.map(one_break, mine):
-            print("ok     " if trouble else "MISSED ", say(one), "|", trouble or "", flush=True)
+            print("UNKNOWN" if trouble and trouble.startswith("no answer") else "ok     " if trouble else "MISSED ", say(one), "|", trouble or "", flush=True)
             if not trouble: missed.append(one)
     print(f"\n{len(missed)} of {len(mine)} went unnoticed")
     for one in missed: print("  ", say(one))

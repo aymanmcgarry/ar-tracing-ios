@@ -273,6 +273,60 @@ final class TracingStoryTests: HandsOnTests {
         tap("Not now")
     }
 
+    /// The words nobody taps on are easy to lose without noticing. Settings, Help, Privacy, the price page and the finished page.
+    func testEveryPageSaysAllOfIt() throws {
+        let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.resetToDefaultState()
+        bank.clearTransactions()
+        func says(_ words: String..., line: UInt = #line) {
+            for part in words {
+                let text = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+                XCTAssertTrue(text.waitForExistence(timeout: 5), "nowhere to be read: \(part)", line: line)
+            }
+        }
+        func leads(_ link: String, line: UInt = #line) {
+            XCTAssertTrue(app.links[link].exists || app.buttons[link].exists, "no link called \(link)", line: line)
+        }
+        open()
+        tap("Settings")
+        says("Settings", "Guide color", "Make a time-lapse", "Onto Paper 1.")
+        see("Settings")
+        let colors = ["Red", "Blue", "Green", "Pink", "Black"]
+        XCTAssertTrue(app.buttons["Red"].isSelected, "until they pick another")
+        for color in colors.reversed() {
+            tap(color)
+            XCTAssertEqual(colors.filter { app.buttons[$0].isSelected }, [color], "the one they picked, and no other")
+        }
+        tap("Help")
+        see("Help")
+        says("won’t stay on the paper", "Rest it on something steady", "can’t see the whole page", "Raise the phone a little", "looks blurry", "phone is too close",
+             "too busy, or too few", "Move the Detail slider", "stop and finish later", "Your drawing waits at the top", "How do free photos count", "when you first lock it",
+             "What is in Full Shelf", "10 new ones every month", "How do I cancel", "tap Manage subscription, or open Settings", "when my plan ends", "Nothing is deleted",
+             "My payment didn’t work", "check your payment method")
+        leads("Write to us")
+        leads("Help on the web")
+        tap("Close")
+        tap("Privacy: nothing leaves your phone")
+        says("Nothing leaves your phone", "no account, no ads and no tracking", "The camera shows your paper", "sees only that one photo", "Unfinished drawings", "Apple handles payments")
+        leads("Read this on the web")
+        tap("Close")
+        buttons(starting: "Full Shelf").tap()
+        see("Full Shelf")
+        says("Trace anything you like", "All 130 pictures", "10 new pictures every month", "As many of your own photos as you like")
+        for button in ["Not now", "Restore", "Terms", "Privacy"] { XCTAssertTrue(app.buttons[button].exists, button) }
+        if !price.waitForExistence(timeout: 12), app.buttons["buy"].label == "Try again" { app.buttons["buy"].tap() }
+        XCTAssertTrue(price.waitForExistence(timeout: 60))
+        XCTAssertTrue(price.label.contains("4.99") && price.label.contains("a month"), price.label)
+        says("Renews every month until you cancel.")
+        tap("Not now")
+        tap("Close")
+        putOnPaper("Amaryllis")
+        tap("Lock it here")
+        tap("Finish")
+        says("You drew that", "Photo of your drawing", "Time-lapse next time", "A short video of your drawing")
+        for button in ["Keep drawing", "Done", "Save", "Share"] { XCTAssertTrue(app.buttons[button].exists, button) }
+    }
+
     /// Every row Settings should have. Without a plan there is nothing to manage.
     private func checkRows(hasPlan: Bool, line: UInt = #line) {
         for row in ["How to rest your phone", "Restore subscription", "Help", "Send feedback", "Privacy: nothing leaves your phone"] {
