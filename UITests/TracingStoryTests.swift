@@ -145,6 +145,9 @@ final class TracingStoryTests: HandsOnTests {
         app.buttons["myPhoto"].tap()
         see("Trace this one with Full Shelf")
         see("Your 3 free photos are used.")
+        let colors = pricePicture()
+        XCTAssertGreaterThan(colors.red, 0.1, "their photo, half of it on red")
+        XCTAssertLessThan(colors.blue, 0.02)
         shoot("17-paid-screen")
         tap("Not now")
         app.buttons["myPhoto"].tap()
@@ -161,6 +164,27 @@ final class TracingStoryTests: HandsOnTests {
         shoot("31-manage-subscription")
         app.terminate()
         bank.clearTransactions()
+    }
+
+    /// What the picture at the top of the price page is made of, as shares of its area. VoiceOver leaves it out, so this looks at the screen.
+    private func pricePicture() -> (red: Double, blue: Double, other: Double) {
+        sleep(1)
+        guard let whole = app.windows.firstMatch.screenshot().image.cgImage else { return (0, 0, 0) }
+        let (columns, rows) = (60, 60)
+        var bytes = [UInt8](repeating: 0, count: columns * rows * 4)
+        // The page's own top sixth, below the clock and above the words.
+        let top = CGRect(x: 0, y: Double(whole.height) * 0.09, width: Double(whole.width), height: Double(whole.height) * 0.16)
+        guard let picture = whole.cropping(to: top), let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let canvas = CGContext(data: &bytes, width: columns, height: rows, bitsPerComponent: 8, bytesPerRow: columns * 4, space: space,
+                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return (0, 0, 0) }
+        canvas.draw(picture, in: CGRect(x: 0, y: 0, width: columns, height: rows))
+        var (red, blue, plain) = (0.0, 0.0, 0.0)
+        for spot in 0..<columns * rows {
+            let (r, g, b) = (Int(bytes[spot * 4]), Int(bytes[spot * 4 + 1]), Int(bytes[spot * 4 + 2]))
+            if abs(r - 0x8D) < 14, abs(g - 0xB8) < 14, b > 240 { blue += 1 } else if r > 235, g < 110, b < 100 { red += 1 } else if r > 235, g > 225, b > 200 { plain += 1 }
+        }
+        let all = Double(columns * rows)
+        return (red / all, blue / all, 1 - (red + blue + plain) / all)
     }
 
     private var price: XCUIElement { app.descendants(matching: .any)["price"].firstMatch }
@@ -311,7 +335,11 @@ final class TracingStoryTests: HandsOnTests {
         leads("Read this on the web")
         tap("Close")
         buttons(starting: "Full Shelf").tap()
-        see("Full Shelf")
+        // The row in Settings behind this page has the same words, but no finger reaches it.
+        XCTAssertTrue(app.staticTexts.matching(identifier: "Full Shelf").allElementsBoundByIndex.contains { $0.isHittable }, "the name of the plan")
+        let colors = pricePicture()
+        XCTAssertGreaterThan(colors.blue, 0.1, "the flower, half of it on blue")
+        XCTAssertGreaterThan(colors.other, 0.05, "and the flower itself")
         says("Trace anything you like", "All 130 pictures", "10 new pictures every month", "As many of your own photos as you like")
         for button in ["Not now", "Restore", "Terms", "Privacy"] { XCTAssertTrue(app.buttons[button].exists, button) }
         if !price.waitForExistence(timeout: 12), app.buttons["buy"].label == "Try again" { app.buttons["buy"].tap() }
@@ -325,6 +353,9 @@ final class TracingStoryTests: HandsOnTests {
         tap("Finish")
         says("You drew that", "Photo of your drawing", "Time-lapse next time", "A short video of your drawing")
         for button in ["Keep drawing", "Done", "Save", "Share"] { XCTAssertTrue(app.buttons[button].exists, button) }
+        tap("Done")
+        see("Pictures")
+        XCTAssertFalse(app.staticTexts["What will you trace next?"].exists, "they saw the price in Settings already")
     }
 
     /// Every row Settings should have. Without a plan there is nothing to manage.

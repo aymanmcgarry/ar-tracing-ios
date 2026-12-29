@@ -194,6 +194,14 @@ final class AppTests: XCTestCase {
         XCTAssertEqual(TimeLapse.minutesOfDrawing(in: both), 2)
     }
 
+    func testThePricePageShowsThePictureTheyWaitFor() throws {
+        let picture = try XCTUnwrap(Catalog.picture("amaryllis")), image = try XCTUnwrap(PictureLoader.image(at: picture.file))
+        let work = Work(source: .picture(picture.id), title: picture.name, original: image, cutOut: nil)
+        for reason in [Desk.LockedBy.photo, .picture, .finished] { XCTAssertTrue(UnlockScreen.theirs(work, for: reason) === work) }
+        XCTAssertNil(UnlockScreen.theirs(work, for: .settings))
+        XCTAssertNil(UnlockScreen.theirs(nil, for: .picture))
+    }
+
     /// Apple's question about stars comes only on the way out, with a kept drawing, and never on top of the page with the price.
     func testWhenAppleMayAskForStars() {
         XCTAssertTrue(FinishedScreen.isGoodMoment(hasLeft: true, isSaved: true, sawPrice: false))

@@ -132,10 +132,15 @@ struct UnlockScreen: View {
     private var heroColors: some View { HStack(spacing: 0) { Color.cream.ignoresSafeArea(edges: .horizontal); backdrop.ignoresSafeArea(edges: .horizontal) } }
 
     /// Red goes well with photos. Many of the built-in pictures are red themselves, and all of them stand out on blue.
-    private var backdrop: Color { reason != .settings && desk.work?.isPhoto == true ? .hot : Color(hex: 0x8DB8FF) }
+    private var backdrop: Color { theirs?.isPhoto == true ? .hot : Color(hex: 0x8DB8FF) }
+
+    private var theirs: Work? { Self.theirs(desk.work, for: reason) }
+
+    /// The picture they are waiting for. From Settings nobody waits for one, also when they looked at one before.
+    static func theirs(_ work: Work?, for reason: Desk.LockedBy) -> Work? { reason == .settings ? nil : work }
 
     private var heroPicture: (lines: Image, whole: Image) {
-        guard reason != .settings, let work = desk.work, let guide = work.guide else { return (Art.amaryllisLines, Art.amaryllis) }
+        guard let work = theirs, let guide = work.guide else { return (Art.amaryllisLines, Art.amaryllis) }
         return (Image(uiImage: guide.image), Image(uiImage: UIImage(cgImage: work.base)))
     }
 

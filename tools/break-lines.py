@@ -67,6 +67,8 @@ FinishedScreen lineLimit( | how large letters wrap
 FinishedScreen play.fill | a picture beside the words
 FinishedScreen isSaving = true | the second save of a double tap, too quick to see
 FinishedScreen if !hasLeft | only for the question about stars, which the simulator never asks
+UnlockScreen checkmark | a picture beside the words
+UnlockScreen isPaying = true | the second tap on the price, too quick to see
 Desk DrawingSaver( | the screen tests save to Photos
 """
 accepted = [(row.split(" ", 1)[0], row.split(" ", 1)[1].split(" | ")[0]) for row in accepted.strip().splitlines()]
