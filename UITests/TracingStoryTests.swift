@@ -337,9 +337,9 @@ final class TracingStoryTests: HandsOnTests {
         buttons(starting: "Full Shelf").tap()
         // The row in Settings behind this page has the same words, but no finger reaches it.
         XCTAssertTrue(app.staticTexts.matching(identifier: "Full Shelf").allElementsBoundByIndex.contains { $0.isHittable }, "the name of the plan")
-        let colors = pricePicture()
-        XCTAssertGreaterThan(colors.blue, 0.1, "the flower, half of it on blue")
-        XCTAssertGreaterThan(colors.other, 0.05, "and the flower itself")
+        let flower = pricePicture()
+        XCTAssertGreaterThan(flower.blue, 0.1, "the flower, half of it on blue")
+        XCTAssertGreaterThan(flower.other, 0.05, "and the flower itself")
         says("Trace anything you like", "All 130 pictures", "10 new pictures every month", "As many of your own photos as you like")
         for button in ["Not now", "Restore", "Terms", "Privacy"] { XCTAssertTrue(app.buttons[button].exists, button) }
         if !price.waitForExistence(timeout: 12), app.buttons["buy"].label == "Try again" { app.buttons["buy"].tap() }
