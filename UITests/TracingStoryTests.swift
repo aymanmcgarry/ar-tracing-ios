@@ -346,6 +346,7 @@ final class TracingStoryTests: HandsOnTests {
         XCTAssertTrue(price.waitForExistence(timeout: 60))
         XCTAssertTrue(price.label.contains("4.99") && price.label.contains("a month"), price.label)
         says("Renews every month until you cancel.")
+        fits("Not now")
         tap("Not now")
         tap("Close")
         putOnPaper("Amaryllis")
