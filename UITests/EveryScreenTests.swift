@@ -43,7 +43,7 @@ final class EveryScreenTests: HandsOnTests {
             app.buttons["myPhoto"].tap()
             see("Your 3 free photos are used.")
             try check("paid-photo")
-            app.buttons["buy"].tap()
+            tapPrice()
             XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 40))
             tap("Back to pictures")
             see("Pictures")

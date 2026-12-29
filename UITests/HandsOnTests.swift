@@ -90,6 +90,15 @@ class HandsOnTests: XCTestCase {
         (button ?? app.buttons[name].firstMatch).tap()
     }
 
+    /// The button with the price. The simulator loses a tap now and then, always after waiting for its own home screen.
+    /// When the page looks exactly as before after three seconds, that tap never arrived.
+    func tapPrice() {
+        let button = app.buttons["buy"], words = button.label
+        button.tap()
+        sleep(3)
+        if !app.alerts.firstMatch.exists, button.exists, button.isEnabled, button.label == words { button.tap() }
+    }
+
     func see(_ english: String, file: StaticString = #filePath, line: UInt = #line, patience: Double = 12) {
         let text = said(english)
         XCTAssertTrue(app.staticTexts[text].firstMatch.waitForExistence(timeout: patience), "can't see \(text)", file: file, line: line)

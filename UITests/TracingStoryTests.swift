@@ -152,7 +152,7 @@ final class TracingStoryTests: HandsOnTests {
         tap("Not now")
         app.buttons["myPhoto"].tap()
         see("Trace this one with Full Shelf")
-        app.buttons["buy"].tap()
+        tapPrice()
         XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 20), "carries on with the photo")
         tap("Back to pictures")
         shoot("18-pictures-paid")
@@ -342,7 +342,7 @@ final class TracingStoryTests: HandsOnTests {
         XCTAssertGreaterThan(flower.other, 0.05, "and the flower itself")
         says("Trace anything you like", "All 130 pictures", "10 new pictures every month", "As many of your own photos as you like")
         for button in ["Not now", "Restore", "Terms", "Privacy"] { XCTAssertTrue(app.buttons[button].exists, button) }
-        if !price.waitForExistence(timeout: 12), app.buttons["buy"].label == "Try again" { app.buttons["buy"].tap() }
+        if !price.waitForExistence(timeout: 12), app.buttons["buy"].label == "Try again" { tapPrice() }
         XCTAssertTrue(price.waitForExistence(timeout: 60))
         XCTAssertTrue(price.label.contains("4.99") && price.label.contains("a month"), price.label)
         says("Renews every month until you cancel.")
@@ -533,11 +533,11 @@ final class TracingStoryTests: HandsOnTests {
         XCTAssertEqual(app.buttons["buy"].label, "Try again")
         shoot("28-paid-screen-offline")
         try await bank.setSimulatedError(nil, forAPI: .loadProducts)
-        app.buttons["buy"].tap()
+        tapPrice()
         XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 12))
         XCTAssertTrue(price.label.contains("4.99") && price.label.contains("a month"), price.label)
         XCTAssertTrue(app.staticTexts["Renews every month until you cancel."].exists)
-        app.buttons["buy"].tap()
+        tapPrice()
         XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 40))
         XCTAssertTrue(app.alerts.firstMatch.label.contains("waiting for approval"))
         shoot("29-waiting-for-approval")
@@ -572,7 +572,7 @@ final class TracingStoryTests: HandsOnTests {
             lockedPicture.tap()
         }
         XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 20))
-        app.buttons["buy"].tap()
+        tapPrice()
         XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 40))
         app.alerts.buttons["OK"].tap()
         try bank.declineAskToBuyTransaction(identifier: await bank.firstPayment().identifier)
@@ -609,7 +609,7 @@ final class TracingStoryTests: HandsOnTests {
             lockedPicture.tap()
         }
         XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 20))
-        app.buttons["buy"].tap()
+        tapPrice()
         XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 40))
         tap("Back to pictures")
         see("Pictures")
@@ -680,7 +680,7 @@ final class TracingStoryTests: HandsOnTests {
         bank.timeRate = .realTime
         lockedPicture.tap()
         XCTAssertTrue(buttons(starting: "Subscribe").waitForExistence(timeout: 20))
-        app.buttons["buy"].tap()
+        tapPrice()
         XCTAssertTrue(app.buttons["Put it on my paper"].waitForExistence(timeout: 40), "it can be bought again")
         bank.resetToDefaultState()
         bank.clearTransactions()

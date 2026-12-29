@@ -89,9 +89,11 @@ final class Unlock {
         isOpen = receipt != nil
         standing = known
         alarm?.cancel()
-        guard let end = receipt?.expirationDate, end > .now else { return }
+        guard let end = receipt?.expirationDate else { return }
+        // Apple's list can still hold the month a moment after its end, and grace days go past it. Then it looks again every minute.
+        let pause = end > .now ? end.timeIntervalSinceNow + 1 : 60
         alarm = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(end.timeIntervalSinceNow + 1))
+            try? await Task.sleep(for: .seconds(pause))
             if !Task.isCancelled { await self?.look() }
         }
     }

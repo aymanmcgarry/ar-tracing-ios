@@ -54,6 +54,7 @@ Unlock await old.finish() | only iOS 27 hands out an old month, the screen tests
 Unlock Status.updates | Apple's other news arrives as well
 Unlock looking = mine | two looks at the very same moment
 Unlock alarm?.cancel() | a second alarm only looks once more
+Unlock Task.sleep(for: .seconds(pause)) | how soon after the end it looks
 Unlock end.timeIntervalSinceNow | how soon after the end it looks
 Unlock for wait in | how long it waits for a slow App Store
 Unlock Task.sleep(for: .seconds(wait)) | how long it waits for a slow App Store

@@ -127,9 +127,9 @@ final class UnlockTests: XCTestCase {
         for await _ in Transaction.unfinished { waiting += 1 }
         XCTAssertEqual(waiting, 0, "a payment that isn't put away comes back at every start")
         try bank.disableAutoRenewForTransaction(identifier: await bank.firstPayment().identifier)
-        let end = Date.now + 75
+        let end = Date.now + 150
         while quiet.isOpen, Date.now < end { try await Task.sleep(for: .milliseconds(200)) }
-        XCTAssertFalse(quiet.isOpen, "the month is over")
+        XCTAssertFalse(quiet.isOpen, "the month is over: \(quiet.standing)")
     }
 
     func testRestoreOnANewPhone() async throws {
