@@ -74,6 +74,14 @@ Desk DrawingSaver( | the screen tests save to Photos
 """
 accepted = [(row.split(" ", 1)[0], row.split(" ", 1)[1].split(" | ")[0]) for row in accepted.strip().splitlines()]
 
+# Mistakes someone else once hid in the app and no test noticed. In the new words, OLD is what stood there and ID the number of the break.
+planted = [
+    ("Unlock", "end.timeIntervalSinceNow + 1", "(Broken.now != ID ? OLD : end.timeIntervalSinceNow + 86400)", "looks a day after the end"),
+    ("ChoicesScreen", "desk.unlock.standing != .none", "(Broken.now != ID ? OLD : desk.unlock.isOpen)", "only while the plan is open"),
+    ("Drafts", "record.started, clips", "Broken.now != ID ? record.started : .now, clips", "forgets the day it was started"),
+    ("Stage", "Bubble(words: note)", "OLD.lineLimit(Broken.now != ID ? nil : 2)", "two lines at most"),
+]
+
 switch = """
 import Foundation
 enum Broken {
@@ -155,7 +163,7 @@ def build_in(line, spots):
     """Inner pieces first, then the ones around them."""
     for index, (a, b, kind, place) in enumerate(sorted(spots, key=lambda s: (s[1] - s[0], s[0]))):
         old = line[a:b]
-        new = {"turned around": f"Broken.flip({place}, {old})", "doubled": f"Broken.twice({place}, {old})", "left out": f"if Broken.now != {place} {{ {old} }}"}[kind]
+        new = {"turned around": f"Broken.flip({place}, {old})", "doubled": f"Broken.twice({place}, {old})", "left out": f"if Broken.now != {place} {{ {old} }}"}.get(kind) or kind.replace("OLD", old).replace("ID", str(place))
         line = line[:a] + new + line[b:]
         grown = len(new) - len(old)
         shift = new.index(old)
@@ -174,13 +182,19 @@ def plan_breaks(names):
         for number, a, b, kind in breaks(name, lines):
             if any(name == of and words in lines[number] for of, words in accepted): continue
             found.append({"id": len(found), "name": name, "file": file.relative_to(root), "line": number, "a": a, "b": b, "kind": kind, "words": lines[number][a:b].strip()})
+    for name, old, new, kind in planted:
+        if name not in names: continue
+        file = next((root / "OntoPaper").rglob(name + ".swift"))
+        (number, line), = [(n, line) for n, line in enumerate(file.read_text().splitlines()) if old in line]
+        a = line.index(old)
+        found.append({"id": len(found), "name": name, "file": file.relative_to(root), "line": number, "a": a, "b": a + len(old), "kind": kind, "words": old, "new": new})
     return found
 
 def write(found):
     for file in {one["file"] for one in found}:
         lines = (root / file).read_text().splitlines()
         for number in {one["line"] for one in found if one["file"] == file}:
-            spots = [[one["a"], one["b"], one["kind"], one["id"]] for one in found if one["file"] == file and one["line"] == number and not one.get("bad")]
+            spots = [[one["a"], one["b"], one.get("new", one["kind"]), one["id"]] for one in found if one["file"] == file and one["line"] == number and not one.get("bad")]
             lines[number] = build_in(lines[number], spots)
         (copy / file).write_text("\n".join(lines) + "\n")
 
