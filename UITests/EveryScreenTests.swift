@@ -135,4 +135,14 @@ final class EveryScreenTests: HandsOnTests {
         switches += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         visitAll { shoot("big-" + $0) }
     }
+
+    /// Next to each other, the words in Settings would break in the middle.
+    func testLargestTextGoesBelow() {
+        switches += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        open()
+        tap("Settings")
+        let row = buttons(starting: "Full Shelf").staticTexts
+        XCTAssertTrue(row.element(boundBy: 1).waitForExistence(timeout: 60), "the price")
+        XCTAssertGreaterThanOrEqual(row.element(boundBy: 1).frame.minY, row.element(boundBy: 0).frame.maxY - 1, "the price below the name")
+    }
 }

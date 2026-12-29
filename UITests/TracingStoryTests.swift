@@ -348,6 +348,8 @@ final class TracingStoryTests: HandsOnTests {
         says("Renews every month until you cancel.")
         fits("Not now")
         tap("Not now")
+        let row = buttons(starting: "Full Shelf").staticTexts
+        XCTAssertGreaterThan(row.element(boundBy: 1).frame.minX, row.element(boundBy: 0).frame.maxX, "the price beside the name")
         tap("Close")
         putOnPaper("Amaryllis")
         tap("Lock it here")
@@ -405,6 +407,12 @@ final class TracingStoryTests: HandsOnTests {
     func testAwayAndBack() {
         open()
         putOnPaper("Amaryllis")
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        app.activate()
+        // Without a running camera there is nothing to lock on.
+        let isBack = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: app.buttons["Lock it here"])
+        wait(for: [isBack], timeout: 12)
         tap("Lock it here")
         XCTAssertTrue(app.buttons["Finish"].waitForExistence(timeout: 5))
         // The page is looked at a second after locking. Without that there is nothing to compare with.

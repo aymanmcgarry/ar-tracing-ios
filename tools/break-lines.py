@@ -7,7 +7,7 @@
 Works on a copy, so the app itself never holds any of this. Every break is built in at once and sleeps until its number
 is called, which saves a build for each. A break: a condition turned around, a line left out, or a number doubled.
 """
-import concurrent.futures, os, pathlib, re, shutil, subprocess, sys, threading
+import concurrent.futures, os, pathlib, re, shutil, subprocess, sys, threading, time
 
 root = pathlib.Path(__file__).resolve().parent.parent
 copy = pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "broken"
@@ -15,7 +15,7 @@ copy = pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "broken"
 unit = lambda *names: ["OntoPaperTests/" + name for name in names]
 story = lambda *names: ["OntoPaperUITests/TracingStoryTests/" + name for name in names]
 plan = unit("PlanTests", "UnlockTests")
-settings = story("testEveryPageSaysAllOfIt", "testSettingsAndLockedPicture", "testAFailedCardClosesThePlan", "testACancelledPlanSaysUntilWhen", "testTheOtherButtons")
+settings = story("testEveryPageSaysAllOfIt", "testSettingsAndLockedPicture", "testAFailedCardClosesThePlan", "testACancelledPlanSaysUntilWhen", "testTheOtherButtons") + ["OntoPaperUITests/EveryScreenTests/testLargestTextGoesBelow"]
 keepers = {
     "Desk": unit("DeskTests", "PlanTests/testWhenTheMonthIsNotPaid", "PlanTests/testWhileItRenews", "AppTests/testTheFinishedPageTellsHowLongTheyDrew"),
     "Unlock": plan,
@@ -244,6 +244,8 @@ def main():
     def wake(phone):
         subprocess.run(["xcrun", "simctl", "bootstatus", phone, "-b"], stdout=subprocess.DEVNULL)
         subprocess.run(["xcrun", "simctl", "install", phone, app])
+        # Just after its start, a phone still loses taps.
+        if not quick: time.sleep(30)
     for phone in phones: wake(phone)
 
     def test(phone, place, tests):
@@ -267,7 +269,7 @@ def main():
         for line in job.stdout:
             last = line.strip() or last
             hit = re.search(r"NOTICED (.*)", line) or re.search(r"(\w+\.swift:\d+: error: -\[.*)", line) or re.search(r"(Restarting after .*)", line)
-            if hit: trouble = hit[1].strip(); job.terminate(); break
+            if hit: trouble = ("no answer to a tap: " if "can't see Pictures" in line and "HandsOnTests" in line else "") + hit[1].strip(); job.terminate(); break
         job.stdout.close()
         code = job.wait()
         clock.cancel()

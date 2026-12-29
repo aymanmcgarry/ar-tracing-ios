@@ -83,8 +83,8 @@ class HandsOnTests: XCTestCase {
     func tap(_ english: String, file: StaticString = #filePath, line: UInt = #line) {
         let name = said(english)
         // While a new screen fades in, the app ignores taps for 0.4 seconds, so that a double tap doesn't press something on it. People are slower than this test.
-        if !app.buttons[name].firstMatch.exists, app.buttons[name].firstMatch.waitForExistence(timeout: 12) { usleep(600_000) }
         XCTAssertTrue(app.buttons[name].firstMatch.waitForExistence(timeout: 12), "no button called \(name)", file: file, line: line)
+        usleep(600_000)
         // A page on top of another can have the same button, such as Close.
         let button = app.buttons.matching(identifier: name).allElementsBoundByIndex.last { $0.isHittable }
         (button ?? app.buttons[name].firstMatch).tap()
@@ -129,8 +129,8 @@ class HandsOnTests: XCTestCase {
     func open() {
         launch()
         tap("Choose a picture")
-        // Right after a simulator starts, it can lose a tap. testFirstDrawing doesn't get this second try.
-        if !app.staticTexts[said("Pictures")].firstMatch.waitForExistence(timeout: 6), app.buttons[said("Choose a picture")].exists { tap("Choose a picture") }
+        // Right after a simulator starts, it can lose a tap. testFirstDrawing doesn't get these other tries.
+        for _ in 0..<3 where !app.staticTexts[said("Pictures")].firstMatch.waitForExistence(timeout: 6) && app.buttons[said("Choose a picture")].exists { tap("Choose a picture") }
         see("Pictures")
     }
 }
