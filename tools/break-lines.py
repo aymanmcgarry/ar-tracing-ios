@@ -166,7 +166,7 @@ def build_in(line, spots):
         new = {"turned around": f"Broken.flip({place}, {old})", "doubled": f"Broken.twice({place}, {old})", "left out": f"if Broken.now != {place} {{ {old} }}"}.get(kind) or kind.replace("OLD", old).replace("ID", str(place))
         line = line[:a] + new + line[b:]
         grown = len(new) - len(old)
-        shift = new.index(old)
+        shift = max(new.find(old), 0)
         for other in spots:
             if other[3] == place: continue
             if other[0] >= b: other[0] += grown; other[1] += grown
