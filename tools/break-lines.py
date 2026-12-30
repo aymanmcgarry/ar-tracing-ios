@@ -258,8 +258,11 @@ def main():
     def wake(phone):
         subprocess.run(["xcrun", "simctl", "bootstatus", phone, "-b"], stdout=subprocess.DEVNULL)
         subprocess.run(["xcrun", "simctl", "install", phone, app])
-        # Just after its start, a phone still loses taps.
-        if not quick: time.sleep(30)
+        # Just after its start, a phone still loses taps. One test that doesn't count gets it going.
+        if quick: return
+        time.sleep(20)
+        try: run(["xcodebuild", "test-without-building", *common, "-destination", f"id={phone}", "-only-testing:" + story("testSettingsAndLockedPicture")[0]], timeout=300)
+        except subprocess.TimeoutExpired: pass
     for phone in phones: wake(phone)
 
     def test(phone, place, tests):

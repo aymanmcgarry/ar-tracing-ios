@@ -4,11 +4,14 @@ import XCTest
 /// Goes past every screen once, for Apple's accessibility check and again with the largest text.
 final class EveryScreenTests: HandsOnTests {
     func testAppleFindsNothingHardToUse() throws {
+        // Apple's check looks at every screen for a while. On a slow Mac, all of them together once took more than eight minutes.
+        executionTimeAllowance = 1200
         try audit { check in try visitAll(check) }
     }
 
     /// Screens that only some people get to see.
     func testAppleFindsNothingHardToUseOnRarerScreens() throws {
+        executionTimeAllowance = 1200
         let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
         bank.resetToDefaultState()
         bank.clearTransactions()
@@ -137,7 +140,10 @@ final class EveryScreenTests: HandsOnTests {
     }
 
     /// Next to each other, the words in Settings would break in the middle.
-    func testLargestTextGoesBelow() {
+    func testLargestTextGoesBelow() throws {
+        let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
+        bank.resetToDefaultState()
+        bank.clearTransactions()
         switches += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         open()
         tap("Settings")

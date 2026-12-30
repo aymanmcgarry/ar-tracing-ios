@@ -46,7 +46,7 @@ while IFS= read -r line; do
       || { grep -E 'error:' "$out/languages.log" | sort -u; exit 1; }
   fi
   # In the first minutes after a simulator starts, Apple's test store often doesn't answer. A failed test gets one more try, and the list shows both.
-  xcodebuild test-without-building "${common[@]}" -destination "id=$phone" "${picks[@]}" -retry-tests-on-failure -test-iterations 2 -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 600 -resultBundlePath "$RUNNER_TEMP/$name.xcresult" > "$out/$name.log" 2>&1 || bad=1
+  xcodebuild test-without-building "${common[@]}" -destination "id=$phone" "${picks[@]}" -retry-tests-on-failure -test-iterations 2 -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 1200 -resultBundlePath "$RUNNER_TEMP/$name.xcresult" > "$out/$name.log" 2>&1 || bad=1
   grep -E ' error: |^Test Case .*(passed|failed|skipped)' "$out/$name.log"
   xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$name.xcresult" --output-path "$RUNNER_TEMP/$name" > /dev/null
   # The copies the tests made themselves, should Xcode have lost its own.
