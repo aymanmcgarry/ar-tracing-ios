@@ -7,7 +7,7 @@
 Works on a copy, so the app itself never holds any of this. Every break is built in at once and sleeps until its number
 is called, which saves a build for each. A break: a condition turned around, a line left out, or a number doubled.
 """
-import concurrent.futures, os, pathlib, re, shutil, subprocess, sys, threading, time
+import collections, concurrent.futures, os, pathlib, re, shutil, subprocess, sys, threading, time
 
 root = pathlib.Path(__file__).resolve().parent.parent
 copy = pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "broken"
@@ -283,11 +283,13 @@ def main():
                                cwd=copy, env=mine, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
         clock = threading.Timer(600 if quick else 900, job.kill)
         clock.start()
-        last, trouble = "", None
+        last, trouble, recent = "", None, collections.deque(maxlen=40)
         # The first failure is enough, so nothing after it has to run.
         for line in job.stdout:
             last = line.strip() or last
+            recent.append(line.rstrip()[:200])
             hit = re.search(r"NOTICED (.*)", line) or re.search(r"(\w+\.swift:\d+: error: -\[.*)", line) or re.search(r"(Restarting after .*)", line)
+            if hit and place < 0: print("\n".join(recent), flush=True)
             if hit: trouble = ("no answer to a tap: " if "can't see Pictures" in line and "HandsOnTests" in line else "") + hit[1].strip(); job.terminate(); break
         job.stdout.close()
         code = job.wait()

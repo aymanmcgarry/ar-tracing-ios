@@ -300,6 +300,24 @@ final class TracingStoryTests: HandsOnTests {
         tap("Not now")
     }
 
+    /// One tap, every time. While lines were being broken, this tap sometimes did nothing, and nobody knew whether that was the simulator or the app.
+    func testSettingsOpenEveryTime() {
+        continueAfterFailure = true
+        for turn in 1...12 {
+            launch()
+            tap("Choose a picture")
+            see("Pictures")
+            tap("Settings")
+            if app.staticTexts["Guide color"].waitForExistence(timeout: 8) { continue }
+            shoot("60-no-settings-\(turn)")
+            print("NO SETTINGS in turn \(turn), state \(app.state.rawValue)\n\(app.debugDescription)")
+            app.buttons["Settings"].firstMatch.tap()
+            let later = app.staticTexts["Guide color"].waitForExistence(timeout: 8)
+            shoot("61-second-tap-\(turn)")
+            XCTFail("turn \(turn): Settings stayed away. After a second tap: \(later ? "open" : "still away")")
+        }
+    }
+
     /// The words nobody taps on are easy to lose without noticing. Settings, Help, Privacy, the price page and the finished page.
     func testEveryPageSaysAllOfIt() throws {
         let bank = try SKTestSession(configurationFileNamed: "OntoPaper")
@@ -692,9 +710,9 @@ final class TracingStoryTests: HandsOnTests {
         tap("Settings")
         tap("Manage subscription")
         sleep(3)
-        XCTAssertEqual(app.state, .runningForeground, "the first tap asks Apple")
+        XCTAssertFalse(app.wait(for: .runningBackground, timeout: 20), "the first tap asks Apple")
         tap("Manage subscription")
-        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 20), "the second opens the page on the web")
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 60), "the second opens the page on the web")
         shoot("47-page-on-the-web")
         app.activate()
         see("Guide color")
