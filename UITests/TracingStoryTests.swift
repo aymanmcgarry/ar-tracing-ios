@@ -345,7 +345,8 @@ final class TracingStoryTests: HandsOnTests {
             XCTAssertEqual(colors.filter { app.buttons[$0].isSelected }, [color], "the one they picked, and no other")
         }
         tap("Help")
-        see("Help")
+        // The row in Settings behind it is called Help, too.
+        XCTAssertTrue(app.staticTexts.matching(identifier: "Help").allElementsBoundByIndex.contains { $0.isHittable }, "the title")
         says("won’t stay on the paper", "Rest it on something steady", "can’t see the whole page", "Raise the phone a little", "looks blurry", "phone is too close",
              "too busy, or too few", "Move the Detail slider", "stop and finish later", "Your drawing waits at the top", "How do free photos count", "when you first lock it",
              "What is in Full Shelf", "10 new ones every month", "How do I cancel", "tap Manage subscription, or open Settings", "when my plan ends", "Nothing is deleted",

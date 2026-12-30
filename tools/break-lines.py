@@ -272,8 +272,8 @@ def main():
             trouble = test_once(phone, place, tests)
             # Xcode keeps a thick report of every run, and together they fill the Mac.
             if quick is False: shutil.rmtree(made / "Logs/Test", ignore_errors=True)
-            # A screen test that is stopped halfway leaves a phone on which nothing starts any more.
-            if trouble and not quick: subprocess.run(["xcrun", "simctl", "shutdown", phone], stderr=subprocess.DEVNULL); wake(phone)
+            # A screen test that is stopped halfway leaves a phone on which nothing starts any more, or that loses taps. An empty one doesn't.
+            if trouble and not quick: subprocess.run(["xcrun", "simctl", "shutdown", phone], stderr=subprocess.DEVNULL); subprocess.run(["xcrun", "simctl", "erase", phone]); wake(phone)
             if not (trouble or "").startswith("no answer"): return trouble
         return trouble
 

@@ -43,6 +43,11 @@ if [[ -n $app ]]; then
   if find "$app" -name '*.lproj' ! -name 'en.lproj' ! -name 'Base.lproj' | grep .; then no "unreleased languages are in the finished app"; else ok "only English"; fi
   # Every link in the app has to open.
   for link in $(grep -oE 'https://[^"]+' OntoPaper/Start/Facts.swift); do
+    # Behind this one lies a sign-in page that only answers browsers, so it is enough that Apple leads there. A screen test opens it in Safari.
+    if [[ $link == https://apps.apple.com/account/subscriptions ]]; then
+      if curl -s -o /dev/null --max-time 30 -w '%{redirect_url}' "$link" | grep -q '^https://account.apple.com/.*subscriptions'; then ok "leads to Apple's list: $link"; else no "doesn't lead to Apple's list: $link"; fi
+      continue
+    fi
     if curl -sfL -o /dev/null --max-time 30 "$link"; then ok "opens: $link"; else no "doesn't open: $link"; fi
   done
   du -sh "$app"
