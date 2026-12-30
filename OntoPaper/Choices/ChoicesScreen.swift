@@ -10,6 +10,7 @@ struct ChoicesScreen: View {
     @State private var message: String?
     @State private var showsPay = false
     @State private var managesPlan = false
+    @State private var askedForPlanPage = false
 
     enum Page: String, Identifiable { case stand, help, privacy; var id: Self { self } }
 
@@ -48,7 +49,7 @@ struct ChoicesScreen: View {
                     } else {
                         row("Full Shelf", detail: desk.unlock.line) { showsPay = true }
                     }
-                    if desk.unlock.standing != .none { row("Manage subscription") { managesPlan = true } }
+                    if desk.unlock.standing != .none { row("Manage subscription") { managePlan() } }
                     row("Restore subscription") { Task { message = await desk.unlock.restore() ? String(localized: "Everything is open again.") : String(localized: "No running plan was found for this Apple Account.") } }
                     row("Help") { page = .help }
                     // Without a mail app on the phone, they at least get the address.
@@ -76,6 +77,13 @@ struct ChoicesScreen: View {
     }
 
     private var line: some View { Rectangle().fill(Color.ink.opacity(0.1)).frame(height: 1) }
+
+    /// On iOS 27, Apple's page sometimes doesn't come and nothing says so. Whoever taps again gets the same page on the web.
+    private func managePlan() {
+        if askedForPlanPage { return open(Facts.subscriptions) }
+        askedForPlanPage = true
+        managesPlan = !Facts.isTest("-noPlanPage")
+    }
 
     /// With the largest letters, the second text goes below the first. Next to each other, words would break in the middle.
     private func sideBySide(@ViewBuilder _ first: () -> some View, @ViewBuilder with second: () -> some View) -> some View {

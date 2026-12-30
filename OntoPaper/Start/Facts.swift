@@ -11,6 +11,8 @@ enum Facts {
     static let terms = URL(string: "https://jobcatcherapp.com/terms")!
     static let privacyPage = URL(string: "https://jobcatcherapp.com/privacy/onto-paper")!
     static let helpPage = URL(string: "https://jobcatcherapp.com/support/onto-paper")!
+    /// Apple's own page with everyone's subscriptions. It asks for the Apple Account.
+    static let subscriptions = URL(string: "https://apps.apple.com/account/subscriptions")!
     static let address = "inquiries@jobcatcherapp.com"
     static let mail = URL(string: "mailto:\(address)?subject=Onto%20Paper")!
 

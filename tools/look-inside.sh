@@ -30,7 +30,7 @@ python3 tools/next-pictures.py || bad=1
 
 app=${1:-}
 if [[ -n $app ]]; then
-  for word in freshStart cameraRefused DEMO_PAPER DEMO_DRAWN DEMO_PHOTO PretendPaper example.com; do
+  for word in freshStart cameraRefused noPlanPage DEMO_PAPER DEMO_DRAWN DEMO_PHOTO PretendPaper example.com; do
     if strings -a "$app/OntoPaper" | grep -q -- "$word"; then no "'$word' is in the finished app"; else ok "'$word' isn't in the finished app"; fi
   done
   if find "$app" -name '*.storekit' -o -name 'paper.jpg' -o -name 'drawn.jpg' -o -name 'toy-car.png' -o -name '*.xctest' | grep .; then no "test files are in the finished app"; else ok "no test files"; fi

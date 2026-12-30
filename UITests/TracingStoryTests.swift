@@ -679,6 +679,24 @@ final class TracingStoryTests: HandsOnTests {
         bank.clearTransactions()
     }
 
+    /// Apple's page to cancel sometimes doesn't come on iOS 27. Here it never does, so the second tap has to lead somewhere.
+    @MainActor
+    func testThePageToCancelDoesNotCome() throws {
+        switches.append("-noPlanPage")
+        let bank = try subscribe()
+        tap("Settings")
+        tap("Manage subscription")
+        sleep(3)
+        XCTAssertEqual(app.state, .runningForeground, "the first tap asks Apple")
+        tap("Manage subscription")
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 20), "the second opens the page on the web")
+        shoot("47-page-on-the-web")
+        app.activate()
+        see("Guide color")
+        bank.resetToDefaultState()
+        bank.clearTransactions()
+    }
+
     /// On iOS 27, buying again after the plan had ended handed out the old month and sold nothing.
     @MainActor
     func testComingBackAfterThePlanEnded() async throws {
