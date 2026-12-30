@@ -68,6 +68,8 @@ FinishedScreen lineLimit( | how large letters wrap
 FinishedScreen play.fill | a picture beside the words
 FinishedScreen isSaving = true | the second save of a double tap, too quick to see
 FinishedScreen if !hasLeft | only for the question about stars, which the simulator never asks
+ChoicesScreen if item == choices.guideColor { Circle() | the ring around the color, the test reads which one is picked
+OntoPaperApp if presence == .active | the moment before counts as well, and does the same
 UnlockScreen checkmark | a picture beside the words
 UnlockScreen isPaying = true | the second tap on the price, too quick to see
 Desk DrawingSaver( | the screen tests save to Photos

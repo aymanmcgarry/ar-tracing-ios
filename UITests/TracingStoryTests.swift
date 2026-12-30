@@ -159,8 +159,11 @@ final class TracingStoryTests: HandsOnTests {
         tap("Settings")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Renews '")).firstMatch.waitForExistence(timeout: 8))
         shoot("30-settings-with-plan")
+        let before = XCUIScreen.main.screenshot().pngRepresentation
         tap("Manage subscription")
         sleep(4)
+        // iOS 27 sometimes shows nothing. testThePageToCancelDoesNotCome is about that.
+        if #unavailable(iOS 27) { XCTAssertNotEqual(XCUIScreen.main.screenshot().pngRepresentation, before, "Apple's page") }
         shoot("31-manage-subscription")
         app.terminate()
         bank.clearTransactions()
@@ -313,6 +316,8 @@ final class TracingStoryTests: HandsOnTests {
         }
         open()
         tap("Settings")
+        // A simulator that has just started loses a tap here. testSettingsAndLockedPicture doesn't get this second try.
+        if !app.staticTexts["Guide color"].waitForExistence(timeout: 5), app.buttons["Settings"].isHittable { tap("Settings") }
         says("Settings", "Guide color", "Make a time-lapse", "Onto Paper 1.")
         see("Settings")
         let colors = ["Red", "Blue", "Green", "Pink", "Black"]
