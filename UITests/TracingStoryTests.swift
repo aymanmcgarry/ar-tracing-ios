@@ -350,6 +350,7 @@ final class TracingStoryTests: HandsOnTests {
         tap("Not now")
         let row = buttons(starting: "Full Shelf").staticTexts
         XCTAssertGreaterThan(row.element(boundBy: 1).frame.minX, row.element(boundBy: 0).frame.maxX, "the price beside the name")
+        XCTAssertGreaterThan(row.element(boundBy: 1).frame.maxX, buttons(starting: "Full Shelf").frame.maxX - 2, "at the end of the row")
         tap("Close")
         putOnPaper("Amaryllis")
         tap("Lock it here")
