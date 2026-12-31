@@ -1,0 +1,114 @@
+welcome: Dynamic Type font sizes are partially unsupported | Choose a picture | 9 (28.0, 1086.0, 764.0, 58.0)
+welcome: Dynamic Type font sizes are partially unsupported | Trace it onto paper | 48 (28.0, 978.0, 403.5, 55.5)
+welcome: Dynamic Type font sizes are partially unsupported | Pick one of 24 free pictures, look through your phone and follow the lines. No account. | 48 (28.0, 1045.5, 661.0, 20.5)
+pictures: Contrast nearly passed | 3 left for free | 48 (40.0, 203.5, 96.5, 19.5)
+pictures: Contrast failed | Amaryllis | 48 (20.0, 422.0, 385.5, 214.0) | measured 1.0
+pictures: Contrast failed | Crown imperial | 48 (20.0, 645.0, 385.5, 214.0) | measured 1.0
+pictures: Contrast failed | Tiger flower | 48 (414.5, 422.0, 385.5, 180.0) | measured 1.0
+pictures: Contrast failed | Moss rose | 48 (414.5, 611.0, 385.5, 214.0) | measured 1.0
+pictures: Contrast failed | Poppy | 48 (414.5, 834.0, 385.5, 214.0) | measured 1.0
+pictures: Dynamic Type font sizes are partially unsupported | Striped tulip | 48 (20.0, 868.0, 385.5, 214.0)
+pictures: Dynamic Type font sizes are partially unsupported | Hummingbirds | 48 (40.0, 301.5, 170.5, 29.0)
+pictures: Dynamic Type font sizes are partially unsupported | New pictures | 48 (40.0, 281.5, 91.5, 18.0)
+pictures: Dynamic Type font sizes are partially unsupported | 3 left for free | 48 (40.0, 203.5, 96.5, 19.5)
+pictures: Dynamic Type font sizes are partially unsupported | Poppy | 48 (414.5, 834.0, 385.5, 214.0)
+pictures: Dynamic Type font sizes are partially unsupported | Birds | 9 (169.5, 362.0, 44.0, 44.0)
+pictures: Dynamic Type font sizes are partially unsupported | Use my photo | 48 (40.0, 165.0, 168.0, 32.5)
+pictures: Dynamic Type font sizes are partially unsupported | Pictures | 48 (20.0, 76.0, 141.5, 46.0)
+pictures: Dynamic Type font sizes are partially unsupported | Sea life | 9 (235.5, 362.0, 54.5, 44.0)
+pictures: Dynamic Type font sizes are partially unsupported | Flowers | 9 (24.0, 362.0, 57.5, 44.0)
+pictures: Dynamic Type font sizes are partially unsupported | Fruit | 9 (103.5, 362.0, 44.0, 44.0)
+pictures: Dynamic Type font sizes are partially unsupported | Crown imperial | 48 (20.0, 645.0, 385.5, 214.0)
+pictures: Dynamic Type font sizes are partially unsupported | Amaryllis | 48 (20.0, 422.0, 385.5, 214.0)
+pictures: Dynamic Type font sizes are partially unsupported | Moss rose | 48 (414.5, 611.0, 385.5, 214.0)
+pictures: Dynamic Type font sizes are partially unsupported | Tiger flower | 48 (414.5, 422.0, 385.5, 180.0)
+months: Contrast failed | Gould’s inca | 48 (154.0, 1084.0, 77.0, 17.0) | measured 1.2358523442881948
+months: Contrast failed | Blue-tufted starthroat | 48 (428.5, 1050.0, 142.5, 17.0) | measured 1.2728243782757345
+months: Potentially inaccessible text | ? | 
+months: Potentially inaccessible text | ? | 
+months: Potentially inaccessible text | ? | 
+months: Potentially inaccessible text | ? | 
+settings: Contrast failed | Onto Paper 1.0 | 48 (363.25, 940.5, 93.5, 17.0) | measured 1.4167388486077943
+settings: Potentially inaccessible text | ? | 
+settings: Potentially inaccessible text | ? | 
+settings: Potentially inaccessible text | ? | 
+help: Contrast failed | Every picture, 10 new ones every month in an app update, and as many of your own photos as you like. Tracing itself is free, with every tool. | 48 (144.0, 926.5, 529.0, 61.5) | measured 1.3685268067812277
+help: Contrast failed | Open Settings here and tap Manage subscription, or open Settings on your iPhone, tap your name, then Subscriptions. It stays open until the month you paid for is over. | 48 (144.0, 1034.0, 532.0, 61.5) | measured 1.1760816769349767
+help: Contrast failed | What happens when my plan ends? | 48 (144.0, 1113.5, 291.5, 22.0) | measured 4.380484951961008
+help: Contrast failed | Nothing is deleted. You can still finish every drawing you have started, and the 24 free pictures stay free. | 48 (144.0, 1141.5, 475.5, 41.0) | measured 10.58085317280674
+help: Potentially inaccessible text | ? | 
+help: Potentially inaccessible text | ? | 
+help: Potentially inaccessible text | ? | 
+help: Potentially inaccessible text | ? | 
+privacy: Potentially inaccessible text | ? | 
+look: Dynamic Type font sizes are partially unsupported | Lines | 9 (537.5, 972.0, 254.5, 44.0)
+look: Dynamic Type font sizes are partially unsupported | Put it on my paper | 9 (24.0, 1094.0, 772.0, 58.0)
+look: Dynamic Type font sizes are partially unsupported | Shading | 9 (282.5, 972.0, 255.0, 44.0)
+look: Dynamic Type font sizes are partially unsupported | Detail | 48 (24.0, 1045.75, 46.0, 20.5)
+look: Dynamic Type font sizes are partially unsupported | Photo | 9 (28.0, 972.0, 254.5, 44.0)
+look: Dynamic Type font sizes are partially unsupported | Amaryllis | 48 (373.5, 85.75, 73.0, 20.5)
+stand: Dynamic Type font sizes are partially unsupported | About 8 inches up, with the camera hanging over the edge. Books, a tall glass or a stand all work. Then both hands are free. | 48 (28.0, 1035.0, 739.0, 41.0)
+stand: Dynamic Type font sizes are partially unsupported | Continue | 9 (28.0, 1094.0, 764.0, 58.0)
+stand: Dynamic Type font sizes are partially unsupported | Rest your phone above the paper | 48 (28.0, 979.5, 536.0, 43.5)
+place: Dynamic Type font sizes are partially unsupported | Reset | 48 (376.0, 87.0, 65.75, 19.675003051757812)
+place: Dynamic Type font sizes are partially unsupported | Lock it here | 48 (24.0, 1094.0, 772.0, 58.0)
+place: Dynamic Type font sizes are partially unsupported | Move it where you want the drawing | 48 (277.0, 1060.5, 266.0, 19.5)
+locked: Dynamic Type font sizes are partially unsupported | Hold to hide | 48 (24.0, 1098.0, 644.0, 54.0)
+locked: Dynamic Type font sizes are partially unsupported | Part by part | 48 (280.0, 976.25, 112.5, 19.5)
+locked: Dynamic Type font sizes are partially unsupported | Finish | 9 (678.0, 1098.0, 118.0, 54.0)
+locked: Dynamic Type font sizes are partially unsupported | Fade | 48 (24.0, 1051.75, 38.0, 20.5)
+locked: Dynamic Type font sizes are partially unsupported | Lift to look | 48 (464.0, 976.25, 80.0, 19.5)
+locked: Dynamic Type font sizes are partially unsupported | Locked in place | 48 (341.5, 86.42500305175781, 135.25, 19.5)
+which-hand: Potentially inaccessible text | ? | 
+which-hand: Dynamic Type font sizes are partially unsupported | Right hand | 9 (340.0, 881.0, 135.0, 50.0)
+which-hand: Dynamic Type font sizes are partially unsupported | The parts come in an order that keeps your hand off finished lines. | 48 (197.0, 826.5, 276.0, 38.5)
+which-hand: Dynamic Type font sizes are partially unsupported | Which hand do you draw with? | 48 (207.25, 792.5, 255.5, 22.0)
+which-hand: Dynamic Type font sizes are partially unsupported | Left hand | 9 (195.0, 881.0, 135.0, 50.0)
+part: Dynamic Type font sizes are partially unsupported | Hold to hide | 48 (24.0, 1098.0, 644.0, 54.0)
+part: Dynamic Type font sizes are partially unsupported | Finish | 9 (678.0, 1098.0, 118.0, 54.0)
+part: Dynamic Type font sizes are partially unsupported | Fade | 48 (24.0, 1051.75, 38.0, 20.5)
+part: Dynamic Type font sizes are partially unsupported | Part 2 of 6 | 48 (346.0, 976.25, 78.0, 19.5)
+part: Dynamic Type font sizes are partially unsupported | Locked in place | 48 (341.5, 86.42500305175781, 135.25, 19.5)
+keep-going: Contrast nearly passed | 3 left for free | 48 (40.0, 447.5, 96.5, 19.5)
+keep-going: Contrast failed | Amaryllis | 48 (20.0, 666.0, 385.5, 214.0) | measured 1.0
+keep-going: Contrast failed | Crown imperial | 48 (20.0, 889.0, 385.5, 214.0) | measured 1.0
+keep-going: Contrast failed | Striped tulip | 48 (20.0, 1112.0, 385.5, 214.0) | measured 17.983870440796338
+keep-going: Contrast failed | Tiger flower | 48 (414.5, 666.0, 385.5, 180.0) | measured 1.0
+keep-going: Contrast failed | Moss rose | 48 (414.5, 855.0, 385.5, 214.0) | measured 1.0
+keep-going: Contrast failed | Poppy | 48 (414.5, 1078.0, 385.5, 214.0) | measured 15.07335485964202
+keep-going: Contrast nearly passed | Continue | 48 (60.0, 319.25, 68.0, 19.5)
+keep-going: Dynamic Type font sizes are partially unsupported | Hummingbirds | 48 (40.0, 545.5, 170.5, 29.0)
+keep-going: Dynamic Type font sizes are partially unsupported | 3 left for free | 48 (40.0, 447.5, 96.5, 19.5)
+keep-going: Dynamic Type font sizes are partially unsupported | Crown imperial | 48 (20.0, 889.0, 385.5, 214.0)
+keep-going: Dynamic Type font sizes are partially unsupported | Amaryllis | 48 (20.0, 666.0, 385.5, 214.0)
+keep-going: Dynamic Type font sizes are partially unsupported | Pictures | 48 (20.0, 76.0, 141.5, 46.0)
+keep-going: Dynamic Type font sizes are partially unsupported | Birds | 9 (169.5, 606.0, 44.0, 44.0)
+keep-going: Dynamic Type font sizes are partially unsupported | Continue | 48 (60.0, 319.25, 68.0, 19.5)
+keep-going: Dynamic Type font sizes are partially unsupported | Amaryllis | 48 (40.0, 190.0, 118.0, 32.5)
+keep-going: Dynamic Type font sizes are partially unsupported | Sea life | 9 (235.5, 606.0, 54.5, 44.0)
+keep-going: Dynamic Type font sizes are partially unsupported | Started today | 48 (40.0, 226.5, 99.5, 19.5)
+keep-going: Dynamic Type font sizes are partially unsupported | Fruit | 9 (103.5, 606.0, 44.0, 44.0)
+keep-going: Dynamic Type font sizes are partially unsupported | New pictures | 48 (40.0, 525.5, 91.5, 18.0)
+keep-going: Dynamic Type font sizes are partially unsupported | Moss rose | 48 (414.5, 855.0, 385.5, 214.0)
+keep-going: Dynamic Type font sizes are partially unsupported | Flowers | 9 (24.0, 606.0, 57.5, 44.0)
+keep-going: Dynamic Type font sizes are partially unsupported | Keep going | 48 (20.0, 138.0, 94.0, 22.0)
+keep-going: Dynamic Type font sizes are partially unsupported | Tiger flower | 48 (414.5, 666.0, 385.5, 180.0)
+keep-going: Dynamic Type font sizes are partially unsupported | Use my photo | 48 (40.0, 409.0, 168.0, 32.5)
+finished: Contrast nearly passed | Done | 9 (736.0, 74.0, 60.0, 44.0)
+finished: Contrast failed | A short video of your drawing | 48 (42.0, 1039.0, 187.0, 17.0) | measured 4.531502282481799
+finished: Dynamic Type font sizes are partially unsupported | Save | 9 (24.0, 1088.0, 381.0, 58.0)
+finished: Dynamic Type font sizes are partially unsupported | You drew that | 48 (265.25, 132.0, 289.5, 55.5)
+finished: Dynamic Type font sizes are partially unsupported | A short video of your drawing | 48 (42.0, 1039.0, 187.0, 17.0)
+finished: Dynamic Type font sizes are partially unsupported | Share | 9 (415.0, 1088.0, 381.0, 58.0)
+finished: Dynamic Type font sizes are partially unsupported | Done | 9 (736.0, 74.0, 60.0, 44.0)
+finished: Dynamic Type font sizes are partially unsupported | Time-lapse next time | 48 (42.0, 1016.5, 165.0, 20.5)
+moved: Dynamic Type font sizes are partially unsupported | I’ll drag it | 9 (415.0, 1094.0, 381.0, 58.0)
+moved: Dynamic Type font sizes are partially unsupported | Line up | 9 (24.0, 1094.0, 381.0, 58.0)
+moved: Dynamic Type font sizes are partially unsupported | Your phone moved a little | 48 (24.0, 1019.0, 314.5, 32.5)
+moved: Dynamic Type font sizes are partially unsupported | The guide and your drawing may no longer match. | 48 (24.0, 1059.5, 382.0, 20.5)
+moved: Dynamic Type font sizes are partially unsupported | Phone moved | 48 (344.0, 86.42500305175781, 128.0, 19.5)
+camera-off: Dynamic Type font sizes are partially unsupported | Open iPhone Settings | 9 (28.0, 1026.0, 764.0, 58.0)
+camera-off: Dynamic Type font sizes are partially unsupported | The camera is off | 48 (28.0, 923.5, 302.5, 46.0)
+camera-off: Dynamic Type font sizes are partially unsupported | Back to pictures | 9 (346.5, 1112.0, 127.0, 20.5)
+camera-off: Dynamic Type font sizes are partially unsupported | Onto Paper needs it to show your sheet of paper. Your picture is waiting. | 48 (28.0, 981.5, 553.5, 20.5)
+camera-off: Text clipped | The camera is off | 48 (28.0, 923.5, 302.5, 46.0)

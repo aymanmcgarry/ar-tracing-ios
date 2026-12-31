@@ -1,0 +1,49 @@
+look-photo: Dynamic Type font sizes are partially unsupported | Lines | 9 (537.5, 914.0, 254.5, 44.0)
+look-photo: Dynamic Type font sizes are partially unsupported | Remove background | 48 (24.0, 1045.75, 160.5, 20.5)
+look-photo: Dynamic Type font sizes are partially unsupported | Put it on my paper | 9 (24.0, 1094.0, 772.0, 58.0)
+look-photo: Dynamic Type font sizes are partially unsupported | My photo | 48 (372.5, 85.75, 75.0, 20.5)
+look-photo: Dynamic Type font sizes are partially unsupported | Photo | 9 (28.0, 914.0, 254.5, 44.0)
+look-photo: Dynamic Type font sizes are partially unsupported | Shading | 9 (282.5, 914.0, 255.0, 44.0)
+look-photo: Dynamic Type font sizes are partially unsupported | Detail | 48 (24.0, 987.75, 46.0, 20.5)
+filming: Dynamic Type font sizes are partially unsupported | Finish | 9 (678.0, 1098.0, 118.0, 54.0)
+filming: Dynamic Type font sizes are partially unsupported | Lift to look | 48 (464.0, 976.25, 80.0, 19.5)
+filming: Dynamic Type font sizes are partially unsupported | Part by part | 48 (280.0, 976.25, 112.5, 19.5)
+filming: Dynamic Type font sizes are partially unsupported | Hold to hide | 48 (24.0, 1098.0, 644.0, 54.0)
+filming: Dynamic Type font sizes are partially unsupported | Fade | 48 (24.0, 1051.75, 38.0, 20.5)
+filming: Dynamic Type font sizes are partially unsupported | Locked in place | 48 (341.5, 86.42500305175781, 135.25, 19.5)
+filming: Dynamic Type font sizes are partially unsupported | Filming time-lapse | 48 (328.5, 128.0, 163.5, 32.0)
+finished-film: Contrast nearly passed | Done | 9 (736.0, 74.0, 60.0, 44.0)
+finished-film: Contrast failed | Time-lapse, 1 second | 48 (108.0, 1009.25, 162.5, 20.5) | measured 4.6049470162382695
+finished-film: Dynamic Type font sizes are partially unsupported | Done | 9 (736.0, 74.0, 60.0, 44.0)
+finished-film: Dynamic Type font sizes are partially unsupported | Time-lapse, 1 second | 48 (108.0, 1009.25, 162.5, 20.5)
+finished-film: Dynamic Type font sizes are partially unsupported | Save | 9 (24.0, 1088.0, 381.0, 58.0)
+finished-film: Dynamic Type font sizes are partially unsupported | 1 minute of drawing | 48 (108.0, 1031.75, 124.5, 17.0)
+finished-film: Dynamic Type font sizes are partially unsupported | You drew that | 48 (265.25, 132.0, 289.5, 55.5)
+finished-film: Dynamic Type font sizes are partially unsupported | Share | 9 (415.0, 1088.0, 381.0, 58.0)
+pictures-open: Contrast failed | Amaryllis | 48 (20.0, 666.0, 385.5, 214.0) | measured 1.0
+pictures-open: Contrast failed | Crown imperial | 48 (20.0, 889.0, 385.5, 214.0) | measured 1.0
+pictures-open: Contrast failed | Striped tulip | 48 (20.0, 1112.0, 385.5, 214.0) | measured 17.983870440796338
+pictures-open: Contrast failed | Tiger flower | 48 (414.5, 666.0, 385.5, 180.0) | measured 1.0
+pictures-open: Contrast failed | Moss rose | 48 (414.5, 855.0, 385.5, 214.0) | measured 1.0
+pictures-open: Contrast failed | Poppy | 48 (414.5, 1078.0, 385.5, 214.0) | measured 15.07335485964202
+pictures-open: Contrast nearly passed | Continue | 48 (60.0, 319.25, 68.0, 19.5)
+pictures-open: Dynamic Type font sizes are partially unsupported | Amaryllis | 48 (20.0, 666.0, 385.5, 214.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | Keep going | 48 (20.0, 138.0, 94.0, 22.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | Started today | 48 (40.0, 226.5, 99.5, 19.5)
+pictures-open: Dynamic Type font sizes are partially unsupported | Continue | 48 (60.0, 319.25, 68.0, 19.5)
+pictures-open: Dynamic Type font sizes are partially unsupported | Sea life | 9 (235.5, 606.0, 54.5, 44.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | Moss rose | 48 (414.5, 855.0, 385.5, 214.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | Hummingbirds | 48 (40.0, 545.5, 170.5, 29.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | Birds | 9 (169.5, 606.0, 44.0, 44.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | Use my photo | 48 (20.0, 382.0, 780.0, 112.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | Crown imperial | 48 (20.0, 889.0, 385.5, 214.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | Tiger flower | 48 (414.5, 666.0, 385.5, 180.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | Flowers | 9 (24.0, 606.0, 57.5, 44.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | Pictures | 48 (20.0, 76.0, 141.5, 46.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | New pictures | 48 (40.0, 525.5, 91.5, 18.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | Fruit | 9 (103.5, 606.0, 44.0, 44.0)
+pictures-open: Dynamic Type font sizes are partially unsupported | My photo | 48 (40.0, 190.0, 117.0, 32.5)
+settings-plan: Contrast failed | Onto Paper 1.0 | 48 (363.25, 1003.5, 93.5, 17.0) | measured 1.2766948956723625
+settings-plan: Contrast failed | Privacy: nothing leaves your phone | 48 (160.0, 944.25, 269.5, 20.5) | measured 2.3297714084769447
+settings-plan: Potentially inaccessible text | ? | 
+settings-plan: Potentially inaccessible text | ? | 
