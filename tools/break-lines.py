@@ -15,8 +15,7 @@ copy = pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "broken"
 unit = lambda *names: ["OntoPaperTests/" + name for name in names]
 story = lambda *names: ["OntoPaperUITests/TracingStoryTests/" + name for name in names]
 plan = unit("PlanTests", "UnlockTests")
-# Not testAFailedCardClosesThePlan: Apple's own message about the failed card then lies over the next test, which counts as a noticed break.
-settings = story("testEveryPageSaysAllOfIt", "testSettingsAndLockedPicture", "testACancelledPlanSaysUntilWhen", "testTheOtherButtons", "testThePageToCancelDoesNotCome", "testOwnPhotosAndPaying") + ["OntoPaperUITests/EveryScreenTests/testLargestTextGoesBelow"]
+settings = story("testEveryPageSaysAllOfIt", "testSettingsAndLockedPicture", "testACancelledPlanSaysUntilWhen", "testWrongCardClosesThePlan", "testTheOtherButtons", "testThePageToCancelDoesNotCome", "testOwnPhotosAndPaying") + ["OntoPaperUITests/EveryScreenTests/testLargestTextGoesBelow"]
 keepers = {
     "Desk": unit("DeskTests", "PlanTests/testWhenTheMonthIsNotPaid", "PlanTests/testWhileItRenews", "AppTests/testTheFinishedPageTellsHowLongTheyDrew"),
     "Unlock": plan,

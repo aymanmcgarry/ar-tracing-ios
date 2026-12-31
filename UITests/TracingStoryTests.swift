@@ -546,8 +546,9 @@ final class TracingStoryTests: HandsOnTests {
         answerApple("Don’t Allow")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Saving is turned off'")).firstMatch.waitForExistence(timeout: 8))
         let words = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Saving is turned off'")).firstMatch
-        XCTAssertGreaterThan(words.frame.height, 50, "three lines, all of them showing")
         shoot("27-saving-refused")
+        // On an iPad the whole message fits on one line.
+        if app.windows.firstMatch.frame.width < 600 { XCTAssertGreaterThan(words.frame.height, 50, "three lines, all of them showing") }
         XCTAssertTrue(app.buttons["Share"].isHittable, "there is another way")
         app.resetAuthorizationStatus(for: .photos)
     }
@@ -683,8 +684,9 @@ final class TracingStoryTests: HandsOnTests {
     }
 
     /// iOS 27 keeps a month that Apple couldn't charge for in the list of paid ones, too.
+    /// This name comes last in the alphabet for a reason: Apple's own message about the card can still lie over the app in the next test and swallow its taps.
     @MainActor
-    func testAFailedCardClosesThePlan() throws {
+    func testWrongCardClosesThePlan() throws {
         let bank = try subscribe()
         bank.shouldEnterBillingRetryOnRenewal = true
         try bank.forceRenewalOfSubscription(productIdentifier: "ontopaper.fullshelf.monthly")
