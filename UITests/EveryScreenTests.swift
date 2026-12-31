@@ -111,16 +111,20 @@ final class EveryScreenTests: HandsOnTests {
         var dots = [UInt8](repeating: 0, count: width * height * 4)
         guard let page = CGContext(data: &dots, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
         page.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
-        var counts: [Int: Int] = [:]
+        // Dots that look alike count as one color, and that color is their average.
+        var counts: [Int: Int] = [:], sums: [Int: [Int]] = [:]
         for start in stride(from: 0, to: dots.count, by: 4) {
-            let red = Int(dots[start] >> 4), green = Int(dots[start + 1] >> 4), blue = Int(dots[start + 2] >> 4)
-            counts[red * 256 + green * 16 + blue, default: 0] += 1
+            let dot = (0..<3).map { Int(dots[start + $0]) }, color = dot[0] / 16 * 256 + dot[1] / 16 * 16 + dot[2] / 16
+            counts[color, default: 0] += 1
+            for part in 0..<3 { sums[color, default: [0, 0, 0]][part] += dot[part] }
         }
-        func part(_ sixteenths: Int) -> Double {
-            let value = Double(sixteenths * 16 + 8) / 255
-            return value <= 0.03928 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
+        func light(_ color: Int) -> Double {
+            let parts = sums[color, default: [0, 0, 0]].map { sum -> Double in
+                let value = Double(sum) / Double(counts[color, default: 1]) / 255
+                return value <= 0.03928 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
+            }
+            return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
         }
-        func light(_ color: Int) -> Double { 0.2126 * part(color / 256) + 0.7152 * part(color / 16 % 16) + 0.0722 * part(color % 16) }
         guard let ground = counts.max(by: { $0.value < $1.value }) else { return nil }
         let base = light(ground.key)
         var best = 1.0
